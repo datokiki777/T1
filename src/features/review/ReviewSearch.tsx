@@ -103,15 +103,22 @@ export function ReviewSearch() {
 
   return (
     <div className={styles.wrap} ref={wrapRef}>
-      <input
-        className={styles.searchInput}
-        type="text"
-        placeholder="Search client, address, note or worker…"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        onKeyDown={handleKeyDown}
-        autoComplete="off"
-      />
+      <div className={styles.inputWrap}>
+        <input
+          className={styles.searchInput}
+          type="text"
+          placeholder="Search client, address, note or worker…"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={handleKeyDown}
+          autoComplete="off"
+        />
+        {!query && (
+          <span className={styles.searchIcon} aria-hidden="true" data-testid="search-icon">
+            🔍
+          </span>
+        )}
+      </div>
 
       {query.trim() && (
         <div className={styles.results}>

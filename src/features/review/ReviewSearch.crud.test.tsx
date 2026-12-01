@@ -680,3 +680,61 @@ describe("Review/Search — typed text is also tried as a worker name (info-only
     await waitFor(() => expect(screen.queryByRole("dialog", { name: "Worker summary" })).not.toBeInTheDocument());
   });
 });
+
+describe("Search field is available in Edit mode too, with a magnifier icon while empty", () => {
+  beforeEach(async () => {
+    await resetAppForTest();
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
+
+  it("the search field is shown in Edit mode as well as Review mode", async () => {
+    const user = userEvent.setup();
+    mockModalPrompt("Search Group");
+
+    render(<App />);
+    await screen.findByText("Select group");
+    await setupOneClient(user);
+
+    // setupOneClient leaves the app in Edit mode.
+    expect(screen.getByPlaceholderText(/Search client/)).toBeInTheDocument();
+    await user.click(screen.getByRole("tab", { name: "Review" }));
+    expect(screen.getByPlaceholderText(/Search client/)).toBeInTheDocument();
+  });
+
+  it("finds clients while in Edit mode; tapping the mode tab (outside the box) clears it like anywhere else", async () => {
+    const user = userEvent.setup();
+    mockModalPrompt("Search Group");
+
+    render(<App />);
+    await screen.findByText("Select group");
+    await setupOneClient(user);
+
+    await user.type(screen.getByPlaceholderText(/Search client/), "bilis");
+    expect(await screen.findByRole("button", { name: /Acme Corp/ })).toBeInTheDocument();
+
+    await user.click(screen.getByRole("tab", { name: "Review" }));
+    expect(screen.getByPlaceholderText(/Search client/)).toHaveValue("");
+  });
+
+  it("shows a magnifier icon inside the field only while it is empty", async () => {
+    const user = userEvent.setup();
+    mockModalPrompt("Search Group");
+
+    render(<App />);
+    await screen.findByText("Select group");
+    await setupOneClient(user);
+
+    const input = screen.getByPlaceholderText(/Search client/);
+    expect(screen.getByTestId("search-icon")).toBeInTheDocument();
+
+    await user.type(input, "a");
+    expect(screen.queryByTestId("search-icon")).not.toBeInTheDocument();
+
+    await user.clear(input);
+    expect(screen.getByTestId("search-icon")).toBeInTheDocument();
+  });
+});

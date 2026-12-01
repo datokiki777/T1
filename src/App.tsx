@@ -243,14 +243,10 @@ function App() {
         ) : (
           <>
             <OverviewSection />
-            {mode === "edit" ? (
-              <PeriodList />
-            ) : (
-              <>
-                <ReviewSearch />
-                <ReviewList />
-              </>
-            )}
+            {/* Search is shared by Edit and Review: rendered outside the
+                mode switch so typed text survives switching modes. */}
+            <ReviewSearch />
+            {mode === "edit" ? <PeriodList /> : <ReviewList />}
           </>
         )}
       </main>
