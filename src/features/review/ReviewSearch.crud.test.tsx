@@ -241,7 +241,7 @@ describe("Review/Search module — matches the old app's search behavior", () =>
     await user.click(screen.getByRole("tab", { name: "Review" }));
     // Group card is always expanded now — no toggle to click.
 
-    const ranges = await screen.findAllByText(/\d{2}\/\d{2}\/2026 → \d{2}\/\d{2}\/2026/);
+    const ranges = await screen.findAllByText(/\d{2}\/\d{2}\/\d{4} → \d{2}\/\d{2}\/\d{4}/);
     expect(ranges[0]).toHaveTextContent("01/01/2026 → 08/01/2026");
     expect(ranges[1]).toHaveTextContent("01/06/2026 → 08/06/2026");
   });
@@ -311,7 +311,7 @@ describe("Review/Search module — matches the old app's search behavior", () =>
 
     await user.click(screen.getByRole("tab", { name: "Review" }));
 
-    const ranges = await screen.findAllByText(/\d{2}\/\d{2}\/2026 → \d{2}\/\d{2}\/2026/);
+    const ranges = await screen.findAllByText(/\d{2}\/\d{2}\/\d{4} → \d{2}\/\d{2}\/\d{4}/);
     const summaries = ranges.map((el) => el.closest("summary")!);
     expect(summaries[0].className).toMatch(/periodSummaryCurrent/);
     expect(summaries[1].className).not.toMatch(/periodSummaryCurrent/);

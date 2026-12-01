@@ -7,13 +7,23 @@
 
 .searchInput {
   width: 100%;
-  background: var(--surface-glass);
+  background: rgba(122, 162, 255, 0.12);
   backdrop-filter: blur(8px);
-  border: 1px solid var(--border-soft);
+  border: 1px solid rgba(122, 162, 255, 0.4);
   color: var(--text);
   padding: 10px 16px;
   border-radius: var(--radius-pill);
   font-size: var(--font-base);
+}
+
+.searchInput::placeholder {
+  color: rgba(183, 203, 255, 0.65);
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: rgba(122, 162, 255, 0.9);
+  box-shadow: 0 0 0 3px rgba(122, 162, 255, 0.22);
 }
 
 .results {
