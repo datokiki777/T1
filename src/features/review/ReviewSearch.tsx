@@ -105,7 +105,7 @@ export function ReviewSearch() {
     <div className={styles.wrap} ref={wrapRef}>
       <div className={styles.inputWrap}>
         <input
-          className={styles.searchInput}
+          className={query ? styles.searchInput : `${styles.searchInput} ${styles.withIcon}`}
           type="text"
           placeholder="Search client, address, note or worker…"
           value={query}
