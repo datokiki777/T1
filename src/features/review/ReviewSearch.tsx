@@ -8,6 +8,7 @@ import { findWorkerGroups } from "../../shared/lib/workerSearch";
 import type { StatusCounts } from "../../shared/types/domain";
 import styles from "./ReviewSearch.module.css";
 import { STATUS_LABEL, COUNTED_STATUSES } from "../../shared/lib/statuses";
+import { useBackToClose } from "../../shared/hooks/useBackToClose";
 
 function Highlighted({ text, query }: { text: string; query: string }) {
   const parts = highlightParts(text, query);
@@ -52,6 +53,7 @@ function CountPills({ counts, large }: { counts: StatusCounts; large?: boolean }
 export function ReviewSearch() {
   const [query, setQuery] = useState("");
   const [workerModalOpen, setWorkerModalOpen] = useState(false);
+  useBackToClose(workerModalOpen, () => setWorkerModalOpen(false));
   const wrapRef = useRef<HTMLDivElement>(null);
 
   const groups = useAppStore((s) => s.groups);

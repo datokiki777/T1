@@ -8,6 +8,7 @@ import { useOverviewData } from "./useOverviewData";
 import type { DoneStatus } from "../../shared/types/domain";
 import styles from "./OverviewSection.module.css";
 import { STATUS_LABEL, COUNTED_STATUSES } from "../../shared/lib/statuses";
+import { useBackToClose } from "../../shared/hooks/useBackToClose";
 
 // CSS class pair (idle/active) for each status's badge button.
 const BADGE_CLASS: Record<(typeof COUNTED_STATUSES)[number], { idle: string; active: string }> = {
@@ -48,6 +49,7 @@ export function OverviewSection() {
   );
 
   const [collapsed, setCollapsed] = useState(true);
+  useBackToClose(!collapsed, () => setCollapsed(true));
 
   // --- Clicking a Done/Fail/Fixed/Wrong badge drills down into the
   // matching clients, scrollable, click-through to Edit mode. ---
@@ -77,6 +79,11 @@ export function OverviewSection() {
     setCommentsFilter((prev) => (prev === status ? null : status));
     setStatusFilter(null);
   }
+
+  useBackToClose(statusFilter !== null || commentsFilter !== null, () => {
+    setStatusFilter(null);
+    setCommentsFilter(null);
+  });
 
   useEffect(() => {
     setStatusFilter(null);

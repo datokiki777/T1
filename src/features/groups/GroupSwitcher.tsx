@@ -5,6 +5,7 @@ import { NumericTextField } from "../../shared/ui/NumericTextField";
 import { getGroupById } from "../../shared/lib/entityLookup";
 import { parseDateOnly } from "../../shared/lib/dates";
 import styles from "./GroupSwitcher.module.css";
+import { useBackToClose } from "../../shared/hooks/useBackToClose";
 
 /** How long a press must be held before it counts as "long press" (ms). */
 export const GROUP_SWITCHER_LONG_PRESS_MS = 500;
@@ -31,6 +32,8 @@ export function GroupSwitcher() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [groupPickerOpen, setGroupPickerOpen] = useState(false);
+  useBackToClose(menuOpen, () => setMenuOpen(false));
+  useBackToClose(groupPickerOpen, () => setGroupPickerOpen(false));
   const pressTimer = useRef<number | null>(null);
   const longPressFired = useRef(false);
 

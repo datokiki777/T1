@@ -7,6 +7,7 @@ import { getVisitProblem } from "../../shared/lib/visit";
 import { VisitPanelRows } from "./VisitPanelRows";
 import styles from "./ClientRowItem.module.css";
 import { STATUS_LABEL_ICON, isExcludedFromTotals } from "../../shared/lib/statuses";
+import { useBackToClose } from "../../shared/hooks/useBackToClose";
 
 export function ClientRowItem({
   rowId,
@@ -29,6 +30,9 @@ export function ClientRowItem({
   const [commentOpen, setCommentOpen] = useState(false);
   const [visitPanelOpen, setVisitPanelOpen] = useState(false);
   const [daysPickerOpen, setDaysPickerOpen] = useState(false);
+  useBackToClose(commentOpen, () => setCommentOpen(false));
+  useBackToClose(visitPanelOpen, () => setVisitPanelOpen(false));
+  useBackToClose(daysPickerOpen, () => setDaysPickerOpen(false));
   const highlightPeriodDates = useAppStore((s) => s.highlightPeriodDates);
   // Expense value from before the last "+" add, so it can be undone.
   const [expenseUndo, setExpenseUndo] = useState<string | null>(null);

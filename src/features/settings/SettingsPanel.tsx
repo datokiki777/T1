@@ -5,6 +5,7 @@ import { CloudSyncSettings } from "../../firebase/CloudSyncSettings";
 import { NumericTextField } from "../../shared/ui/NumericTextField";
 import packageJson from "../../../package.json";
 import styles from "./SettingsPanel.module.css";
+import { useBackToClose } from "../../shared/hooks/useBackToClose";
 
 const CURRENCY_OPTIONS = [
   { symbol: "€", label: "€ Euro" },
@@ -28,6 +29,7 @@ export function SettingsPanel() {
   const [clearing, setClearing] = useState(false);
   const [cleared, setCleared] = useState(false);
   const [currencyPickerOpen, setCurrencyPickerOpen] = useState(false);
+  useBackToClose(currencyPickerOpen, () => setCurrencyPickerOpen(false));
   const currentCurrency =
     CURRENCY_OPTIONS.find((opt) => opt.symbol === settings.currencySymbol) ?? CURRENCY_OPTIONS[0];
 
