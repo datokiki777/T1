@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
+  sortGroupsByLatestPeriod,
   parseDateOnly,
   daysBetweenInclusive,
   getDurationMonthsDays,
@@ -287,5 +288,48 @@ describe("formatPeriodDate", () => {
     expect(formatPeriodDate(undefined)).toBe("—");
     expect(formatPeriodDate("")).toBe("—");
     expect(formatPeriodDate("not-a-date")).toBe("—");
+  });
+});
+
+describe("sortGroupsByLatestPeriod", () => {
+  const g = (id: string, name: string) => ({ id, name });
+  const per = (groupId: string, fromDate: string | null, toDate: string | null) => ({ groupId, fromDate, toDate });
+
+  it("puts the group with the most recent period first and the oldest last", () => {
+    const groups = [g("a", "Old"), g("b", "New"), g("c", "Mid")];
+    const periods = [
+      per("a", "2026-01-01", "2026-01-15"),
+      per("b", "2026-11-25", "2026-12-09"),
+      per("c", "2026-06-01", "2026-06-15"),
+      per("a", "2026-02-01", "2026-02-15"), // a's latest is still Feb
+    ];
+    expect(sortGroupsByLatestPeriod(groups, periods).map((x) => x.name)).toEqual(["New", "Mid", "Old"]);
+  });
+
+  it("uses a group's LATEST period regardless of list order", () => {
+    const groups = [g("a", "A"), g("b", "B")];
+    const periods = [
+      per("a", "2026-12-01", "2026-12-15"),
+      per("a", "2026-01-01", "2026-01-15"),
+      per("b", "2026-06-01", "2026-06-15"),
+    ];
+    expect(sortGroupsByLatestPeriod(groups, periods).map((x) => x.id)).toEqual(["a", "b"]);
+  });
+
+  it("sends groups without dated periods to the end, ties sorted by name", () => {
+    const groups = [g("x", "Zed"), g("y", "Empty"), g("z", "Alpha"), g("w", "Beta")];
+    const periods = [
+      per("x", "2026-05-01", "2026-05-15"),
+      per("z", "2026-05-01", "2026-05-15"),
+      per("w", null, null),
+    ];
+    expect(sortGroupsByLatestPeriod(groups, periods).map((x) => x.name)).toEqual(["Alpha", "Zed", "Beta", "Empty"]);
+  });
+
+  it("does not mutate the input array", () => {
+    const groups = [g("a", "B"), g("b", "A")];
+    const copy = [...groups];
+    sortGroupsByLatestPeriod(groups, []);
+    expect(groups).toEqual(copy);
   });
 });

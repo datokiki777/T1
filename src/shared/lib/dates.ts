@@ -320,3 +320,30 @@ export function calcCoveredWeeks(
   weeks += weeksBetweenRounded(currentFrom, currentTo);
   return weeks;
 }
+
+/**
+ * Orders groups by their most recent period, newest first — so the group
+ * that worked most recently is at the top and the one that stopped longest
+ * ago is at the bottom. A group's recency is the latest date among its
+ * periods' end dates (start date when a period has no end). Groups with no
+ * dated period go last; ties fall back to the group name for a stable,
+ * predictable order.
+ */
+export function sortGroupsByLatestPeriod<G extends { id: string; name: string }>(
+  groups: G[],
+  periods: Pick<Period, "groupId" | "fromDate" | "toDate">[]
+): G[] {
+  const latest = new Map<string, number>();
+  for (const p of periods) {
+    const d = parseDateOnly(p.toDate) ?? parseDateOnly(p.fromDate);
+    if (!d) continue;
+    const t = startOfDay(d).getTime();
+    if (t > (latest.get(p.groupId) ?? -Infinity)) latest.set(p.groupId, t);
+  }
+  return [...groups].sort((a, b) => {
+    const ta = latest.get(a.id) ?? -Infinity;
+    const tb = latest.get(b.id) ?? -Infinity;
+    if (ta !== tb) return tb > ta ? 1 : -1;
+    return a.name.localeCompare(b.name);
+  });
+}
