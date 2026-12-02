@@ -497,23 +497,39 @@ describe("Client table CRUD (end-to-end against real IndexedDB)", () => {
     );
     expect(document.querySelector(".amounts-hidden")).not.toBeInTheDocument();
 
-    // Simulate the app being backgrounded (task-switcher, phone lock,
-    // switching to another app) — amounts must re-hide immediately, not
-    // only on the next reload. This is what actually protects someone
-    // who leaves the app "unlocked": a PWA on Android commonly resumes
-    // the same still-running page instead of truly restarting it, so
-    // relying only on the store's initial value wouldn't be enough.
-    Object.defineProperty(document, "visibilityState", {
-      configurable: true,
-      get: () => "hidden",
-    });
-    fireEvent(document, new Event("visibilitychange"));
+    const setVisibility = (state: "hidden" | "visible") => {
+      Object.defineProperty(document, "visibilityState", {
+        configurable: true,
+        get: () => state,
+      });
+      fireEvent(document, new Event("visibilitychange"));
+    };
+    const nowSpy = vi.spyOn(Date, "now");
+    const t0 = 1_000_000;
 
+    // A QUICK switch to another app (under 2 minutes) leaves amounts as they were.
+    nowSpy.mockReturnValue(t0);
+    setVisibility("hidden");
+    nowSpy.mockReturnValue(t0 + 60_000);
+    setVisibility("visible");
+    expect(screen.getByRole("button", { name: "Hide amounts" })).toHaveAttribute(
+      "aria-pressed",
+      "false"
+    );
+    expect(document.querySelector(".amounts-hidden")).not.toBeInTheDocument();
+
+    // Away for MORE than 2 minutes (phone locked, other app) — amounts are
+    // hidden again the moment the app is back in view.
+    nowSpy.mockReturnValue(t0 + 100_000);
+    setVisibility("hidden");
+    nowSpy.mockReturnValue(t0 + 100_000 + 2 * 60_000 + 1);
+    setVisibility("visible");
     expect(screen.getByRole("button", { name: "Show amounts" })).toHaveAttribute(
       "aria-pressed",
       "true"
     );
     expect(document.querySelector(".amounts-hidden")).toBeInTheDocument();
+    nowSpy.mockRestore();
   });
 
   it("the period that contains today's date gets a distinct highlighted header, others don't", async () => {

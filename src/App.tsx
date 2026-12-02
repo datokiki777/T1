@@ -3,6 +3,7 @@ import { useAppStore } from "./app/store";
 import { GroupSwitcher } from "./features/groups/GroupSwitcher";
 import { PeriodList } from "./features/periods/PeriodList";
 import { OverviewSection } from "./features/overview/OverviewSection";
+import { shouldHideAmountsAfterAbsence } from "./shared/lib/amountsPrivacy";
 import { ReviewSearch } from "./features/review/ReviewSearch";
 import { ReviewList } from "./features/review/ReviewList";
 import { SettingsPanel } from "./features/settings/SettingsPanel";
@@ -53,18 +54,21 @@ function App() {
     init();
   }, [init]);
 
-  // Re-hides amounts the instant the app is backgrounded (tab switch,
-  // app-switcher, phone lock, etc.) — not when it comes back into view,
-  // specifically so there's zero chance of a visible-amounts flash for
-  // whoever looks at the screen next. Covers both a true reload (where
-  // the store already starts hidden anyway) and the more common PWA case
-  // where Android just resumes the same still-running page instead of
-  // actually restarting it.
+  // Re-hides amounts when the app comes back after being away for more than
+  // AMOUNTS_AUTO_HIDE_AFTER_MS (2 min) — a quick switch to another app keeps
+  // them as they were. A fresh launch (swiped away / killed and reopened)
+  // always starts hidden because the store's initial value is hidden.
+  // Timestamps, not timers: Android freezes background timers, but the
+  // clock keeps running, so the elapsed time is still right on resume.
   useEffect(() => {
+    let leftAt: number | null = null;
     function handleVisibilityChange() {
       if (document.visibilityState === "hidden") {
-        hideAmounts();
+        leftAt = Date.now();
+        return;
       }
+      if (shouldHideAmountsAfterAbsence(leftAt, Date.now())) hideAmounts();
+      leftAt = null;
     }
     document.addEventListener("visibilitychange", handleVisibilityChange);
     return () => document.removeEventListener("visibilitychange", handleVisibilityChange);
