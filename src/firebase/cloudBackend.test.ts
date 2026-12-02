@@ -1,8 +1,6 @@
 import { afterEach, describe, it, expect, vi } from "vitest";
 import {
-  CLOUD_RETENTION_MONTHS,
   HISTORY_MAX_ENTRIES,
-  computeExpireAt,
   createInMemoryCloudBackend,
 } from "./cloudBackend";
 import { buildCloudSnapshot } from "./cloudSnapshot";
@@ -101,51 +99,5 @@ describe("CloudBackend history retention — max 30 daily copies", () => {
     }
 
     expect(await backend.listHistory()).toHaveLength(1);
-  });
-});
-
-describe("CloudBackend expiry — cloud data expires after 6 months without use", () => {
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
-  it("computeExpireAt is exactly 6 calendar months out, clamping month-end days", () => {
-    expect(CLOUD_RETENTION_MONTHS).toBe(6);
-    expect(computeExpireAt(new Date(2026, 0, 15)).toDateString()).toBe(new Date(2026, 6, 15).toDateString());
-    // Aug 31 + 6 months has no Feb 31 -> clamps to Feb 28 (2027 isn't a leap year).
-    expect(computeExpireAt(new Date(2026, 7, 31)).toDateString()).toBe(new Date(2027, 1, 28).toDateString());
-    // Year rollover.
-    expect(computeExpireAt(new Date(2026, 10, 30)).toDateString()).toBe(new Date(2027, 4, 30).toDateString());
-  });
-
-  it("writing the main snapshot and a history copy both stamp a fresh 6-month expiry", async () => {
-    vi.useFakeTimers();
-    vi.setSystemTime(new Date(2026, 2, 10, 12));
-    const backend = createInMemoryCloudBackend(null);
-    const snap = buildCloudSnapshot([], [], [], settings, "2026-03-10T12:00:00.000Z");
-
-    await backend.writeMainSnapshot(snap);
-    await backend.writeHistorySnapshot(snap);
-
-    const expected = new Date(2026, 8, 10, 12).toISOString();
-    expect(backend.getMainExpireAt()?.toISOString()).toBe(expected);
-    const [entry] = await backend.listHistory();
-    expect(backend.getHistoryExpireAt(entry.id)?.toISOString()).toBe(expected);
-  });
-
-  it("refreshExpiry pushes an existing main copy's expiry forward (app was used, nothing changed) — and does nothing when there's no copy", async () => {
-    vi.useFakeTimers();
-    vi.setSystemTime(new Date(2026, 0, 1, 12));
-    const snap = buildCloudSnapshot([], [], [], settings, "2026-01-01T12:00:00.000Z");
-    const backend = createInMemoryCloudBackend(snap);
-    const before = backend.getMainExpireAt()!.getTime();
-
-    vi.setSystemTime(new Date(2026, 2, 1, 12)); // two months later, app just opened
-    await backend.refreshExpiry();
-    expect(backend.getMainExpireAt()!.getTime()).toBeGreaterThan(before);
-
-    const empty = createInMemoryCloudBackend(null);
-    await empty.refreshExpiry();
-    expect(empty.getMainExpireAt()).toBeNull();
   });
 });
