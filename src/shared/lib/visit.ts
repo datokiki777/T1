@@ -1,0 +1,30 @@
+import { daysBetweenInclusive, formatDateForRange } from "./dates";
+
+/**
+ * Whether a client's visit (a start date and/or a number of days) fits
+ * inside its period's date range. Returns a human-readable explanation of
+ * the problem, or null when it fits (or when there is nothing to compare:
+ * no valid period range, or neither date nor days set).
+ */
+export function getVisitProblem(opts: {
+  periodFrom: Date | null;
+  periodTo: Date | null;
+  visitDate: Date | null;
+  visitDays: number | null;
+}): string | null {
+  const { periodFrom: from, periodTo: to, visitDate: date, visitDays: days } = opts;
+  if (!from || !to || to < from) return null;
+  const periodText = `${formatDateForRange(from)} → ${formatDateForRange(to)}`;
+
+  if (date) {
+    const end = new Date(date.getFullYear(), date.getMonth(), date.getDate() + Math.max(1, days ?? 1) - 1);
+    if (date < from || end > to) {
+      return `This client's days (${formatDateForRange(date)} → ${formatDateForRange(end)}) go outside the period (${periodText}).`;
+    }
+    return null;
+  }
+  if (days && days > daysBetweenInclusive(from, to)) {
+    return `This client has ${days} days, but the period (${periodText}) is only ${daysBetweenInclusive(from, to)} days long.`;
+  }
+  return null;
+}

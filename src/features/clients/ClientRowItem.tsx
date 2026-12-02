@@ -2,7 +2,9 @@ import { Fragment, useState } from "react";
 import { useAppStore } from "../../app/store";
 import { confirmDialog, promptDialog } from "../../shared/modal/modalStore";
 import { parseMoney } from "../../shared/lib/money";
-import { daysBetweenInclusive, formatDateForRange, parseDateOnly } from "../../shared/lib/dates";
+import { parseDateOnly } from "../../shared/lib/dates";
+import { getVisitProblem } from "../../shared/lib/visit";
+import { VisitPanelRows } from "./VisitPanelRows";
 import styles from "./ClientRowItem.module.css";
 import { STATUS_LABEL_ICON, isExcludedFromTotals } from "../../shared/lib/statuses";
 
@@ -82,19 +84,12 @@ export function ClientRowItem({
       return;
     }
 
-    const date = parseDateOnly(patch.visitDate !== undefined ? patch.visitDate : row.visitDate);
-    const days = patch.visitDays !== undefined ? patch.visitDays : row.visitDays;
-    const periodText = `${formatDateForRange(from)} → ${formatDateForRange(to)}`;
-
-    let problem: string | null = null;
-    if (date) {
-      const end = new Date(date.getFullYear(), date.getMonth(), date.getDate() + Math.max(1, days ?? 1) - 1);
-      if (date < from || end > to) {
-        problem = `This client's days (${formatDateForRange(date)} → ${formatDateForRange(end)}) go outside the period (${periodText}).`;
-      }
-    } else if (days && days > daysBetweenInclusive(from, to)) {
-      problem = `This client has ${days} days, but the period (${periodText}) is only ${daysBetweenInclusive(from, to)} days long.`;
-    }
+    const problem = getVisitProblem({
+      periodFrom: from,
+      periodTo: to,
+      visitDate: parseDateOnly(patch.visitDate !== undefined ? patch.visitDate : row.visitDate),
+      visitDays: patch.visitDays !== undefined ? patch.visitDays : row.visitDays,
+    });
     if (!problem) {
       updateRow(row.id, patch);
       return;
@@ -282,73 +277,15 @@ export function ClientRowItem({
         </div>
       </td>
     </tr>
-    {visitPanelOpen && (
-      <tr className={styles.visitPanelRow}>
-        <td colSpan={6}>
-          <div className={styles.visitPanel}>
-            <label className={styles.visitPanelField}>
-              <span>Date</span>
-              <input
-                type="date"
-                value={row.visitDate ?? ""}
-                onChange={(e) => updateVisit({ visitDate: e.target.value || null })}
-              />
-            </label>
-            <div className={styles.visitPanelField}>
-              <span>Days</span>
-              <button
-                type="button"
-                className={styles.daysPickerBtn}
-                aria-label="Set number of days"
-                onClick={() => setDaysPickerOpen(true)}
-              >
-                {row.visitDays ?? "—"}
-              </button>
-            </div>
-            <button
-              type="button"
-              className={styles.visitPanelClose}
-              onClick={() => setVisitPanelOpen(false)}
-            >
-              Done
-            </button>
-          </div>
-        </td>
-      </tr>
-    )}
-    {daysPickerOpen && (
-      <tr>
-        <td colSpan={6} style={{ padding: 0, border: "none" }}>
-          <div className={styles.daysModalOverlay} onClick={() => setDaysPickerOpen(false)}>
-            <div className={styles.daysModalCard} onClick={(e) => e.stopPropagation()}>
-              <div className={styles.daysModalTitle}>How many days?</div>
-              <div className={styles.daysGrid}>
-                {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
-                  <button
-                    key={n}
-                    type="button"
-                    className={row.visitDays === n ? styles.visitDayBtnActive : styles.visitDayBtn}
-                    onClick={() => {
-                      updateVisit({ visitDays: row.visitDays === n ? null : n });
-                      setDaysPickerOpen(false);
-                    }}
-                  >
-                    {n}
-                  </button>
-                ))}
-              </div>
-              <button
-                type="button"
-                className={styles.daysModalClose}
-                onClick={() => setDaysPickerOpen(false)}
-              >
-                Cancel
-              </button>
-            </div>
-          </div>
-        </td>
-      </tr>
-    )}
+    <VisitPanelRows
+      row={row}
+      panelOpen={visitPanelOpen}
+      onClosePanel={() => setVisitPanelOpen(false)}
+      pickerOpen={daysPickerOpen}
+      onOpenPicker={() => setDaysPickerOpen(true)}
+      onClosePicker={() => setDaysPickerOpen(false)}
+      updateVisit={updateVisit}
+    />
     </Fragment>
   );
 }
