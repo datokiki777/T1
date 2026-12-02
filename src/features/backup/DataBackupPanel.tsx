@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAppStore } from "../../app/store";
+import { HISTORY_MAX_ENTRIES } from "../../firebase/cloudBackend";
 import { listRestoreSources } from "../../firebase/cloudSyncController";
 import modalStyles from "../../shared/modal/ModalHost.module.css";
 import styles from "./DataBackupPanel.module.css";
@@ -47,7 +48,8 @@ export function DataBackupPanel({ onClose }: { onClose: () => void }) {
       return;
     }
     listRestoreSources()
-      .then((sources) => setBackupsCount(sources.length))
+      // Daily cloud copies only — "Latest Cloud" is the live state, not a daily copy.
+      .then((sources) => setBackupsCount(sources.filter((s) => s.id !== "latest").length))
       .catch(() => setBackupsCount(null));
   }, [cloudUserEmail]);
 
@@ -89,8 +91,8 @@ export function DataBackupPanel({ onClose }: { onClose: () => void }) {
             <b>{formatTimestamp(lastBackupAt)}</b>
           </div>
           <div className={styles.row}>
-            <span>📁 Backups</span>
-            <b>{cloudUserEmail ? (backupsCount ?? "…") : "—"}</b>
+            <span>📁 Cloud copies (daily)</span>
+            <b>{cloudUserEmail ? (backupsCount === null ? "…" : `${backupsCount} / ${HISTORY_MAX_ENTRIES}`) : "—"}</b>
           </div>
           <div className={styles.row}>
             <span>🛡️ Status</span>
