@@ -19,14 +19,15 @@ import {
 import { useOpenClientInEdit } from "../navigation/useOpenClientInEdit";
 import type { DoneStatus, Group } from "../../shared/types/domain";
 import styles from "./OverviewSection.module.css";
+import { STATUS_LABEL, COUNTED_STATUSES } from "../../shared/lib/statuses";
 
-const STATUS_LABEL: Record<DoneStatus, string> = {
-  none: "—",
-  done: "Done",
-  fail: "Fail",
-  fixed: "Fixed",
-  wrong: "Wrong",
-  unpaid: "Unpaid",
+// CSS class pair (idle/active) for each status's badge button.
+const BADGE_CLASS: Record<(typeof COUNTED_STATUSES)[number], { idle: string; active: string }> = {
+  unpaid: { idle: styles.badgeUnpaid, active: styles.badgeUnpaidActive },
+  done: { idle: styles.badgeDone, active: styles.badgeDoneActive },
+  fail: { idle: styles.badgeFail, active: styles.badgeFailActive },
+  fixed: { idle: styles.badgeFixed, active: styles.badgeFixedActive },
+  wrong: { idle: styles.badgeWrong, active: styles.badgeWrongActive },
 };
 
 export function OverviewSection() {
@@ -238,46 +239,17 @@ export function OverviewSection() {
       <div className={styles.statusRow}>
         <span>Unpaid / Done / Fail / Fixed / Wrong</span>
         <div className={styles.badges}>
-          <button
-            type="button"
-            className={statusFilter === "unpaid" ? styles.badgeUnpaidActive : styles.badgeUnpaid}
-            onClick={() => toggleStatusFilter("unpaid")}
-            aria-pressed={statusFilter === "unpaid"}
-          >
-            {statusCounts.unpaid}
-          </button>
-          <button
-            type="button"
-            className={statusFilter === "done" ? styles.badgeDoneActive : styles.badgeDone}
-            onClick={() => toggleStatusFilter("done")}
-            aria-pressed={statusFilter === "done"}
-          >
-            {statusCounts.done}
-          </button>
-          <button
-            type="button"
-            className={statusFilter === "fail" ? styles.badgeFailActive : styles.badgeFail}
-            onClick={() => toggleStatusFilter("fail")}
-            aria-pressed={statusFilter === "fail"}
-          >
-            {statusCounts.fail}
-          </button>
-          <button
-            type="button"
-            className={statusFilter === "fixed" ? styles.badgeFixedActive : styles.badgeFixed}
-            onClick={() => toggleStatusFilter("fixed")}
-            aria-pressed={statusFilter === "fixed"}
-          >
-            {statusCounts.fixed}
-          </button>
-          <button
-            type="button"
-            className={statusFilter === "wrong" ? styles.badgeWrongActive : styles.badgeWrong}
-            onClick={() => toggleStatusFilter("wrong")}
-            aria-pressed={statusFilter === "wrong"}
-          >
-            {statusCounts.wrong}
-          </button>
+          {COUNTED_STATUSES.map((st) => (
+            <button
+              key={st}
+              type="button"
+              className={statusFilter === st ? BADGE_CLASS[st].active : BADGE_CLASS[st].idle}
+              onClick={() => toggleStatusFilter(st)}
+              aria-pressed={statusFilter === st}
+            >
+              {statusCounts[st]}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -310,46 +282,17 @@ export function OverviewSection() {
       <div className={styles.statusRow}>
         <span>📝 Comments</span>
         <div className={styles.badges}>
-          <button
-            type="button"
-            className={commentsFilter === "unpaid" ? styles.badgeUnpaidActive : styles.badgeUnpaid}
-            onClick={() => toggleCommentsFilter("unpaid")}
-            aria-pressed={commentsFilter === "unpaid"}
-          >
-            {commentedStatusCounts.unpaid}
-          </button>
-          <button
-            type="button"
-            className={commentsFilter === "done" ? styles.badgeDoneActive : styles.badgeDone}
-            onClick={() => toggleCommentsFilter("done")}
-            aria-pressed={commentsFilter === "done"}
-          >
-            {commentedStatusCounts.done}
-          </button>
-          <button
-            type="button"
-            className={commentsFilter === "fail" ? styles.badgeFailActive : styles.badgeFail}
-            onClick={() => toggleCommentsFilter("fail")}
-            aria-pressed={commentsFilter === "fail"}
-          >
-            {commentedStatusCounts.fail}
-          </button>
-          <button
-            type="button"
-            className={commentsFilter === "fixed" ? styles.badgeFixedActive : styles.badgeFixed}
-            onClick={() => toggleCommentsFilter("fixed")}
-            aria-pressed={commentsFilter === "fixed"}
-          >
-            {commentedStatusCounts.fixed}
-          </button>
-          <button
-            type="button"
-            className={commentsFilter === "wrong" ? styles.badgeWrongActive : styles.badgeWrong}
-            onClick={() => toggleCommentsFilter("wrong")}
-            aria-pressed={commentsFilter === "wrong"}
-          >
-            {commentedStatusCounts.wrong}
-          </button>
+          {COUNTED_STATUSES.map((st) => (
+            <button
+              key={st}
+              type="button"
+              className={commentsFilter === st ? BADGE_CLASS[st].active : BADGE_CLASS[st].idle}
+              onClick={() => toggleCommentsFilter(st)}
+              aria-pressed={commentsFilter === st}
+            >
+              {commentedStatusCounts[st]}
+            </button>
+          ))}
         </div>
       </div>
 

@@ -1,19 +1,10 @@
 import { Fragment, useState } from "react";
 import { useAppStore } from "../../app/store";
-import type { DoneStatus } from "../../shared/types/domain";
 import { confirmDialog, promptDialog } from "../../shared/modal/modalStore";
 import { parseMoney } from "../../shared/lib/money";
 import { daysBetweenInclusive, formatDateForRange, parseDateOnly } from "../../shared/lib/dates";
 import styles from "./ClientRowItem.module.css";
-
-const STATUS_LABEL: Record<DoneStatus, string> = {
-  none: "—",
-  done: "✓ Done",
-  fail: "✕ Fail",
-  fixed: "⟳ Fixed",
-  wrong: "! Wrong",
-  unpaid: "● Unpaid",
-};
+import { STATUS_LABEL_ICON, isExcludedFromTotals } from "../../shared/lib/statuses";
 
 export function ClientRowItem({
   rowId,
@@ -130,7 +121,7 @@ export function ClientRowItem({
     <tr
       data-row-id={row.id}
       className={
-        [row.status === "wrong" && styles.wrongRow, isHighlighted && styles.highlighted]
+        [isExcludedFromTotals(row.status) && styles.wrongRow, isHighlighted && styles.highlighted]
           .filter(Boolean)
           .join(" ") || undefined
       }
@@ -248,7 +239,7 @@ export function ClientRowItem({
           type="button"
           onClick={() => cycleStatus(row.id)}
         >
-          {STATUS_LABEL[row.status]}
+          {STATUS_LABEL_ICON[row.status]}
         </button>
       </td>
       <td>

@@ -8,6 +8,7 @@ import type {
 } from "../types/domain";
 import { getPeriodsForGroup } from "./entityLookup";
 import { computeGroupSalaryMonths, rowAmounts } from "./salaryMonths";
+import { COUNTED_STATUSES, emptyStatusCounts, isExcludedFromTotals } from "./statuses";
 
 
 /**
@@ -34,7 +35,7 @@ export function computePeriodTotals(
   let unpaid = 0;
 
   for (const row of periodRows) {
-    if (row.status === "wrong") continue;
+    if (isExcludedFromTotals(row.status)) continue;
     const m = rowAmounts(row);
     if (!m.hasMoney) continue;
 
@@ -129,13 +130,9 @@ export function computeGrandTotals(
 
 /** Faithful port of calcGroupStatusCounts()/calcStatusCountsByMode(): plain counts, not month-filtered. */
 export function computeStatusCounts(rows: ClientRow[]): StatusCounts {
-  const counts: StatusCounts = { done: 0, fail: 0, fixed: 0, wrong: 0, unpaid: 0 };
+  const counts: StatusCounts = emptyStatusCounts();
   for (const row of rows) {
-    if (row.status === "done") counts.done++;
-    else if (row.status === "fail") counts.fail++;
-    else if (row.status === "fixed") counts.fixed++;
-    else if (row.status === "wrong") counts.wrong++;
-    else if (row.status === "unpaid") counts.unpaid++;
+    if (row.status !== "none") counts[row.status]++;
   }
   return counts;
 }
@@ -143,7 +140,7 @@ export function computeStatusCounts(rows: ClientRow[]): StatusCounts {
 /** Faithful port of getMarkedClientsCount(): any row with a non-"none" status. */
 export function computeMarkedClientsCount(rows: ClientRow[]): number {
   const c = computeStatusCounts(rows);
-  return c.done + c.fail + c.fixed + c.wrong + c.unpaid;
+  return COUNTED_STATUSES.reduce((sum, s) => sum + c[s], 0);
 }
 
 export interface MonthlyTotals {

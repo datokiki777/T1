@@ -12,15 +12,7 @@ import {
   formatMoney,
 } from "../../shared/lib/calc";
 import type { ClientRow, Period } from "../../shared/types/domain";
-
-const STATUS_LABEL: Record<string, string> = {
-  none: "",
-  done: "Done",
-  fail: "Fail",
-  fixed: "Fixed",
-  wrong: "Wrong",
-  unpaid: "Unpaid",
-};
+import { STATUS_LABEL } from "../../shared/lib/statuses";
 
 export async function exportToPdf() {
   const [groups, periods, clientRows] = await Promise.all([

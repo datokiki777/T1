@@ -7,26 +7,25 @@ import {
   formatMoney,
 } from "../../shared/lib/calc";
 import { parseMoney } from "../../shared/lib/money";
-import { formatPeriodDate, getPeriodPaidStatus, sortPeriodsByDate, isPeriodCurrentToday } from "../../shared/lib/dates";
+import {
+  formatPeriodDate,
+  getPeriodPaidStatus,
+  sortGroupsByLatestPeriod,
+  sortPeriodsByDate,
+  isPeriodCurrentToday,
+} from "../../shared/lib/dates";
 import { getRowsForPeriod } from "../../shared/lib/entityLookup";
 import { useOpenClientInEdit } from "../navigation/useOpenClientInEdit";
 import { looksLikeUrl } from "../../shared/lib/url";
 import type { ClientRow, Group, Period } from "../../shared/types/domain";
 import styles from "./ReviewList.module.css";
+import { STATUS_LABEL, COUNTED_STATUSES } from "../../shared/lib/statuses";
 
 /** How long a press must be held before jumping to that client in Edit
  * mode counts as intentional (ms) — same threshold as the group
  * switcher's own long-press menu. A plain tap here only ever expands/
  * collapses the period card (native <details>), never navigates. */
 const CLIENT_LONG_PRESS_MS = 500;
-
-const STATUS_LABEL: Record<string, string> = {
-  done: "Done",
-  fail: "Fail",
-  fixed: "Fixed",
-  wrong: "Wrong",
-  unpaid: "Unpaid",
-};
 
 export function ReviewList() {
   const workspace = useAppStore((s) => s.workspace);
@@ -41,11 +40,17 @@ export function ReviewList() {
     [allGroups, workspace]
   );
 
-  const groupsToShow: Group[] = useMemo(() => {
+  const scopedGroups: Group[] = useMemo(() => {
     if (scope === "all") return workspaceGroups;
     const current = workspaceGroups.find((g) => g.id === activeGroupId);
     return current ? [current] : [];
   }, [scope, workspaceGroups, activeGroupId]);
+
+  // Newest-working group first, longest-idle last.
+  const groupsToShow = useMemo(
+    () => sortGroupsByLatestPeriod(scopedGroups, allPeriods),
+    [scopedGroups, allPeriods]
+  );
 
   if (groupsToShow.length === 0) {
     const emptyMessage =
@@ -80,6 +85,14 @@ export function ReviewList() {
   );
 }
 
+const BADGE_CLASS: Record<(typeof COUNTED_STATUSES)[number], string> = {
+  unpaid: styles.badgeUnpaidStatus,
+  done: styles.badgeDone,
+  fail: styles.badgeFail,
+  fixed: styles.badgeFixed,
+  wrong: styles.badgeWrong,
+};
+
 function ReviewGroupCard({
   group,
   periods,
@@ -113,11 +126,11 @@ function ReviewGroupCard({
           </div>
         </div>
         <div className={styles.groupBadges}>
-          {statusCounts.unpaid > 0 && <span className={styles.badgeUnpaidStatus}>{statusCounts.unpaid}</span>}
-          {statusCounts.done > 0 && <span className={styles.badgeDone}>{statusCounts.done}</span>}
-          {statusCounts.fail > 0 && <span className={styles.badgeFail}>{statusCounts.fail}</span>}
-          {statusCounts.fixed > 0 && <span className={styles.badgeFixed}>{statusCounts.fixed}</span>}
-          {statusCounts.wrong > 0 && <span className={styles.badgeWrong}>{statusCounts.wrong}</span>}
+          {COUNTED_STATUSES.map(
+            (st) => statusCounts[st] > 0 && (
+              <span key={st} className={BADGE_CLASS[st]}>{statusCounts[st]}</span>
+            )
+          )}
         </div>
       </div>
 

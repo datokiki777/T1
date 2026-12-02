@@ -4,8 +4,9 @@ import { generateId, now } from "../../../shared/lib/id";
 import type { ClientRow, DoneStatus } from "../../../shared/types/domain";
 import { createPersistHelper } from "../persistHelper";
 import type { AppState } from "../types";
+import { ALL_STATUSES } from "../../../shared/lib/statuses";
 
-const STATUS_CYCLE: DoneStatus[] = ["none", "unpaid", "done", "fail", "fixed", "wrong"];
+const STATUS_CYCLE: DoneStatus[] = ALL_STATUSES;
 
 export interface ClientRowsSlice {
   clientRows: ClientRow[];

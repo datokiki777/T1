@@ -1,8 +1,9 @@
 import type { ClientRow, DoneStatus, Group, Period } from "../types/domain";
 import { generateId, now } from "./id";
 import { buildBackupPayload, validateBackupPayload, type ValidationResult } from "./backup";
+import { ALL_STATUSES } from "./statuses";
 
-const VALID_STATUSES: DoneStatus[] = ["none", "done", "fail", "fixed", "wrong"];
+const VALID_STATUSES: DoneStatus[] = ALL_STATUSES;
 
 /**
  * Shape of a single row/period/group in the OLD vanilla-JS app's state

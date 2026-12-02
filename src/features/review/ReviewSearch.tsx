@@ -7,14 +7,7 @@ import { looksLikeUrl } from "../../shared/lib/url";
 import { findWorkerGroups } from "../../shared/lib/workerSearch";
 import type { StatusCounts } from "../../shared/types/domain";
 import styles from "./ReviewSearch.module.css";
-
-const STATUS_LABEL: Record<string, string> = {
-  done: "Done",
-  fail: "Fail",
-  fixed: "Fixed",
-  wrong: "Wrong",
-  unpaid: "Unpaid",
-};
+import { STATUS_LABEL, COUNTED_STATUSES } from "../../shared/lib/statuses";
 
 function Highlighted({ text, query }: { text: string; query: string }) {
   const parts = highlightParts(text, query);
@@ -27,13 +20,19 @@ function Highlighted({ text, query }: { text: string; query: string }) {
   );
 }
 
-const COUNT_PILLS: { key: keyof StatusCounts; label: string; className: string }[] = [
-  { key: "done", label: "Done", className: styles.countDone },
-  { key: "fail", label: "Fail", className: styles.countFail },
-  { key: "fixed", label: "Fixed", className: styles.countFixed },
-  { key: "wrong", label: "Wrong", className: styles.countWrong },
-  { key: "unpaid", label: "Unpaid", className: styles.countUnpaid },
-];
+const COUNT_PILL_CLASS: Record<(typeof COUNTED_STATUSES)[number], string> = {
+  unpaid: styles.countUnpaid,
+  done: styles.countDone,
+  fail: styles.countFail,
+  fixed: styles.countFixed,
+  wrong: styles.countWrong,
+};
+
+const COUNT_PILLS = COUNTED_STATUSES.map((key) => ({
+  key,
+  label: STATUS_LABEL[key],
+  className: COUNT_PILL_CLASS[key],
+}));
 
 function CountPills({ counts, large }: { counts: StatusCounts; large?: boolean }) {
   return (

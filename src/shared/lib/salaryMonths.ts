@@ -2,6 +2,7 @@ import type { ClientRow, Group, Period } from "../types/domain";
 import { parseMoney } from "./money";
 import { getPeriodsForGroup } from "./entityLookup";
 import { parseDateOnly } from "./dates";
+import { isExcludedFromTotals } from "./statuses";
 
 /**
  * Salary months.
@@ -164,7 +165,7 @@ export function computeGroupSalaryMonths(
   const cands: Cand[] = [];
   for (const row of rows) {
     const period = periodById.get(row.periodId);
-    if (!period || row.status === "wrong") continue;
+    if (!period || isExcludedFromTotals(row.status)) continue;
     if (!rowAmounts(row).hasMoney) continue;
     cands.push({ row, own: parseDateOnly(row.visitDate), byPeriod: periodDate(period) });
   }
