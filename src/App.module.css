@@ -130,18 +130,22 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--border-soft);
+  border: 1px solid rgba(122, 162, 255, 0.5);
   border-radius: var(--radius-pill);
-  background: rgba(0, 0, 0, 0.22);
-  color: var(--text-muted);
+  background: linear-gradient(180deg, rgba(122, 162, 255, 0.22), rgba(122, 162, 255, 0.1));
+  color: #dbe6ff;
   cursor: pointer;
   font-size: var(--font-lg);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 3px 8px rgba(0, 0, 0, 0.28);
 }
 
 .settingsBtnActive {
   background: var(--accent);
   color: #071633;
-  box-shadow: 0 2px 8px rgba(255, 196, 64, 0.21);
+  border-color: var(--accent);
+  box-shadow: 0 2px 8px rgba(255, 196, 64, 0.3);
 }
 
 /* Segmented-capsule look: a rounded track holding pill tabs, matching the
