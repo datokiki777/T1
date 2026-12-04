@@ -4,6 +4,7 @@ import { parseMoney } from "../../shared/lib/money";
 import { formatPeriodDate, getPeriodPaidStatus, isPeriodCurrentToday } from "../../shared/lib/dates";
 import { STATUS_LABEL } from "../../shared/lib/statuses";
 import { looksLikeUrl } from "../../shared/lib/url";
+import { isVisitCurrentToday } from "../../shared/lib/visit";
 import { useOpenClientInEdit } from "../navigation/useOpenClientInEdit";
 import { useBackToClose } from "../../shared/hooks/useBackToClose";
 import type { ClientRow, Group, Period } from "../../shared/types/domain";
@@ -110,7 +111,11 @@ export function ReviewPeriodCard({
         {rows.map((row) => (
           <div
             key={row.id}
-            className={styles.clientItem}
+            className={
+              isVisitCurrentToday(row.visitDate, row.visitDays)
+                ? `${styles.clientItem} ${styles.clientItemCurrent}`
+                : styles.clientItem
+            }
             onPointerDown={() => startLongPress(row.id)}
             onPointerUp={clearPressTimer}
             onPointerLeave={clearPressTimer}

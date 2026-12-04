@@ -1,4 +1,4 @@
-import { daysBetweenInclusive, formatDateForRange } from "./dates";
+import { daysBetweenInclusive, formatDateForRange, parseDateOnly, startOfDay } from "./dates";
 
 /**
  * Whether a client's visit (a start date and/or a number of days) fits
@@ -27,4 +27,26 @@ export function getVisitProblem(opts: {
     return `This client has ${days} days, but the period (${periodText}) is only ${daysBetweenInclusive(from, to)} days long.`;
   }
   return null;
+}
+
+/**
+ * Whether today falls inside a client's visit: from the visit date for
+ * `visitDays` days (1 when only a date is set). No visit date → never
+ * "current". `today` is injectable for tests.
+ */
+export function isVisitCurrentToday(
+  visitDate: string | null | undefined,
+  visitDays: number | null | undefined,
+  today: Date = new Date()
+): boolean {
+  const start = parseDateOnly(visitDate);
+  if (!start) return false;
+  const first = startOfDay(start).getTime();
+  const last = new Date(
+    start.getFullYear(),
+    start.getMonth(),
+    start.getDate() + Math.max(1, visitDays ?? 1) - 1
+  ).getTime();
+  const t = startOfDay(today).getTime();
+  return t >= first && t <= last;
 }

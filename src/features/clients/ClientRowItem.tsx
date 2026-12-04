@@ -1,3 +1,4 @@
+import { isVisitCurrentToday } from "../../shared/lib/visit";
 import { Fragment, useState } from "react";
 import { useAppStore } from "../../app/store";
 import { confirmDialog, promptDialog } from "../../shared/modal/modalStore";
@@ -120,7 +121,11 @@ export function ClientRowItem({
     <tr
       data-row-id={row.id}
       className={
-        [isExcludedFromTotals(row.status) && styles.wrongRow, isHighlighted && styles.highlighted]
+        [
+          isExcludedFromTotals(row.status) && styles.wrongRow,
+          isVisitCurrentToday(row.visitDate, row.visitDays) && styles.currentRow,
+          isHighlighted && styles.highlighted,
+        ]
           .filter(Boolean)
           .join(" ") || undefined
       }

@@ -295,6 +295,16 @@ tr[data-row-id] td:first-child {
   border-left: 3px solid var(--border-soft);
 }
 
+/* The client whose visit (date + days) covers today — same subtle green
+   as the running period, so "who is today" reads at a glance. */
+.currentRow td {
+  background: rgba(53, 208, 127, 0.1);
+}
+
+tr[data-row-id].currentRow td:first-child {
+  border-left-color: var(--success);
+}
+
 .highlighted {
   animation: rowHighlight 3.5s ease-out;
 }

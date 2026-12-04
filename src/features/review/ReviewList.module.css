@@ -321,6 +321,12 @@
   cursor: pointer;
 }
 
+/* Visit covers today → subtle green, matching the running period. */
+.clientItemCurrent {
+  background: rgba(53, 208, 127, 0.12);
+  border-left: 3px solid var(--success);
+}
+
 .clientMain {
   min-width: 0;
   flex: 1;

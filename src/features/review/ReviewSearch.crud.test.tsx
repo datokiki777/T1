@@ -138,6 +138,39 @@ describe("Review/Search module — matches the old app's search behavior", () =>
     expect(screen.getByText(/wants a discount/)).toBeInTheDocument();
   });
 
+  it("the client whose visit covers today is marked current in Review and Edit; others are not", async () => {
+    const user = userEvent.setup();
+    mockModalPrompt("Today Group");
+
+    render(<App />);
+    await screen.findByText("Select group");
+    await setupOneClient(user);
+
+    const rowId = useAppStore.getState().clientRows[0].id;
+    const d = new Date();
+    const iso = (x: Date) =>
+      `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`;
+    const yesterday = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1);
+
+    act(() => {
+      useAppStore.getState().updateClientRow(rowId, { visitDate: iso(d), visitDays: 1 });
+    });
+    expect(document.querySelector(`tr[data-row-id="${rowId}"]`)!.className).toMatch(/currentRow/);
+
+    await user.click(screen.getByRole("tab", { name: "Review" }));
+    await user.click((await screen.findByText(/clients/)).closest("summary")!);
+    expect((await screen.findByText("Acme Corp")).closest('[class*="clientItem"]')!.className).toMatch(
+      /clientItemCurrent/,
+    );
+
+    act(() => {
+      useAppStore.getState().updateClientRow(rowId, { visitDate: iso(yesterday), visitDays: 1 });
+    });
+    expect(screen.getByText("Acme Corp").closest('[class*="clientItem"]')!.className).not.toMatch(
+      /clientItemCurrent/,
+    );
+  });
+
   it("Android Back folds an open period card instead of leaving the app", async () => {
     const user = userEvent.setup();
     mockModalPrompt("Back Group");
