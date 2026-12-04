@@ -312,6 +312,10 @@
 .clientMain {
   min-width: 0;
   flex: 1;
+  /* Always span the full card width (the card is a column on phones with
+     align-items: flex-start), so the 📅 button's margin-left:auto pins it
+     to the right edge whether or not there is a long comment. */
+  align-self: stretch;
 }
 
 .clientNameRow {
