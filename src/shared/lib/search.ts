@@ -1,7 +1,7 @@
 import type { ClientRow, DoneStatus, Group, Period } from "../types/domain";
 import { parseMoney } from "./money";
 import { formatMoney } from "./calc";
-import { formatPeriodDate } from "./dates";
+import { formatPeriodDate, parseDateOnly } from "./dates";
 import { getPeriodById } from "./entityLookup";
 
 export interface SearchIndexItem {
@@ -15,9 +15,62 @@ export interface SearchIndexItem {
   customer: string;
   city: string;
   comment: string;
+  /** Visit as shown on the card ("05/12/2026 · 3 days"), "" when unset. */
+  visit: string;
+  /** Every day of the visit window as dd/mm/yyyy — what a typed date is matched against. */
+  visitDates: string[];
   amount: string; // formatted for display
   expense: string;
   status: DoneStatus;
+}
+
+/** Longest visit window we expand into individual days (sanity cap). */
+const MAX_VISIT_DAYS = 60;
+
+function describeVisit(
+  visitDate: string | null | undefined,
+  visitDays: number | null | undefined
+): { visit: string; visitDates: string[] } {
+  const start = parseDateOnly(visitDate);
+  if (!start) return { visit: "", visitDates: [] };
+  const days = Math.min(MAX_VISIT_DAYS, Math.max(1, visitDays ?? 1));
+  const visitDates: string[] = [];
+  for (let i = 0; i < days; i++) {
+    const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+    const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    visitDates.push(formatPeriodDate(iso));
+  }
+  const first = visitDates[0];
+  return { visit: days > 1 ? `${first} · ${days} days` : first, visitDates };
+}
+
+// "5.12", "05/12", "5-1-2026", "05/1" — digits with a . / - separator.
+const DATE_LIKE = /^\d{1,2}[./-]\d{0,2}([./-]\d{0,4})?$/;
+
+/**
+ * Turns a typed date (European order: day, month, year) into the prefixes
+ * the stored dd/mm/yyyy strings may start with, or null when the text does
+ * not look like a date (so plain numbers like "12" or "2026" never match).
+ *
+ * A one-digit month with no year yet is ambiguous — "5/1" is January *or*
+ * the start of 10/11/12 typed so far — so both prefixes are returned:
+ * "5.1" → ["05/1", "05/01"]. With a year it is unambiguous: "5.1.2026" →
+ * ["05/01/2026"].
+ */
+export function datePrefixesFromQuery(query: string): string[] | null {
+  const q = query.trim();
+  if (!DATE_LIKE.test(q)) return null;
+  const parts = q.split(/[./-]/);
+  const day = parts[0].padStart(2, "0");
+  const month = parts[1] ?? "";
+  const year = parts[2];
+  const tail = year !== undefined ? `/${year}` : "";
+
+  if (month.length === 1) {
+    const padded = `${day}/0${month}${tail}`;
+    return year !== undefined ? [padded] : [`${day}/${month}`, padded];
+  }
+  return [`${day}/${month}${tail}`];
 }
 
 /**
@@ -39,6 +92,8 @@ export function buildSearchIndex(
     const comment = row.comment.trim();
     if (!customer && !city && !comment) continue;
 
+    const { visit, visitDates } = describeVisit(row.visitDate, row.visitDays);
+
     const period = getPeriodById(periods, row.periodId);
     if (!period) continue;
     const group = groupById.get(period.groupId);
@@ -55,6 +110,8 @@ export function buildSearchIndex(
       customer,
       city,
       comment,
+      visit,
+      visitDates,
       amount: formatMoney(parseMoney(row.amount) || 0),
       expense: formatMoney(parseMoney(row.expense) || 0),
       status: row.status,
@@ -66,18 +123,23 @@ export function buildSearchIndex(
 
 /**
  * Filters the index by a query against customer name, city/address, and
- * comment/notes — partial, case-insensitive substring match. Results are
+ * comment/notes (and visit days, when the query looks like a date) — partial, case-insensitive substring match. Results are
  * capped at 40, matching the old app's renderSearchResults limit.
  */
 export function searchIndex(index: SearchIndexItem[], query: string): SearchIndexItem[] {
   const q = query.trim().toLowerCase();
   if (!q) return [];
 
+  const datePrefixes = datePrefixesFromQuery(q);
+
   const matches = index.filter(
     (item) =>
       item.customer.toLowerCase().includes(q) ||
       item.city.toLowerCase().includes(q) ||
-      item.comment.toLowerCase().includes(q)
+      item.comment.toLowerCase().includes(q) ||
+      // A typed date finds every client whose visit window covers that day.
+      (datePrefixes !== null &&
+        item.visitDates.some((d) => datePrefixes.some((pre) => d.startsWith(pre))))
   );
 
   return matches.slice(0, 40);

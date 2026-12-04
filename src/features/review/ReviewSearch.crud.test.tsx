@@ -171,6 +171,32 @@ describe("Review/Search module — matches the old app's search behavior", () =>
     );
   });
 
+  it("typing a European date finds the client whose visit covers it and shows the Visit line", async () => {
+    const user = userEvent.setup();
+    mockModalPrompt("Date Group");
+
+    render(<App />);
+    await screen.findByText("Select group");
+    await setupOneClient(user);
+
+    const rowId = useAppStore.getState().clientRows[0].id;
+    act(() => {
+      useAppStore.getState().updateClientRow(rowId, { visitDate: "2026-03-10", visitDays: 3 });
+    });
+
+    await user.click(screen.getByRole("tab", { name: "Review" }));
+    const input = await screen.findByPlaceholderText(/Search client/);
+    await user.type(input, "11/03");
+
+    const resultCards = () => document.querySelectorAll('[class*="resultCard"]');
+    expect(await screen.findByText("10/03/2026 · 3 days")).toBeInTheDocument();
+    expect(resultCards()).toHaveLength(1);
+
+    await user.clear(input);
+    await user.type(input, "13/03");
+    expect(resultCards()).toHaveLength(0);
+  });
+
   it("Android Back folds an open period card instead of leaving the app", async () => {
     const user = userEvent.setup();
     mockModalPrompt("Back Group");

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { buildSearchIndex, searchIndex, highlightParts } from "./search";
+import { buildSearchIndex, searchIndex, highlightParts, datePrefixesFromQuery } from "./search";
 import type { ClientRow, Group, Period } from "../types/domain";
 
 function makeGroup(overrides: Partial<Group> = {}): Group {
@@ -149,5 +149,55 @@ describe("highlightParts", () => {
     expect(() => highlightParts("a.b (c)", "(c)")).not.toThrow();
     const parts = highlightParts("a.b (c)", "(c)");
     expect(parts.some((p) => p.match && p.text === "(c)")).toBe(true);
+  });
+});
+
+describe("searching by visit date", () => {
+  const index = buildSearchIndex(
+    [makeGroup()],
+    [makePeriod()],
+    [
+      makeRow({ id: "r1", customer: "Alpha", visitDate: "2026-01-05", visitDays: 3 }), // 05,06,07/01
+      makeRow({ id: "r2", customer: "Beta", visitDate: "2026-01-15", visitDays: null }), // 15/01 only
+      makeRow({ id: "r3", customer: "Gamma", visitDate: null, visitDays: null }),
+    ]
+  );
+
+  it("builds the visit text and every covered day", () => {
+    expect(index[0].visit).toBe("05/01/2026 · 3 days");
+    expect(index[0].visitDates).toEqual(["05/01/2026", "06/01/2026", "07/01/2026"]);
+    expect(index[1].visit).toBe("15/01/2026");
+    expect(index[2].visit).toBe("");
+  });
+
+  it("finds a client on any day of a multi-day visit, not just the first", () => {
+    expect(searchIndex(index, "05/01").map((r) => r.rowId)).toEqual(["r1"]);
+    expect(searchIndex(index, "07/01/2026").map((r) => r.rowId)).toEqual(["r1"]);
+    expect(searchIndex(index, "08/01")).toEqual([]);
+  });
+
+  it("accepts European shorthand: 5.1, 5-1-2026, and a partial month while typing", () => {
+    expect(searchIndex(index, "5.1").map((r) => r.rowId)).toEqual(["r1"]);
+    expect(searchIndex(index, "6-1-2026").map((r) => r.rowId)).toEqual(["r1"]);
+    expect(searchIndex(index, "15/0").map((r) => r.rowId)).toEqual(["r2"]);
+  });
+
+  it("does not mistake 5/1 for 15/01 (day is padded), and 5/1 also finds January", () => {
+    expect(searchIndex(index, "5/1").map((r) => r.rowId)).toEqual(["r1"]);
+  });
+
+  it("plain numbers never match dates", () => {
+    expect(searchIndex(index, "01")).toEqual([]);
+    expect(searchIndex(index, "2026")).toEqual([]);
+  });
+
+  it("datePrefixesFromQuery only accepts date-shaped text", () => {
+    expect(datePrefixesFromQuery("5.12")).toEqual(["05/12"]);
+    expect(datePrefixesFromQuery("5.1")).toEqual(["05/1", "05/01"]);
+    expect(datePrefixesFromQuery("5.1.2026")).toEqual(["05/01/2026"]);
+    expect(datePrefixesFromQuery("05/")).toEqual(["05/"]);
+    expect(datePrefixesFromQuery("12")).toBeNull();
+    expect(datePrefixesFromQuery("acme")).toBeNull();
+    expect(datePrefixesFromQuery("1/2/3/4")).toBeNull();
   });
 });
