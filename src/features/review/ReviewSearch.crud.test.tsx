@@ -189,8 +189,10 @@ describe("Review/Search module — matches the old app's search behavior", () =>
     await user.type(input, "11/03");
 
     const resultCards = () => document.querySelectorAll('[class*="resultCard"]');
-    expect(await screen.findByText("10/03/2026 · 3 days")).toBeInTheDocument();
     expect(resultCards()).toHaveLength(1);
+    // The typed date is highlighted on the Visit line, on the day that matched.
+    const mark = (await screen.findByText("11/03", { selector: "mark" })) as HTMLElement;
+    expect(mark.parentElement!.textContent).toContain("11/03/2026 · 3 days from 10/03/2026");
 
     await user.clear(input);
     await user.type(input, "13/03");

@@ -1,6 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useAppStore } from "../../app/store";
-import { buildSearchIndex, searchIndex, highlightParts, type SearchIndexItem } from "../../shared/lib/search";
+import {
+  buildSearchIndex,
+  searchIndex,
+  highlightParts,
+  visitDisplayParts,
+  type SearchIndexItem,
+} from "../../shared/lib/search";
 import { useOpenClientInEdit } from "../navigation/useOpenClientInEdit";
 import { confirmDialog } from "../../shared/modal/modalStore";
 import { looksLikeUrl } from "../../shared/lib/url";
@@ -165,7 +171,14 @@ export function ReviewSearch() {
                 </span>
                 {item.visit && (
                   <span>
-                    <b>Visit:</b> {item.visit}
+                    <b>Visit:</b>{" "}
+                    {visitDisplayParts(item, query).map((part, i) =>
+                      part.match ? (
+                        <mark key={i} className={styles.mark}>{part.text}</mark>
+                      ) : (
+                        <span key={i}>{part.text}</span>
+                      )
+                    )}
                   </span>
                 )}
                 <span>

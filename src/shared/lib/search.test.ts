@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { buildSearchIndex, searchIndex, highlightParts, datePrefixesFromQuery } from "./search";
+import { buildSearchIndex, searchIndex, highlightParts, datePrefixesFromQuery, visitDisplayParts } from "./search";
 import type { ClientRow, Group, Period } from "../types/domain";
 
 function makeGroup(overrides: Partial<Group> = {}): Group {
@@ -199,5 +199,31 @@ describe("searching by visit date", () => {
     expect(datePrefixesFromQuery("12")).toBeNull();
     expect(datePrefixesFromQuery("acme")).toBeNull();
     expect(datePrefixesFromQuery("1/2/3/4")).toBeNull();
+  });
+});
+
+describe("visitDisplayParts", () => {
+  const item = {
+    visit: "10/03/2026 · 3 days",
+    visitDates: ["10/03/2026", "11/03/2026", "12/03/2026"],
+  };
+
+  it("marks the matched part of the first day and keeps the day count", () => {
+    expect(visitDisplayParts(item, "10/03")).toEqual([
+      { text: "10/03", match: true },
+      { text: "/2026 · 3 days", match: false },
+    ]);
+  });
+
+  it("on a later day shows that day, marked, and where the visit starts", () => {
+    expect(visitDisplayParts(item, "11.3.2026")).toEqual([
+      { text: "11/03/2026", match: true },
+      { text: " · 3 days from 10/03/2026", match: false },
+    ]);
+  });
+
+  it("is unmarked for non-date queries and empty without a visit", () => {
+    expect(visitDisplayParts(item, "acme")).toEqual([{ text: "10/03/2026 · 3 days", match: false }]);
+    expect(visitDisplayParts({ visit: "", visitDates: [] }, "10/03")).toEqual([]);
   });
 });

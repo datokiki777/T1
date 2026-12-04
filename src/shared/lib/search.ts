@@ -145,6 +145,36 @@ export function searchIndex(index: SearchIndexItem[], query: string): SearchInde
   return matches.slice(0, 40);
 }
 
+/**
+ * The "Visit:" line of a result as highlight parts. When the query is a
+ * date, the part of the covered day that matches is marked — and for a
+ * multi-day visit matched on a later day, that matched day is the one
+ * shown ("11/03/2026 · 3 days from 10/03/2026"), so it is obvious why the
+ * client came up.
+ */
+export function visitDisplayParts(
+  item: Pick<SearchIndexItem, "visit" | "visitDates">,
+  query: string
+): HighlightPart[] {
+  if (!item.visit) return [];
+  const prefixes = datePrefixesFromQuery(query);
+  if (prefixes) {
+    const idx = item.visitDates.findIndex((d) => prefixes.some((p) => d.startsWith(p)));
+    if (idx >= 0) {
+      const day = item.visitDates[idx];
+      const pre = prefixes.find((p) => day.startsWith(p)) ?? "";
+      const total = item.visitDates.length;
+      const tail =
+        total === 1 ? "" : idx === 0 ? ` · ${total} days` : ` · ${total} days from ${item.visitDates[0]}`;
+      return [
+        { text: day.slice(0, pre.length), match: true },
+        { text: day.slice(pre.length) + tail, match: false },
+      ].filter((part) => part.text !== "");
+    }
+  }
+  return [{ text: item.visit, match: false }];
+}
+
 export interface HighlightPart {
   text: string;
   match: boolean;
