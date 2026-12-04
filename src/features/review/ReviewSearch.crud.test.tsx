@@ -138,6 +138,33 @@ describe("Review/Search module — matches the old app's search behavior", () =>
     expect(screen.getByText(/wants a discount/)).toBeInTheDocument();
   });
 
+  it("Android Back folds an open period card instead of leaving the app", async () => {
+    const user = userEvent.setup();
+    mockModalPrompt("Back Group");
+
+    render(<App />);
+    await screen.findByText("Select group");
+    await setupOneClient(user);
+
+    await user.click(screen.getByRole("tab", { name: "Review" }));
+    const summary = (await screen.findByText(/clients/)).closest("summary")!;
+    const details = summary.closest("details")!;
+    await user.click(summary);
+    expect(details.open).toBe(true);
+
+    await act(async () => {
+      window.history.back();
+      await new Promise((r) => setTimeout(r, 20));
+    });
+    expect(details.open).toBe(false);
+
+    // Folding by tapping leaves no extra history entry to trip over.
+    await user.click(summary);
+    expect(details.open).toBe(true);
+    await user.click(summary);
+    expect(details.open).toBe(false);
+  });
+
   it("a collapsed group card shows every status color present (not just Done), matching the old app", async () => {
     const user = userEvent.setup();
     mockModalPrompt("Multi Status Group");

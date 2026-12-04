@@ -5,6 +5,7 @@ import { formatPeriodDate, getPeriodPaidStatus, isPeriodCurrentToday } from "../
 import { STATUS_LABEL } from "../../shared/lib/statuses";
 import { looksLikeUrl } from "../../shared/lib/url";
 import { useOpenClientInEdit } from "../navigation/useOpenClientInEdit";
+import { useBackToClose } from "../../shared/hooks/useBackToClose";
 import type { ClientRow, Group, Period } from "../../shared/types/domain";
 import styles from "./ReviewList.module.css";
 
@@ -37,6 +38,11 @@ export function ReviewPeriodCard({
   const pressTimer = useRef<number | null>(null);
   const [visitModalRowId, setVisitModalRowId] = useState<string | null>(null);
   const visitModalRow = rows.find((r) => r.id === visitModalRowId) ?? null;
+  // Controlled <details>, so Android Back can fold the card (and its visit
+  // modal, topmost first) instead of leaving the app.
+  const [open, setOpen] = useState(false);
+  useBackToClose(open, () => setOpen(false));
+  useBackToClose(visitModalRowId !== null, () => setVisitModalRowId(null));
 
   function clearPressTimer() {
     if (pressTimer.current !== null) {
@@ -58,16 +64,23 @@ export function ReviewPeriodCard({
   }
 
   return (
-    <details className={styles.periodCard}>
+    <details className={styles.periodCard} open={open}>
       <summary
         className={isPeriodCurrentToday(period) ? styles.periodSummaryCurrent : styles.periodSummary}
+        onClick={(e) => {
+          e.preventDefault();
+          setOpen((v) => !v);
+        }}
       >
-        <div className={styles.periodMeta}>
-          <div className={styles.periodRange}>
-            {formatPeriodDate(period.fromDate)} → {formatPeriodDate(period.toDate)}
-          </div>
-          <div className={styles.periodMini}>
-            {rows.length} clients{period.carNumber ? ` · 🚗 ${period.carNumber}` : ""}
+        <div className={styles.periodHead}>
+          <span className={styles.periodChevron} aria-hidden="true">▸</span>
+          <div className={styles.periodMeta}>
+            <div className={styles.periodRange}>
+              {formatPeriodDate(period.fromDate)} → {formatPeriodDate(period.toDate)}
+            </div>
+            <div className={styles.periodMini}>
+              {rows.length} clients{period.carNumber ? ` · 🚗 ${period.carNumber}` : ""}
+            </div>
           </div>
         </div>
         <div className={styles.periodSums}>

@@ -166,10 +166,47 @@
   padding: var(--space-4);
 }
 
+/* Raised, blue-tinted card with a round chevron badge — reads as a
+   tappable, foldable section; the border brightens while it is open. */
 .periodCard {
-  background: var(--surface-3);
-  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(180deg, rgba(122, 162, 255, 0.14), rgba(122, 162, 255, 0.05)),
+    var(--surface-3);
+  border: 1px solid rgba(122, 162, 255, 0.3);
+  border-radius: var(--radius-md);
   overflow: hidden;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+.periodCard[open] {
+  border-color: rgba(122, 162, 255, 0.55);
+}
+
+.periodHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.periodChevron {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(122, 162, 255, 0.3);
+  color: #dbe6ff;
+  font-size: var(--font-sm);
+  transition: transform 0.15s ease;
+}
+
+.periodCard[open] .periodChevron {
+  transform: rotate(90deg);
 }
 
 .periodSummary {
