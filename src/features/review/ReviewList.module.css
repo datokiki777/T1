@@ -191,24 +191,6 @@
   min-width: 0;
 }
 
-.periodChevron {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: rgba(122, 162, 255, 0.3);
-  color: #dbe6ff;
-  font-size: var(--font-sm);
-  transition: transform 0.15s ease;
-}
-
-.periodCard[open] .periodChevron {
-  transform: rotate(90deg);
-}
-
 .periodSummary {
   display: flex;
   justify-content: space-between;

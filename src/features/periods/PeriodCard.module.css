@@ -83,11 +83,6 @@
   margin-left: auto;
 }
 
-.chevron {
-  color: var(--text-muted);
-  flex-shrink: 0;
-}
-
 .body {
   display: flex;
   flex-direction: column;

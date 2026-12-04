@@ -1,0 +1,17 @@
+.badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(122, 162, 255, 0.3);
+  color: #ffffff;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.open {
+  transform: rotate(90deg);
+  background: rgba(122, 162, 255, 0.55);
+}

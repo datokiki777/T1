@@ -6,6 +6,7 @@ import { confirmDialog } from "../../shared/modal/modalStore";
 import { getPeriodById, getGroupById, getRowsForPeriod } from "../../shared/lib/entityLookup";
 import { ClientRowItem } from "../clients/ClientRowItem";
 import styles from "./PeriodCard.module.css";
+import { ChevronBadge } from "../../shared/ui/ChevronBadge";
 
 export function PeriodCard({ periodId }: { periodId: string }) {
   const period = useAppStore((s) => getPeriodById(s.periods, periodId));
@@ -99,7 +100,7 @@ export function PeriodCard({ periodId }: { periodId: string }) {
         <span className={styles.meta}>
           {formatPeriodDate(period.fromDate)} → {formatPeriodDate(period.toDate)}
         </span>
-        <span className={styles.chevron}>{collapsed ? "▸" : "▾"}</span>
+        <ChevronBadge open={!collapsed} />
       </button>
 
       {!collapsed && (

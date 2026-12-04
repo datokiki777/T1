@@ -9,6 +9,7 @@ import { useOpenClientInEdit } from "../navigation/useOpenClientInEdit";
 import { useBackToClose } from "../../shared/hooks/useBackToClose";
 import type { ClientRow, Group, Period } from "../../shared/types/domain";
 import styles from "./ReviewList.module.css";
+import { ChevronBadge } from "../../shared/ui/ChevronBadge";
 
 /** How long a press must be held before jumping to that client in Edit
  * mode counts as intentional (ms) — same threshold as the group
@@ -74,7 +75,7 @@ export function ReviewPeriodCard({
         }}
       >
         <div className={styles.periodHead}>
-          <span className={styles.periodChevron} aria-hidden="true">▸</span>
+          <ChevronBadge open={open} />
           <div className={styles.periodMeta}>
             <div className={styles.periodRange}>
               {formatPeriodDate(period.fromDate)} → {formatPeriodDate(period.toDate)}

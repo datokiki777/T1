@@ -9,6 +9,7 @@ import type { DoneStatus } from "../../shared/types/domain";
 import styles from "./OverviewSection.module.css";
 import { STATUS_LABEL, COUNTED_STATUSES } from "../../shared/lib/statuses";
 import { useBackToClose } from "../../shared/hooks/useBackToClose";
+import { ChevronBadge } from "../../shared/ui/ChevronBadge";
 
 // CSS class pair (idle/active) for each status's badge button.
 const BADGE_CLASS: Record<(typeof COUNTED_STATUSES)[number], { idle: string; active: string }> = {
@@ -114,7 +115,7 @@ export function OverviewSection() {
           onClick={() => setCollapsed((v) => !v)}
           aria-expanded={!collapsed}
         >
-          <span className={styles.chevron}>{collapsed ? "▸" : "▾"}</span>
+          <ChevronBadge open={!collapsed} />
           <span className={styles.title}>📊 Overview</span>
         </button>
         <div className={styles.toggle}>
