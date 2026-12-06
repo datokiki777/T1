@@ -301,6 +301,10 @@
   touch-action: manipulation;
   user-select: none;
   cursor: pointer;
+  /* The card is "clickable" (cursor + long-press), so Android Chrome paints
+     its default blue tap highlight over the whole card when a button inside
+     is tapped (e.g. the 📅 icon) and it stays visible behind the modal. */
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Visit covers today → subtle green, matching the running period. */
