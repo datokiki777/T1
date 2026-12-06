@@ -113,6 +113,20 @@
   padding: var(--space-3) var(--space-4);
 }
 
+/* Phones: the client table scrolls sideways and the 📅 button sits at its
+   right end, so a panel anchored at the table's left edge opened out of
+   sight. Sticky keeps it at the visible left edge wherever the table is
+   scrolled — date and days are right there. Wider screens are unchanged. */
+@media (max-width: 760px) {
+  .visitPanel {
+    position: sticky;
+    left: var(--space-3);
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--space-5));
+    box-sizing: border-box;
+  }
+}
+
 .visitPanelField {
   display: flex;
   flex-direction: column;

@@ -81,9 +81,10 @@ describe("client days vs. period dates", () => {
     expect(useAppStore.getState().highlightedPeriodId).toBeNull();
     // Not 3 — the problematic value was checked BEFORE saving, so
     // declining "Edit period" means it was never written in the first
-    // place, not written-then-silently-kept.
-    expect(useAppStore.getState().clientRows[0].visitDays).toBeNull();
-    expect(screen.getByRole("button", { name: "Set number of days" })).toHaveTextContent("—");
+    // place, not written-then-silently-kept. It stays at the 1 day that
+    // picking the date marked automatically.
+    expect(useAppStore.getState().clientRows[0].visitDays).toBe(1);
+    expect(screen.getByRole("button", { name: "Set number of days" })).toHaveTextContent("1");
   });
 
   it("more days than the whole period (no date): warns; 'Keep as is' discards the day count entirely", async () => {
@@ -110,5 +111,21 @@ describe("client days vs. period dates", () => {
     await waitFor(() => expect(getModalOpenCount()).toBeGreaterThan(0));
     await waitFor(() => expect(useAppStore.getState().clientRows[0].visitDate).toBeNull());
     expect(screen.getByLabelText("Date")).toHaveValue("");
+  });
+
+  it("picking a date marks one day automatically; a days value already chosen is kept", async () => {
+    const user = userEvent.setup();
+    await setupClientInPeriod(user);
+
+    fireEvent.change(screen.getByLabelText("Date"), { target: { value: "2026-01-03" } });
+    expect(useAppStore.getState().clientRows[0].visitDays).toBe(1);
+    expect(screen.getByRole("button", { name: "Set number of days" })).toHaveTextContent("1");
+
+    await user.click(screen.getByRole("button", { name: "Set number of days" }));
+    await user.click(screen.getByRole("button", { name: "3" }));
+    expect(useAppStore.getState().clientRows[0].visitDays).toBe(3);
+
+    fireEvent.change(screen.getByLabelText("Date"), { target: { value: "2026-01-02" } });
+    expect(useAppStore.getState().clientRows[0].visitDays).toBe(3); // not reset to 1
   });
 });

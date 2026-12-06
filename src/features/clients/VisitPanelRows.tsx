@@ -35,7 +35,14 @@ export function VisitPanelRows({
             <input
               type="date"
               value={row.visitDate ?? ""}
-              onChange={(e) => updateVisit({ visitDate: e.target.value || null })}
+              onChange={(e) => {
+                const visitDate = e.target.value || null;
+                // Picking a date marks one day right away (a visit is at
+                // least a day); a days value already chosen is kept.
+                updateVisit(
+                  visitDate && row.visitDays == null ? { visitDate, visitDays: 1 } : { visitDate }
+                );
+              }}
             />
           </label>
           <div className={styles.visitPanelField}>

@@ -583,8 +583,7 @@ describe("Review/Search module — matches the old app's search behavior", () =>
     await user.click(screen.getByRole("button", { name: "Set visit date and days" }));
     fireEvent.change(screen.getByLabelText("Date"), { target: { value: "2026-10-15" } });
     await user.click(screen.getByRole("button", { name: "Set number of days" }));
-    const dayButtons = screen.getAllByRole("button").filter((b) => /^(10|[1-9])$/.test(b.textContent ?? ""));
-    await user.click(dayButtons[1]); // "2"
+    await user.click(screen.getByRole("button", { name: "2" })); // the modal's "2" (the trigger now shows the auto 1)
     await user.click(screen.getByRole("button", { name: "Done" }));
 
     await user.click(screen.getByRole("tab", { name: "Review" }));
