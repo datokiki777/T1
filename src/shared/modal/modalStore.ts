@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { t } from "../../i18n";
 
 export type ModalRequest =
   | {
@@ -44,8 +45,8 @@ export function confirmDialog(
     useModalStore.getState().open({
       kind: "confirm",
       message,
-      confirmLabel: opts?.confirmLabel ?? "Yes",
-      cancelLabel: opts?.cancelLabel ?? "Cancel",
+      confirmLabel: opts?.confirmLabel ?? t("common.yes"),
+      cancelLabel: opts?.cancelLabel ?? t("common.cancel"),
       danger: opts?.danger ?? false,
       resolve,
     });
@@ -67,8 +68,8 @@ export function promptDialog(
       message,
       defaultValue,
       inputMode: opts?.inputMode,
-      confirmLabel: opts?.confirmLabel ?? "OK",
-      cancelLabel: opts?.cancelLabel ?? "Cancel",
+      confirmLabel: opts?.confirmLabel ?? t("common.ok"),
+      cancelLabel: opts?.cancelLabel ?? t("common.cancel"),
       resolve,
     });
   });

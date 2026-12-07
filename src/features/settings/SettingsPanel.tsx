@@ -6,18 +6,21 @@ import { NumericTextField } from "../../shared/ui/NumericTextField";
 import packageJson from "../../../package.json";
 import styles from "./SettingsPanel.module.css";
 import { useBackToClose } from "../../shared/hooks/useBackToClose";
+import { LOCALES, getLocale, setLocale, useT } from "../../i18n";
+import { rich } from "../../i18n/rich";
 
 const CURRENCY_OPTIONS = [
-  { symbol: "€", label: "€ Euro" },
-  { symbol: "$", label: "$ US Dollar" },
-  { symbol: "£", label: "£ British Pound" },
-  { symbol: "₾", label: "₾ Georgian Lari" },
-  { symbol: "₽", label: "₽ Russian Ruble" },
-];
+  { symbol: "€", labelKey: "currency.eur" },
+  { symbol: "$", labelKey: "currency.usd" },
+  { symbol: "£", labelKey: "currency.gbp" },
+  { symbol: "₾", labelKey: "currency.gel" },
+  { symbol: "₽", labelKey: "currency.rub" },
+] as const;
 
 const CLEAR_CONFIRM_PHRASE = "DELETE";
 
 export function SettingsPanel() {
+  const t = useT();
   const settings = useAppStore((s) => s.settings);
   const updateSettings = useAppStore((s) => s.updateSettings);
   const clearAllData = useAppStore((s) => s.clearAllData);
@@ -51,10 +54,28 @@ export function SettingsPanel() {
   return (
     <div className={styles.wrap}>
       <section className={styles.card}>
-        <h2 className={styles.cardTitle}>New group defaults</h2>
+        <h2 className={styles.cardTitle}>{t("settings.language.title")}</h2>
+        <div className={styles.langRow} role="radiogroup" aria-label={t("settings.language.title")}>
+          {LOCALES.map((l) => (
+            <button
+              key={l.id}
+              type="button"
+              role="radio"
+              aria-checked={getLocale() === l.id}
+              className={getLocale() === l.id ? styles.langBtnActive : styles.langBtn}
+              onClick={() => setLocale(l.id)}
+            >
+              {l.label}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.card}>
+        <h2 className={styles.cardTitle}>{t("settings.defaults.title")}</h2>
         <div className={styles.fieldRow}>
           <label className={styles.field}>
-            <span>Default salary / month</span>
+            <span>{t("settings.defaults.salaryMonth")}</span>
             <NumericTextField
               syncKey="app-settings"
               value={settings.defaultSalary}
@@ -63,21 +84,20 @@ export function SettingsPanel() {
           </label>
         </div>
         <p className={styles.hint}>
-          This value is only used when creating a new group — existing groups
-          are not affected.
+          {t("settings.defaults.hintT1")}
         </p>
       </section>
 
       <section className={styles.card}>
-        <h2 className={styles.cardTitle}>Currency display</h2>
+        <h2 className={styles.cardTitle}>{t("settings.currency.title")}</h2>
         <div className={styles.field}>
-          <span>Currency symbol</span>
+          <span>{t("settings.currency.symbol")}</span>
           <button
             type="button"
             className={styles.currencyPickerBtn}
             onClick={() => setCurrencyPickerOpen(true)}
           >
-            {currentCurrency.label}
+            {t(currentCurrency.labelKey)}
           </button>
         </div>
         {currencyPickerOpen && (
@@ -86,7 +106,7 @@ export function SettingsPanel() {
             onClick={() => setCurrencyPickerOpen(false)}
           >
             <div className={styles.currencyModalCard} onClick={(e) => e.stopPropagation()}>
-              <div className={styles.currencyModalTitle}>Choose currency</div>
+              <div className={styles.currencyModalTitle}>{t("settings.currency.choose")}</div>
               <div className={styles.currencyModalList}>
                 {CURRENCY_OPTIONS.map((opt) => (
                   <button
@@ -102,7 +122,7 @@ export function SettingsPanel() {
                       setCurrencyPickerOpen(false);
                     }}
                   >
-                    {opt.label}
+                    {t(opt.labelKey)}
                   </button>
                 ))}
               </div>
@@ -111,62 +131,64 @@ export function SettingsPanel() {
                 className={styles.currencyModalClose}
                 onClick={() => setCurrencyPickerOpen(false)}
               >
-                Cancel
+                {t("common.cancel")}
               </button>
             </div>
           </div>
         )}
         <p className={styles.hint}>
-          This only changes how amounts are displayed — the stored numeric values stay unchanged.
+          {t("settings.currency.hint")}
         </p>
       </section>
 
       <section className={styles.card}>
-        <h2 className={styles.cardTitle}>Confirmation</h2>
+        <h2 className={styles.cardTitle}>{t("settings.confirm.title")}</h2>
         <label className={styles.toggleRow}>
           <input
             type="checkbox"
             checked={settings.confirmDestructiveActions}
             onChange={(e) => updateSettings({ confirmDestructiveActions: e.target.checked })}
           />
-          <span>Confirm destructive actions (group, period, client)</span>
+          <span>{t("settings.confirm.label")}</span>
         </label>
       </section>
 
       <section className={styles.card}>
-        <h2 className={styles.cardTitle}>Cloud Sync</h2>
+        <h2 className={styles.cardTitle}>{t("settings.cloud.title")}</h2>
         <CloudSyncSettings />
       </section>
 
       <section className={styles.card}>
-        <h2 className={styles.cardTitle}>Backup & Restore</h2>
+        <h2 className={styles.cardTitle}>{t("settings.backup.title")}</h2>
         <BackupPanel />
       </section>
 
       <section className={styles.card}>
-        <h2 className={styles.cardTitle}>App info</h2>
+        <h2 className={styles.cardTitle}>{t("settings.info.title")}</h2>
         <div className={styles.infoGrid}>
-          <span>Name</span>
+          <span>{t("settings.info.name")}</span>
           <span>{packageJson.name}</span>
-          <span>Version</span>
+          <span>{t("settings.info.version")}</span>
           <span>
             {packageJson.version} <span style={{ color: "var(--text-muted)" }}>({__BUILD_ID__})</span>
           </span>
-          <span>Built</span>
+          <span>{t("settings.info.built")}</span>
           <span>{new Date(__BUILD_TIME__).toLocaleString()}</span>
-          <span>Data</span>
+          <span>{t("settings.info.data")}</span>
           <span>
-            {groupsCount} groups · {periodsCount} periods · {rowsCount} clients
+            {t("settings.info.groups", { count: groupsCount })} · {t("review.periods", { count: periodsCount })} ·{" "}
+            {t("review.clients", { count: rowsCount })}
           </span>
         </div>
       </section>
 
       <section className={`${styles.card} ${styles.dangerCard}`}>
-        <h2 className={styles.cardTitle}>Delete all data</h2>
+        <h2 className={styles.cardTitle}>{t("settings.clear.title")}</h2>
         <p className={styles.hint}>
-          This permanently deletes every group, period, and client on this device.
-          This action is <b>irreversible</b>. Type <code>{CLEAR_CONFIRM_PHRASE}</code> exactly
-          to enable the button.
+          {rich(t("settings.clear.hint", { phrase: CLEAR_CONFIRM_PHRASE }), {
+            b: (c) => <b>{c}</b>,
+            code: (c) => <code>{c}</code>,
+          })}
         </p>
         <div className={styles.clearRow}>
           <input
@@ -175,7 +197,7 @@ export function SettingsPanel() {
             value={clearConfirmText}
             onChange={(e) => setClearConfirmText(e.target.value)}
             placeholder={CLEAR_CONFIRM_PHRASE}
-            aria-label={`Type "${CLEAR_CONFIRM_PHRASE}" to confirm deletion`}
+            aria-label={t("settings.clear.aria", { phrase: CLEAR_CONFIRM_PHRASE })}
           />
           <button
             type="button"
@@ -183,10 +205,10 @@ export function SettingsPanel() {
             disabled={!canClear || clearing}
             onClick={handleClearAllData}
           >
-            {clearing ? "Deleting…" : "Delete all data"}
+            {clearing ? t("settings.clear.busy") : t("settings.clear.title")}
           </button>
         </div>
-        {cleared && <div className={styles.clearedMessage}>All data deleted.</div>}
+        {cleared && <div className={styles.clearedMessage}>{t("settings.clear.done")}</div>}
       </section>
     </div>
   );

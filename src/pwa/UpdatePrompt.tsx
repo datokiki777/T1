@@ -1,5 +1,6 @@
 import { useRegisterSW } from "virtual:pwa-register/react";
 import styles from "./UpdatePrompt.module.css";
+import { useT } from "../i18n";
 
 const PERIODIC_CHECK_MS = 60 * 60 * 1000; // 1 hour
 
@@ -9,6 +10,7 @@ const PERIODIC_CHECK_MS = 60 * 60 * 1000; // 1 hour
  * registration-error messages. Uses vite-plugin-pwa's official React hook.
  */
 export function UpdatePrompt() {
+  const t = useT();
   const {
     needRefresh: [needRefresh, setNeedRefresh],
     offlineReady: [offlineReady, setOfflineReady],
@@ -36,17 +38,17 @@ export function UpdatePrompt() {
   if (needRefresh) {
     return (
       <div className={styles.banner} role="status">
-        <span>🔄 A new version is available.</span>
+        <span>{t("update.available")}</span>
         <div className={styles.actions}>
           <button
             type="button"
             className={styles.primary}
             onClick={() => updateServiceWorker(true)}
           >
-            Update
+            {t("update.update")}
           </button>
           <button type="button" className={styles.dismiss} onClick={() => setNeedRefresh(false)}>
-            Later
+            {t("update.later")}
           </button>
         </div>
       </div>
@@ -56,9 +58,9 @@ export function UpdatePrompt() {
   if (offlineReady) {
     return (
       <div className={styles.banner} role="status">
-        <span>✅ App is ready for offline use.</span>
+        <span>{t("update.offlineReady")}</span>
         <button type="button" className={styles.dismiss} onClick={() => setOfflineReady(false)}>
-          Got it
+          {t("update.gotIt")}
         </button>
       </div>
     );

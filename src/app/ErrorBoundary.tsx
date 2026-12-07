@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
+import { t } from "../i18n";
 
 interface Props {
   children: ReactNode;
@@ -45,7 +46,7 @@ export class ErrorBoundary extends Component<Props, State> {
             }}
           >
             <div style={{ fontWeight: 700, marginBottom: 10 }}>
-              ⚠️ Something went wrong
+              {t("error.title")}
             </div>
             <div style={{ fontSize: 13, opacity: 0.75, marginBottom: 16, wordBreak: "break-word" }}>
               {this.state.error.message}
@@ -62,7 +63,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 cursor: "pointer",
               }}
             >
-              Reload page
+              {t("error.reload")}
             </button>
           </div>
         </div>

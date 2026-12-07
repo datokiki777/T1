@@ -5,10 +5,12 @@ import { buildBackupPayload } from "../../shared/lib/backup";
 import { parseAnyBackupFormat } from "../../shared/lib/legacyMigration";
 import { confirmDialog } from "../../shared/modal/modalStore";
 import styles from "./BackupPanel.module.css";
+import { useT } from "../../i18n";
 
 type Message = { type: "success" | "error"; text: string } | null;
 
 export function BackupPanel() {
+  const t = useT();
   const init = useAppStore((s) => s.init);
   const markBackupMade = useAppStore((s) => s.markBackupMade);
   const groupsCount = useAppStore((s) => s.groups.length);
@@ -38,7 +40,7 @@ export function BackupPanel() {
     URL.revokeObjectURL(url);
 
     markBackupMade();
-    setMessage({ type: "success", text: "JSON backup created successfully." });
+    setMessage({ type: "success", text: t("backup.jsonOk") });
   }
 
   function handleImportClick() {
@@ -58,13 +60,13 @@ export function BackupPanel() {
       const text = await file.text();
       parsed = JSON.parse(text);
     } catch {
-      setMessage({ type: "error", text: "Invalid file — could not parse JSON." });
+      setMessage({ type: "error", text: t("backup.invalidFile") });
       return;
     }
 
     const result = parseAnyBackupFormat(parsed);
     if (!result.ok) {
-      setMessage({ type: "error", text: `Invalid backup format: ${result.error}` });
+      setMessage({ type: "error", text: t("backup.invalidFormat", { error: result.error }) });
       return;
     }
 
@@ -73,13 +75,14 @@ export function BackupPanel() {
 
     if (
       !(await confirmDialog(
-        (migratedFromLegacy
-          ? `This is an old (Vanilla JS) app file — it will be automatically migrated to the new format.\n\n`
-          : "") +
-          `Import will replace all current data with the file "${file.name}" ` +
-          `(${groups.length} groups, ${periods.length} periods, ${clientRows.length} clients).\n\n` +
-          "This action is irreversible. Continue?",
-        { danger: true, confirmLabel: "Import" }
+        (migratedFromLegacy ? `${t("backup.import.legacy")}\n\n` : "") +
+          t("backup.import.confirm", {
+            file: file.name,
+            groups: groups.length,
+            periods: periods.length,
+            clients: clientRows.length,
+          }),
+        { danger: true, confirmLabel: t("backup.import.confirmLabel") }
       ))
     ) {
       return;
@@ -100,14 +103,14 @@ export function BackupPanel() {
       setMessage({
         type: "success",
         text: migratedFromLegacy
-          ? "Legacy file detected and migrated successfully."
-          : "Import completed successfully.",
+          ? t("backup.import.legacyOk")
+          : t("backup.import.ok"),
       });
     } catch (error) {
       console.error("Import failed:", error);
       setMessage({
         type: "error",
-        text: "Import failed — could not write to the database.",
+        text: t("backup.import.failed"),
       });
     } finally {
       setBusy(false);
@@ -120,10 +123,10 @@ export function BackupPanel() {
       const { exportToExcel } = await import("./exportExcel");
       await exportToExcel();
       markBackupMade();
-      setMessage({ type: "success", text: "Excel file created successfully." });
+      setMessage({ type: "success", text: t("backup.excelOk") });
     } catch (error) {
       console.error("Excel export failed:", error);
-      setMessage({ type: "error", text: "Excel export failed." });
+      setMessage({ type: "error", text: t("backup.excelFailed") });
     } finally {
       setBusy(false);
     }
@@ -135,10 +138,10 @@ export function BackupPanel() {
       const { exportToPdf } = await import("./exportPdf");
       await exportToPdf();
       markBackupMade();
-      setMessage({ type: "success", text: "PDF file created successfully." });
+      setMessage({ type: "success", text: t("backup.pdfOk") });
     } catch (error) {
       console.error("PDF export failed:", error);
-      setMessage({ type: "error", text: "PDF export failed." });
+      setMessage({ type: "error", text: t("backup.pdfFailed") });
     } finally {
       setBusy(false);
     }
@@ -147,9 +150,9 @@ export function BackupPanel() {
   return (
     <div className={styles.panel}>
       <div className={styles.stats}>
-        <span>Groups: {groupsCount}</span>
-        <span>Periods: {periodsCount}</span>
-        <span>Clients: {rowsCount}</span>
+        <span>{t("backup.stats.groups", { count: groupsCount })}</span>
+        <span>{t("backup.stats.periods", { count: periodsCount })}</span>
+        <span>{t("backup.stats.clients", { count: rowsCount })}</span>
       </div>
 
       {message && (
@@ -163,16 +166,16 @@ export function BackupPanel() {
 
       <div className={styles.actions}>
         <button className={styles.pillGreen} type="button" onClick={handleExportJson} disabled={busy}>
-          💾 Export JSON
+          {t("backup.exportJson")}
         </button>
         <button className={styles.pillGreen} type="button" onClick={handleImportClick} disabled={busy}>
-          ♻️ Import JSON
+          {t("backup.importJson")}
         </button>
         <button className={styles.pillAmber} type="button" onClick={handleExportExcel} disabled={busy}>
-          📊 Export Excel
+          {t("backup.exportExcel")}
         </button>
         <button className={styles.pillAmber} type="button" onClick={handleExportPdf} disabled={busy}>
-          📄 Export PDF
+          {t("backup.exportPdf")}
         </button>
         <input
           ref={fileInputRef}

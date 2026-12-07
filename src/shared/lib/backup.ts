@@ -1,6 +1,7 @@
 import { upgradeLegacyRowFields } from "./legacyRowFields";
 import type { ClientRow, DoneStatus, Group, Period } from "../types/domain";
 import { ALL_STATUSES } from "./statuses";
+import { t } from "../../i18n";
 
 export const BACKUP_VERSION = 1 as const;
 
@@ -95,7 +96,7 @@ function validateRow(raw: unknown, index: number, periodIds: Set<string>): strin
  */
 export function validateBackupPayload(json: unknown): ValidationResult {
   if (typeof json !== "object" || json === null) {
-    return { ok: false, error: "File is not a valid JSON object." };
+    return { ok: false, error: t("backup.err.notObject") };
   }
 
   const obj = json as Record<string, unknown>;
@@ -103,7 +104,7 @@ export function validateBackupPayload(json: unknown): ValidationResult {
   if (!Array.isArray(obj.groups) || !Array.isArray(obj.periods) || !Array.isArray(obj.clientRows)) {
     return {
       ok: false,
-      error: "Invalid backup format — 'groups', 'periods', and 'clientRows' arrays are required.",
+      error: t("backup.err.arrays"),
     };
   }
 

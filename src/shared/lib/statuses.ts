@@ -1,4 +1,5 @@
 import type { DoneStatus, StatusCounts } from "../types/domain";
+import { t } from "../../i18n";
 
 /**
  * The single list of client statuses. Anything that needs "all statuses",
@@ -13,24 +14,28 @@ export const COUNTED_STATUSES = ["unpaid", "done", "fail", "fixed", "wrong"] as 
 /** Every valid stored status, in the order the status button cycles. */
 export const ALL_STATUSES: DoneStatus[] = ["none", ...COUNTED_STATUSES];
 
-/** Plain label ("" for none) — badges, search results, PDF export. */
+/**
+ * Plain label ("" for none) — badges, search results, PDF export.
+ * Getters, not values: the text is looked up each time it is read, so it
+ * follows the current language (and never freezes at import time).
+ */
 export const STATUS_LABEL: Record<DoneStatus, string> = {
   none: "",
-  unpaid: "Unpaid",
-  done: "Done",
-  fail: "Fail",
-  fixed: "Fixed",
-  wrong: "Wrong",
+  get unpaid() { return t("status.unpaid"); },
+  get done() { return t("status.done"); },
+  get fail() { return t("status.fail"); },
+  get fixed() { return t("status.fixed"); },
+  get wrong() { return t("status.wrong"); },
 };
 
 /** Label with a leading symbol — the Edit-mode status button. */
 export const STATUS_LABEL_ICON: Record<DoneStatus, string> = {
   none: "—",
-  unpaid: "● Unpaid",
-  done: "✓ Done",
-  fail: "✕ Fail",
-  fixed: "⟳ Fixed",
-  wrong: "! Wrong",
+  get unpaid() { return t("status.unpaid.icon"); },
+  get done() { return t("status.done.icon"); },
+  get fail() { return t("status.fail.icon"); },
+  get fixed() { return t("status.fixed.icon"); },
+  get wrong() { return t("status.wrong.icon"); },
 };
 
 /** Rows with this status are left out of every money total. */

@@ -131,7 +131,7 @@ describe("Review/Search module — matches the old app's search behavior", () =>
     // Group cards are always expanded in Review mode now — no toggle to click.
 
     // Period card (native <details>) — expand to see the client list.
-    const periodSummary = await screen.findByText(/clients/);
+    const periodSummary = await screen.findByText(/\d clients?/);
     await user.click(periodSummary);
 
     expect(await screen.findByText("Acme Corp")).toBeInTheDocument();
@@ -158,7 +158,7 @@ describe("Review/Search module — matches the old app's search behavior", () =>
     expect(document.querySelector(`tr[data-row-id="${rowId}"]`)!.className).toMatch(/currentRow/);
 
     await user.click(screen.getByRole("tab", { name: "Review" }));
-    await user.click((await screen.findByText(/clients/)).closest("summary")!);
+    await user.click((await screen.findByText(/\d clients?/)).closest("summary")!);
     expect((await screen.findByText("Acme Corp")).closest('[class*="clientItem"]')!.className).toMatch(
       /clientItemCurrent/,
     );
@@ -208,7 +208,7 @@ describe("Review/Search module — matches the old app's search behavior", () =>
     await setupOneClient(user);
 
     await user.click(screen.getByRole("tab", { name: "Review" }));
-    const summary = (await screen.findByText(/clients/)).closest("summary")!;
+    const summary = (await screen.findByText(/\d clients?/)).closest("summary")!;
     const details = summary.closest("details")!;
     await user.click(summary);
     expect(details.open).toBe(true);
@@ -445,7 +445,7 @@ describe("Review/Search module — matches the old app's search behavior", () =>
     await user.click(screen.getByRole("tab", { name: "Review" }));
 
     // Expand the period's native <details> to reveal the client card.
-    const periodSummary = await screen.findByText(/clients/);
+    const periodSummary = await screen.findByText(/\d clients?/);
     await user.click(periodSummary);
 
     const clientItem = (await screen.findByText("Press Client")).closest("div")!;
@@ -484,7 +484,7 @@ describe("Review/Search module — matches the old app's search behavior", () =>
     );
 
     await user.click(screen.getByRole("tab", { name: "Review" }));
-    const periodSummary = await screen.findByText(/clients/);
+    const periodSummary = await screen.findByText(/\d clients?/);
     await user.click(periodSummary);
 
     const mapsLink = await screen.findByText("📍 Open in Maps");
@@ -510,7 +510,7 @@ describe("Review/Search module — matches the old app's search behavior", () =>
     await user.type(within(table).getByPlaceholderText("City"), "0179");
 
     await user.click(screen.getByRole("tab", { name: "Review" }));
-    const periodSummary = await screen.findByText(/clients/);
+    const periodSummary = await screen.findByText(/\d clients?/);
     await user.click(periodSummary);
 
     expect(await screen.findByText("0179")).toBeInTheDocument();
@@ -589,7 +589,7 @@ describe("Review/Search module — matches the old app's search behavior", () =>
     await user.click(screen.getByRole("button", { name: "Done" }));
 
     await user.click(screen.getByRole("tab", { name: "Review" }));
-    const periodSummary = await screen.findByText(/clients/);
+    const periodSummary = await screen.findByText(/\d clients?/);
     await user.click(periodSummary);
 
     const calendarIcon = await screen.findByRole("button", { name: "View visit date and days" });
@@ -627,7 +627,7 @@ describe("Review/Search module — matches the old app's search behavior", () =>
     await user.type(within(table).getByPlaceholderText("Client name"), "No Visit Client");
 
     await user.click(screen.getByRole("tab", { name: "Review" }));
-    const periodSummary = await screen.findByText(/clients/);
+    const periodSummary = await screen.findByText(/\d clients?/);
     await user.click(periodSummary);
 
     const calendarIcon = await screen.findByRole("button", { name: "View visit date and days" });

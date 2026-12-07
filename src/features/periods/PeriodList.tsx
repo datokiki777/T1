@@ -3,8 +3,10 @@ import { useAppStore } from "../../app/store";
 import { sortPeriodsByDate } from "../../shared/lib/dates";
 import { PeriodCard } from "./PeriodCard";
 import styles from "./PeriodList.module.css";
+import { useT } from "../../i18n";
 
 export function PeriodList() {
+  const t = useT();
   const activeGroupId = useAppStore((s) => s.activeGroupId);
   const allPeriods = useAppStore((s) => s.periods);
   const addPeriod = useAppStore((s) => s.addPeriod);
@@ -30,7 +32,7 @@ export function PeriodList() {
   }, [periods]);
 
   if (!activeGroupId) {
-    return <div className={styles.placeholder}>Select or create a group to add a period.</div>;
+    return <div className={styles.placeholder}>{t("periods.selectGroup")}</div>;
   }
 
   function handleFabClick() {
@@ -45,14 +47,14 @@ export function PeriodList() {
   return (
     <div className={styles.list}>
       {periods.length === 0 && (
-        <div className={styles.placeholder}>This group has no periods yet.</div>
+        <div className={styles.placeholder}>{t("periods.empty")}</div>
       )}
       {periods.map((p) => (
         <PeriodCard key={p.id} periodId={p.id} />
       ))}
 
       <button className={styles.fab} type="button" onClick={handleFabClick}>
-        {newestPeriod ? "+ New Customer" : "+ New period"}
+        {newestPeriod ? t("periods.newCustomer") : t("periods.newPeriod")}
       </button>
     </div>
   );

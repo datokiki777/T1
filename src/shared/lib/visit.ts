@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import { daysBetweenInclusive, formatDateForRange, parseDateOnly, startOfDay } from "./dates";
 
 /**
@@ -19,12 +20,20 @@ export function getVisitProblem(opts: {
   if (date) {
     const end = new Date(date.getFullYear(), date.getMonth(), date.getDate() + Math.max(1, days ?? 1) - 1);
     if (date < from || end > to) {
-      return `This client's days (${formatDateForRange(date)} → ${formatDateForRange(end)}) go outside the period (${periodText}).`;
+      return t("visit.problem.outside", {
+        from: formatDateForRange(date),
+        to: formatDateForRange(end),
+        period: periodText,
+      });
     }
     return null;
   }
   if (days && days > daysBetweenInclusive(from, to)) {
-    return `This client has ${days} days, but the period (${periodText}) is only ${daysBetweenInclusive(from, to)} days long.`;
+    return t("visit.problem.tooLong", {
+      days,
+      period: periodText,
+      length: daysBetweenInclusive(from, to),
+    });
   }
   return null;
 }
@@ -46,8 +55,8 @@ export function isVisitOnDate(
     start.getMonth(),
     start.getDate() + Math.max(1, visitDays ?? 1) - 1
   ).getTime();
-  const t = startOfDay(day).getTime();
-  return t >= first && t <= last;
+  const target = startOfDay(day).getTime();
+  return target >= first && target <= last;
 }
 
 /** Whether today falls inside a client's visit. `today` is injectable for tests. */

@@ -7,46 +7,55 @@ import { signInWithEmail, signOutOfCloud } from "./auth";
 import { isFirebaseConfigured } from "./config";
 import styles from "../features/settings/SettingsPanel.module.css";
 import { useBackToClose } from "../shared/hooks/useBackToClose";
+import { t, useT } from "../i18n";
+import { rich } from "../i18n/rich";
 
-const STATUS_LABEL: Record<string, string> = {
-  idle: "Not synced yet",
-  syncing: "Syncing…",
-  synced: "Synced",
-  local: "Saved locally (will sync when possible)",
-  error: "Cloud error",
-};
+const STATUS_KEYS = {
+  idle: "cloud.status.idle",
+  syncing: "cloud.status.syncing",
+  synced: "cloud.status.synced",
+  local: "cloud.status.local",
+  error: "cloud.status.error",
+} as const;
+
+function statusText(status: string): string {
+  return status in STATUS_KEYS ? t(STATUS_KEYS[status as keyof typeof STATUS_KEYS]) : status;
+}
 
 function formatSyncTime(iso: string | null): string | null {
   if (!iso) return null;
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return null;
-  return `Synced - ${d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
+  return t("cloud.syncedAt", {
+    time: d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+  });
 }
 
 function describeAuthError(err: unknown): string {
   const code = err && typeof err === "object" && "code" in err ? String((err as { code: unknown }).code) : "";
   switch (code) {
     case "auth/user-not-found":
-      return "No account exists with this email yet — it must be created first in the Firebase Console (Authentication > Users > Add user).";
+      return t("cloud.err.userNotFound");
     case "auth/wrong-password":
     case "auth/invalid-credential":
-      return "Wrong email or password.";
+      return t("cloud.err.wrongPassword");
     case "auth/invalid-email":
-      return "That doesn't look like a valid email address.";
+      return t("cloud.err.invalidEmail");
     case "auth/user-disabled":
-      return "This account has been disabled in the Firebase Console.";
+      return t("cloud.err.disabled");
     case "auth/too-many-requests":
-      return "Too many failed attempts — wait a bit before trying again.";
+      return t("cloud.err.tooMany");
     case "auth/network-request-failed":
-      return "Network error — check your connection and try again.";
+      return t("cloud.err.network");
     case "auth/operation-not-allowed":
-      return "Email/Password sign-in isn't enabled for this project (Firebase Console > Authentication > Sign-in method).";
+      return t("cloud.err.notAllowed");
     default:
-      return code ? `Sign in failed (${code}).` : "Sign in failed — check your email and password.";
+      return code ? t("cloud.err.failedCode", { code }) : t("cloud.err.failed");
   }
 }
 
 function SignInForm() {
+  useT();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -55,7 +64,7 @@ function SignInForm() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!email || !password) {
-      setError("Enter both email and password.");
+      setError(t("cloud.enterBoth"));
       return;
     }
     setSigningIn(true);
@@ -75,13 +84,11 @@ function SignInForm() {
   return (
     <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       <p className={styles.hint}>
-        Sign in once on this device to sync your data to the cloud and pull it
-        down on any other device. Entirely optional — the app works fully
-        offline without this.
+        {t("cloud.signInHint")}
       </p>
       <div className={styles.fieldRow}>
         <label className={styles.field}>
-          <span>Email</span>
+          <span>{t("cloud.email")}</span>
           <input
             type="email"
             autoComplete="username"
@@ -90,7 +97,7 @@ function SignInForm() {
           />
         </label>
         <label className={styles.field}>
-          <span>Password</span>
+          <span>{t("cloud.password")}</span>
           <input
             type="password"
             autoComplete="current-password"
@@ -110,13 +117,14 @@ function SignInForm() {
         style={{ background: "var(--accent)", alignSelf: "flex-start" }}
         disabled={signingIn}
       >
-        {signingIn ? "Signing in…" : "Sign in"}
+        {signingIn ? t("cloud.signingIn") : t("cloud.signIn")}
       </button>
     </form>
   );
 }
 
 export function CloudSyncSettings() {
+  useT();
   const cloudUserEmail = useAppStore((s) => s.cloudUserEmail);
   const cloudStatus = useAppStore((s) => s.cloudStatus);
   const cloudError = useAppStore((s) => s.cloudError);
@@ -134,9 +142,9 @@ export function CloudSyncSettings() {
     setMessage(null);
     try {
       await manualCloudSave();
-      setMessage("Saved to cloud.");
+      setMessage(t("cloud.saved"));
     } catch {
-      setMessage("Cloud save failed.");
+      setMessage(t("cloud.saveFailed"));
     } finally {
       setBusy(false);
     }
@@ -151,7 +159,7 @@ export function CloudSyncSettings() {
       // view back to the sign-in form (cloudUserEmail becomes null via
       // the auth-state listener), which is its own clear confirmation.
     } catch {
-      setMessage("Sign out failed — check your connection and try again.");
+      setMessage(t("cloud.signOutFailed"));
       setBusy(false);
     }
   }
@@ -174,8 +182,7 @@ export function CloudSyncSettings() {
     return (
       <div>
         <p className={styles.hint}>
-          <b>This device and the cloud both have changes and we can't tell which is
-          newer.</b> Choose which version to keep — the other will be replaced.
+          {rich(t("cloud.conflict"), { b: (c) => <b>{c}</b> })}
         </p>
         <div style={{ display: "flex", gap: 10 }}>
           <button
@@ -184,7 +191,7 @@ export function CloudSyncSettings() {
             style={{ flex: 1 }}
             onClick={() => resolveCloudConflict("keep-local")}
           >
-            ☁️ Save Cloud
+            {t("cloud.saveCloud")}
           </button>
           <button
             type="button"
@@ -192,7 +199,7 @@ export function CloudSyncSettings() {
             style={{ flex: 1 }}
             onClick={() => resolveCloudConflict("use-cloud")}
           >
-            ☁️ Restore Cloud
+            {t("cloud.restoreCloud")}
           </button>
         </div>
         <button
@@ -201,7 +208,7 @@ export function CloudSyncSettings() {
           style={{ marginTop: 10, alignSelf: "center" }}
           onClick={() => setDataPanelOpen(true)}
         >
-          💾 Data & Backup details
+          {t("cloud.dataDetails")}
         </button>
         {dataPanelOpen && <DataBackupPanel onClose={() => setDataPanelOpen(false)} />}
       </div>
@@ -215,7 +222,7 @@ export function CloudSyncSettings() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       <div className={styles.infoGrid}>
-        <span>Account</span>
+        <span>{t("cloud.account")}</span>
         <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
           {cloudUserEmail}
           <button
@@ -232,14 +239,14 @@ export function CloudSyncSettings() {
               padding: 0,
             }}
           >
-            Sign out
+            {t("cloud.signOut")}
           </button>
         </span>
-        <span>Status</span>
-        <span>{STATUS_LABEL[cloudStatus] ?? cloudStatus}</span>
+        <span>{t("cloud.status")}</span>
+        <span>{statusText(cloudStatus)}</span>
         {cloudStatus === "error" && cloudError && (
           <>
-            <span>Details</span>
+            <span>{t("cloud.details")}</span>
             <span>{cloudError}</span>
           </>
         )}
@@ -255,7 +262,7 @@ export function CloudSyncSettings() {
           onClick={handleSave}
           disabled={busy}
         >
-          ☁️ Save to cloud now
+          {t("cloud.saveNow")}
         </button>
         <button
           type="button"
@@ -264,7 +271,7 @@ export function CloudSyncSettings() {
           onClick={() => setPickerOpen(true)}
           disabled={busy}
         >
-          ☁️ Load from cloud
+          {t("cloud.loadFrom")}
         </button>
       </div>
       {message && <div style={{ fontSize: 13, color: "var(--text-muted)" }}>{message}</div>}
@@ -276,7 +283,7 @@ export function CloudSyncSettings() {
         style={{ marginTop: 6, alignSelf: "center" }}
         onClick={() => setDataPanelOpen(true)}
       >
-        💾 Data & Backup details
+        {t("cloud.dataDetails")}
       </button>
       {dataPanelOpen && <DataBackupPanel onClose={() => setDataPanelOpen(false)} />}
     </div>

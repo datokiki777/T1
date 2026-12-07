@@ -1,4 +1,5 @@
 import type { StateCreator } from "zustand";
+import { t } from "../../../i18n";
 import { groupRepository } from "../../../db/repositories/groupRepository";
 import { generateId, now } from "../../../shared/lib/id";
 import type { Group } from "../../../shared/types/domain";
@@ -29,7 +30,7 @@ export const createGroupsSlice: StateCreator<AppState, [], [], GroupsSlice> = (s
       const { defaultSalary } = get().settings;
       const group: Group = {
         id: generateId(),
-        name: name.trim() || "New group",
+        name: name.trim() || t("group.defaultName"),
         archived: false,
         defaultSalary,
         currentCarNumber: null,

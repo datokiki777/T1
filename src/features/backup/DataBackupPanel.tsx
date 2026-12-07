@@ -4,6 +4,7 @@ import { HISTORY_MAX_ENTRIES } from "../../firebase/cloudBackend";
 import { listRestoreSources } from "../../firebase/cloudSyncController";
 import modalStyles from "../../shared/modal/ModalHost.module.css";
 import styles from "./DataBackupPanel.module.css";
+import { t, useT } from "../../i18n";
 
 function formatBytes(bytes: number): string {
   const mb = bytes / (1024 * 1024);
@@ -11,15 +12,16 @@ function formatBytes(bytes: number): string {
 }
 
 function formatTimestamp(iso: string | null): string {
-  if (!iso) return "Never";
+  if (!iso) return t("backup.never");
   const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return "Never";
+  if (Number.isNaN(d.getTime())) return t("backup.never");
   const date = `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
   const time = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
   return `${date}, ${time}`;
 }
 
 export function DataBackupPanel({ onClose }: { onClose: () => void }) {
+  useT();
   const groups = useAppStore((s) => s.groups);
   const periods = useAppStore((s) => s.periods);
   const clientRows = useAppStore((s) => s.clientRows);
@@ -66,42 +68,44 @@ export function DataBackupPanel({ onClose }: { onClose: () => void }) {
     <div className={modalStyles.overlay}>
       <div className={modalStyles.card} style={{ maxWidth: 400 }}>
         <p className={modalStyles.message} style={{ fontWeight: 700, fontSize: 16 }}>
-          💾 Data & Backup
+          {t("backup.panel.title")}
         </p>
 
         <div className={styles.statBox}>
           <div className={styles.row}>
-            <span>💾 Used Storage</span>
+            <span>{t("backup.panel.storage")}</span>
             <b>{usedStorage ?? "…"}</b>
           </div>
           <div className={styles.row}>
-            <span>🟢 Active</span>
+            <span>{t("backup.panel.active")}</span>
             <b>
-              {activeGroupIds.size} g · {activePeriods.length} periods · {activeRows} rows
+              {t("backup.panel.groupsShort", { count: activeGroupIds.size })} · {t("review.periods", { count: activePeriods.length })} ·{" "}
+              {t("review.rows", { count: activeRows })}
             </b>
           </div>
           <div className={styles.row}>
-            <span>📦 Archive</span>
+            <span>{t("backup.panel.archive")}</span>
             <b>
-              {archivedGroupIds.size} g · {archivedPeriods.length} periods · {archivedRows} rows
+              {t("backup.panel.groupsShort", { count: archivedGroupIds.size })} · {t("review.periods", { count: archivedPeriods.length })} ·{" "}
+              {t("review.rows", { count: archivedRows })}
             </b>
           </div>
           <div className={styles.row}>
-            <span>🕐 Last Backup</span>
+            <span>{t("backup.panel.lastBackup")}</span>
             <b>{formatTimestamp(lastBackupAt)}</b>
           </div>
           <div className={styles.row}>
-            <span>📁 Cloud copies (daily)</span>
+            <span>{t("backup.panel.cloudCopies")}</span>
             <b>{cloudUserEmail ? (backupsCount === null ? "…" : `${backupsCount} / ${HISTORY_MAX_ENTRIES}`) : "—"}</b>
           </div>
           <div className={styles.row}>
-            <span>🛡️ Status</span>
+            <span>{t("backup.panel.status")}</span>
             <b className={lastBackupAt ? styles.safe : undefined}>
-              {lastBackupAt ? "Safe" : "No backups yet"}
+              {lastBackupAt ? t("backup.panel.safe") : t("backup.panel.noBackups")}
             </b>
           </div>
           <div className={styles.row}>
-            <span>☁️ Cloud Sync</span>
+            <span>{t("backup.panel.cloudSync")}</span>
             <b
               className={
                 cloudUserEmail
@@ -113,18 +117,24 @@ export function DataBackupPanel({ onClose }: { onClose: () => void }) {
             >
               {cloudUserEmail
                 ? cloudStatus === "local"
-                  ? "Conflict — action needed"
+                  ? t("backup.panel.conflict")
                   : cloudLastSyncedAt
-                    ? `Synced - ${new Date(cloudLastSyncedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`
+                    ? t("cloud.syncedAt", {
+                        time: new Date(cloudLastSyncedAt).toLocaleTimeString([], {
+                          hour: "2-digit",
+                          minute: "2-digit",
+                          second: "2-digit",
+                        }),
+                      })
                     : cloudStatus
-                : "Not signed in"}
+                : t("backup.panel.notSignedIn")}
             </b>
           </div>
         </div>
 
         <div className={modalStyles.actions} style={{ justifyContent: "center" }}>
           <button type="button" className={modalStyles.confirmBtn} onClick={onClose}>
-            Close
+            {t("common.close")}
           </button>
         </div>
       </div>

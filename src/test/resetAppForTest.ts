@@ -4,6 +4,7 @@ import { useModalStore } from "../shared/modal/modalStore";
 import { act, fireEvent, screen } from "@testing-library/react";
 import type { UserEvent } from "@testing-library/user-event";
 import { GROUP_SWITCHER_LONG_PRESS_MS } from "../features/groups/GroupSwitcher";
+import { setLocale } from "../i18n";
 
 // --- In-app modal auto-answer (replaces vi.spyOn(window, "confirm"/"prompt")
 // now that confirm()/prompt() are rendered as an in-app <ModalHost/> instead
@@ -68,6 +69,7 @@ function clearModalMocks() {
  */
 export async function resetAppForTest(): Promise<void> {
   clearModalMocks();
+  setLocale("en");
   localStorage.removeItem("t1:last-mode");
   await db.groups.clear();
   await db.periods.clear();

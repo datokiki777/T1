@@ -10,6 +10,7 @@ import styles from "./OverviewSection.module.css";
 import { STATUS_LABEL, COUNTED_STATUSES } from "../../shared/lib/statuses";
 import { useBackToClose } from "../../shared/hooks/useBackToClose";
 import { ChevronBadge } from "../../shared/ui/ChevronBadge";
+import { useT } from "../../i18n";
 
 // CSS class pair (idle/active) for each status's badge button.
 const BADGE_CLASS: Record<(typeof COUNTED_STATUSES)[number], { idle: string; active: string }> = {
@@ -21,6 +22,7 @@ const BADGE_CLASS: Record<(typeof COUNTED_STATUSES)[number], { idle: string; act
 };
 
 export function OverviewSection() {
+  const t = useT();
   const currencySymbol = useAppStore((s) => s.settings.currencySymbol);
   const {
     scope,
@@ -116,20 +118,20 @@ export function OverviewSection() {
           aria-expanded={!collapsed}
         >
           <ChevronBadge open={!collapsed} />
-          <span className={styles.title}>📊 Overview</span>
+          <span className={styles.title}>{t("overview.title")}</span>
         </button>
         <div className={styles.toggle}>
           <button
             className={scope === "current" ? styles.toggleBtnActive : styles.toggleBtn}
             onClick={() => setScope("current")}
           >
-            Current
+            {t("overview.current")}
           </button>
           <button
             className={scope === "all" ? styles.toggleBtnActive : styles.toggleBtn}
             onClick={() => setScope("all")}
           >
-            All
+            {t("overview.all")}
           </button>
         </div>
       </div>
@@ -138,37 +140,37 @@ export function OverviewSection() {
         <>
       <div className={styles.grid}>
         <div className={`${styles.kpi} ${styles.kpiGross}`}>
-          <div className={styles.label}>Amount</div>
+          <div className={styles.label}>{t("money.amount")}</div>
           <div className={styles.value}>{money(grand.amount)}</div>
         </div>
         <div className={`${styles.kpi} ${styles.kpiNet}`}>
-          <div className={styles.label}>Expense</div>
+          <div className={styles.label}>{t("money.expense")}</div>
           <div className={styles.value}>{money(grand.expense)}</div>
         </div>
         <div className={`${styles.kpi} ${styles.kpiMy}`}>
-          <div className={styles.label}>My €</div>
+          <div className={styles.label}>{t("money.myEur")}</div>
           <div className={styles.value}>{money(grand.myEur)}</div>
         </div>
       </div>
 
       <div className={styles.pillRow}>
         <span className={styles.pill}>
-          <span>Unpaid</span>
+          <span>{t("overview.unpaid")}</span>
           <b>{money(grand.unpaid)}</b>
         </span>
         <span className={styles.pill}>
-          <span>Income</span>
+          <span>{t("overview.income")}</span>
           <b>{money(grand.income)}</b>
         </span>
       </div>
       {grand.undatedRows > 0 && (
         <div className={styles.filteredEmpty}>
-          {grand.undatedRows} client{grand.undatedRows > 1 ? "s" : ""} with no visit date (and no period start date) — not counted in Income.
+          {t("overview.undated", { count: grand.undatedRows })}
         </div>
       )}
 
       <div className={styles.statusRow}>
-        <span>Unpaid / Done / Fail / Fixed / Wrong</span>
+        <span>{t("overview.statusesT1")}</span>
         <div className={styles.badges}>
           {COUNTED_STATUSES.map((st) => (
             <button
@@ -185,9 +187,9 @@ export function OverviewSection() {
       </div>
 
       {statusFilter && (
-        <div className={styles.filteredList} role="list" aria-label={`${STATUS_LABEL[statusFilter]} clients`}>
+        <div className={styles.filteredList} role="list" aria-label={t("overview.statusClients", { status: STATUS_LABEL[statusFilter] })}>
           {filteredRows.length === 0 && (
-            <div className={styles.filteredEmpty}>No {STATUS_LABEL[statusFilter]} clients.</div>
+            <div className={styles.filteredEmpty}>{t("overview.noStatusClients", { status: STATUS_LABEL[statusFilter] })}</div>
           )}
           {filteredRows.map((row) => {
             const period = periodById.get(row.periodId);
@@ -200,7 +202,7 @@ export function OverviewSection() {
                 className={styles.filteredItem}
                 onClick={() => handleClientClick(row.id)}
               >
-                <span className={styles.filteredName}>{row.customer.trim() || "Client"}</span>
+                <span className={styles.filteredName}>{row.customer.trim() || t("common.client")}</span>
                 <span className={styles.filteredMeta}>
                   {group?.name ?? "—"} · {period ? `${formatPeriodDate(period.fromDate)} → ${formatPeriodDate(period.toDate)}` : "—"}
                 </span>
@@ -211,7 +213,7 @@ export function OverviewSection() {
       )}
 
       <div className={styles.statusRow}>
-        <span>📝 Comments</span>
+        <span>{t("overview.comments")}</span>
         <div className={styles.badges}>
           {COUNTED_STATUSES.map((st) => (
             <button
@@ -231,10 +233,10 @@ export function OverviewSection() {
         <div
           className={styles.filteredList}
           role="list"
-          aria-label={`${STATUS_LABEL[commentsFilter]} clients with comments`}
+          aria-label={t("overview.statusCommented", { status: STATUS_LABEL[commentsFilter] })}
         >
           {filteredCommentedRows.length === 0 && (
-            <div className={styles.filteredEmpty}>No {STATUS_LABEL[commentsFilter]} clients with comments.</div>
+            <div className={styles.filteredEmpty}>{t("overview.noStatusCommented", { status: STATUS_LABEL[commentsFilter] })}</div>
           )}
           {filteredCommentedRows.map((row) => {
             const period = periodById.get(row.periodId);
@@ -247,7 +249,7 @@ export function OverviewSection() {
                 className={styles.filteredItem}
                 onClick={() => handleClientClick(row.id)}
               >
-                <span className={styles.filteredName}>{row.customer.trim() || "Client"}</span>
+                <span className={styles.filteredName}>{row.customer.trim() || t("common.client")}</span>
                 <span className={styles.filteredComment}>{row.comment}</span>
                 <span className={styles.filteredMeta}>
                   {group?.name ?? "—"} · {period ? `${formatPeriodDate(period.fromDate)} → ${formatPeriodDate(period.toDate)}` : "—"}
@@ -260,12 +262,12 @@ export function OverviewSection() {
 
       <div className={styles.dateBox}>
         <div className={styles.dateRow}>
-          <span className={styles.dateLabel}>Working period</span>
+          <span className={styles.dateLabel}>{t("overview.workingPeriod")}</span>
           <span className={styles.dateBadges}>
             <span className={styles.durationBadge}>
-              {duration ? `${duration.months} Mo ${duration.days} D` : "—"}
+              {duration ? t("overview.duration", { months: duration.months, days: duration.days }) : "—"}
             </span>
-            <span className={styles.durationBadge}>{clientsCount} Clients</span>
+            <span className={styles.durationBadge}>{t("overview.clientsCount", { count: clientsCount })}</span>
           </span>
         </div>
         <div className={styles.dateValue}>
@@ -275,12 +277,12 @@ export function OverviewSection() {
 
       <div className={styles.monthly}>
         <div className={styles.monthlyHead}>
-          <span>Monthly · Statistics</span>
+          <span>{t("overview.monthly")}</span>
           <div className={styles.monthNav}>
             <button
               disabled={!canGoPrev}
               onClick={() => setMonthIndex((i) => (i !== null ? i - 1 : i))}
-              aria-label="Previous month"
+              aria-label={t("overview.prevMonth")}
             >
               ‹
             </button>
@@ -288,7 +290,7 @@ export function OverviewSection() {
             <button
               disabled={!canGoNext}
               onClick={() => setMonthIndex((i) => (i !== null ? i + 1 : i))}
-              aria-label="Next month"
+              aria-label={t("overview.nextMonth")}
             >
               ›
             </button>
@@ -296,27 +298,27 @@ export function OverviewSection() {
         </div>
         <div className={styles.monthlyGrid}>
           <div className={styles.monthRow}>
-            <span>Month Amount</span>
+            <span>{t("overview.monthAmount")}</span>
             <b>{money(monthTotals.amount)}</b>
           </div>
           <div className={styles.monthRow}>
-            <span>Month Expense</span>
+            <span>{t("overview.monthExpense")}</span>
             <b>{money(monthTotals.expense)}</b>
           </div>
           <div className={styles.monthRow}>
-            <span>Month My €</span>
+            <span>{t("overview.monthMyEur")}</span>
             <b>{money(monthTotals.myEur)}</b>
           </div>
           <div className={styles.monthRow}>
-            <span>Month Unpaid</span>
+            <span>{t("overview.monthUnpaid")}</span>
             <b>{money(monthTotals.unpaid)}</b>
           </div>
           <div className={styles.monthRow}>
-            <span>Month Salary</span>
+            <span>{t("overview.monthSalary")}</span>
             <b>{money(monthTotals.salary)}</b>
           </div>
           <div className={styles.monthRow}>
-            <span>Month Income</span>
+            <span>{t("overview.monthIncome")}</span>
             <b>{money(monthTotals.income)}</b>
           </div>
         </div>

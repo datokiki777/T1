@@ -3,16 +3,18 @@ import { listRestoreSources, restoreFromSource } from "./cloudSyncController";
 import type { HistoryEntry } from "./cloudBackend";
 import { confirmDialog } from "../shared/modal/modalStore";
 import modalStyles from "../shared/modal/ModalHost.module.css";
+import { t, useT } from "../i18n";
 
 function formatEntryLabel(entry: HistoryEntry, index: number): string {
   if (entry.id === "latest") {
     const d = new Date(entry.savedAt);
-    return `1. Latest Cloud - ${Number.isNaN(d.getTime()) ? entry.savedAt : d.toLocaleDateString()}`;
+    return t("restore.latest", { n: 1, date: Number.isNaN(d.getTime()) ? entry.savedAt : d.toLocaleDateString() });
   }
-  return `${index + 1}. History - ${entry.id.split("-").reverse().join("/")}`;
+  return t("restore.history", { n: index + 1, date: entry.id.split("-").reverse().join("/") });
 }
 
 export function RestoreSourcePicker({ onClose }: { onClose: () => void }) {
+  useT();
   const [sources, setSources] = useState<HistoryEntry[] | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -23,7 +25,7 @@ export function RestoreSourcePicker({ onClose }: { onClose: () => void }) {
       .then(setSources)
       .catch((err) => {
         console.error("Failed to list restore sources:", err);
-        setError("Could not load cloud backups.");
+        setError(t("restore.loadFailed"));
         setSources([]);
       });
   }, []);
@@ -32,8 +34,8 @@ export function RestoreSourcePicker({ onClose }: { onClose: () => void }) {
     if (!selected) return;
     if (
       !(await confirmDialog(
-        "Restore this backup? Everything currently on this device will be replaced.",
-        { danger: true, confirmLabel: "Restore" }
+        t("restore.confirm"),
+        { danger: true, confirmLabel: t("restore.confirmLabel") }
       ))
     ) {
       return;
@@ -45,7 +47,7 @@ export function RestoreSourcePicker({ onClose }: { onClose: () => void }) {
       onClose();
     } catch (err) {
       console.error("Restore failed:", err);
-      setError(err instanceof Error ? err.message : "Restore failed.");
+      setError(err instanceof Error ? err.message : t("restore.failed"));
     } finally {
       setRestoring(false);
     }
@@ -55,12 +57,12 @@ export function RestoreSourcePicker({ onClose }: { onClose: () => void }) {
     <div className={modalStyles.overlay}>
       <div className={modalStyles.card} role="dialog" aria-modal="true" style={{ maxWidth: 380 }}>
         <p className={modalStyles.message} style={{ fontWeight: 700, fontSize: 16 }}>
-          Restore source
+          {t("restore.title")}
         </p>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 8, maxHeight: 320, overflowY: "auto" }}>
-          {sources === null && <p className={modalStyles.message}>Loading…</p>}
-          {sources?.length === 0 && <p className={modalStyles.message}>No cloud backups found yet.</p>}
+          {sources === null && <p className={modalStyles.message}>{t("restore.loading")}</p>}
+          {sources?.length === 0 && <p className={modalStyles.message}>{t("restore.none")}</p>}
           {sources?.map((entry, i) => (
             <button
               key={entry.id}
@@ -89,7 +91,7 @@ export function RestoreSourcePicker({ onClose }: { onClose: () => void }) {
 
         <div className={modalStyles.actions}>
           <button type="button" className={modalStyles.cancelBtn} onClick={onClose}>
-            Cancel
+            {t("common.cancel")}
           </button>
           <button
             type="button"
@@ -97,7 +99,7 @@ export function RestoreSourcePicker({ onClose }: { onClose: () => void }) {
             onClick={handleRestore}
             disabled={!selected || restoring}
           >
-            {restoring ? "Restoring…" : "Restore"}
+            {restoring ? t("restore.busy") : t("restore.confirmLabel")}
           </button>
         </div>
       </div>

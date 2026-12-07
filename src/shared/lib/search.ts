@@ -3,6 +3,7 @@ import { parseMoney } from "./money";
 import { formatMoney } from "./calc";
 import { formatPeriodDate, parseDateOnly } from "./dates";
 import { getPeriodById } from "./entityLookup";
+import { t } from "../../i18n";
 
 export interface SearchIndexItem {
   groupId: string;
@@ -41,7 +42,7 @@ function describeVisit(
     visitDates.push(formatPeriodDate(iso));
   }
   const first = visitDates[0];
-  return { visit: days > 1 ? `${first} · ${days} days` : first, visitDates };
+  return { visit: days > 1 ? `${first} · ${t("common.days", { count: days })}` : first, visitDates };
 }
 
 // "5.12", "05/12", "5-1-2026", "05/1" — digits with a . / - separator.
@@ -165,7 +166,11 @@ export function visitDisplayParts(
       const pre = prefixes.find((p) => day.startsWith(p)) ?? "";
       const total = item.visitDates.length;
       const tail =
-        total === 1 ? "" : idx === 0 ? ` · ${total} days` : ` · ${total} days from ${item.visitDates[0]}`;
+        total === 1
+          ? ""
+          : idx === 0
+            ? ` · ${t("common.days", { count: total })}`
+            : ` · ${t("search.visit.daysFrom", { count: total, date: item.visitDates[0] })}`;
       return [
         { text: day.slice(0, pre.length), match: true },
         { text: day.slice(pre.length) + tail, match: false },

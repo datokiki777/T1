@@ -1,5 +1,6 @@
 import { upgradeLegacyRowFields } from "../../../shared/lib/legacyRowFields";
 import type { StateCreator } from "zustand";
+import { t } from "../../../i18n";
 import { groupRepository } from "../../../db/repositories/groupRepository";
 import { periodRepository } from "../../../db/repositories/periodRepository";
 import { clientRowRepository } from "../../../db/repositories/clientRowRepository";
@@ -124,7 +125,7 @@ export const createLifecycleSlice: StateCreator<AppState, [], [], LifecycleSlice
           initError:
             error instanceof Error
               ? error.message
-              : "Unknown error while loading local data.",
+              : t("error.unknownLoad"),
         });
       } finally {
         set({ loaded: true });

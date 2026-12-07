@@ -15,8 +15,10 @@ import styles from "./ReviewList.module.css";
 import { COUNTED_STATUSES } from "../../shared/lib/statuses";
 import { useScopedGroups } from "../navigation/useScopedGroups";
 import { ReviewPeriodCard } from "./ReviewPeriodCard";
+import { useT } from "../../i18n";
 
 export function ReviewList() {
+  const t = useT();
   const workspace = useAppStore((s) => s.workspace);
   const scope = useAppStore((s) => s.totalsScope);
   const allPeriods = useAppStore((s) => s.periods);
@@ -32,17 +34,17 @@ export function ReviewList() {
     const emptyMessage =
       workspace === "archive"
         ? scope === "current"
-          ? "📦 No archived group selected"
-          : "📦 No groups in archive"
+          ? t("review.empty.archiveCurrent")
+          : t("review.empty.archiveAll")
         : scope === "current"
-          ? "👤 No active group selected"
-          : "👥 No active groups";
+          ? t("review.empty.activeCurrent")
+          : t("review.empty.activeAll");
 
     return (
       <div className={styles.emptyCard}>
         <div className={styles.emptyIcon}>📭</div>
         <div className={styles.emptyTitle}>{emptyMessage}</div>
-        <div className={styles.emptyHint}>Create a group or add a period to get started</div>
+        <div className={styles.emptyHint}>{t("review.empty.hint")}</div>
       </div>
     );
   }
@@ -78,6 +80,7 @@ function ReviewGroupCard({
   periods: Period[];
   clientRows: ClientRow[];
 }) {
+  const t = useT();
   const groupRows = useMemo(
     () => clientRows.filter((r) => periods.some((p) => p.id === r.periodId)),
     [clientRows, periods]
@@ -98,7 +101,7 @@ function ReviewGroupCard({
             {group.archived && " 📦"}
           </h3>
           <div className={styles.groupMeta}>
-            {periods.length} periods • {groupRows.length} rows
+            {t("review.periods", { count: periods.length })} • {t("review.rows", { count: groupRows.length })}
           </div>
         </div>
         <div className={styles.groupBadges}>
@@ -113,20 +116,20 @@ function ReviewGroupCard({
       <div className={styles.groupBody}>
         <div className={styles.groupKpis}>
           <div className={`${styles.kpi} ${styles.kpiGross}`}>
-            <div className={styles.kpiLabel}>Amount</div>
+            <div className={styles.kpiLabel}>{t("money.amount")}</div>
               <div className={styles.kpiValue}><span className="js-money">{formatMoney(financials.amount)}</span></div>
             </div>
             <div className={`${styles.kpi} ${styles.kpiNet}`}>
-              <div className={styles.kpiLabel}>Expense</div>
+              <div className={styles.kpiLabel}>{t("money.expense")}</div>
               <div className={styles.kpiValue}><span className="js-money">{formatMoney(financials.expense)}</span></div>
             </div>
             <div className={`${styles.kpi} ${styles.kpiMy}`}>
-              <div className={styles.kpiLabel}>My €</div>
+              <div className={styles.kpiLabel}>{t("money.myEur")}</div>
               <div className={styles.kpiValue}><span className="js-money">{formatMoney(financials.myEur)}</span></div>
             </div>
           </div>
 
-          {periods.length === 0 && <div className={styles.hint}>No periods.</div>}
+          {periods.length === 0 && <div className={styles.hint}>{t("review.noPeriods")}</div>}
 
           {periods.map((period) => (
             <ReviewPeriodCard

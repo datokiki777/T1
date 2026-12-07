@@ -1,4 +1,5 @@
 import type { Period } from "../types/domain";
+import { intlTag, t } from "../../i18n";
 
 /** Faithful port of the old app's date/week helpers (js/10-calc-dates.js). */
 
@@ -75,10 +76,10 @@ export function monthKeyFromDateObj(d: Date): string {
 }
 
 export function formatMonthKey(monthKey: string | null | undefined): string {
-  if (!monthKey) return "No data";
+  if (!monthKey) return t("month.noData");
   const [y, m] = monthKey.split("-");
   const d = new Date(Number(y), Number(m) - 1, 1);
-  return d.toLocaleString("en-US", { month: "long", year: "numeric" });
+  return d.toLocaleString(intlTag(), { month: "long", year: "numeric" });
 }
 
 export function getMonthStart(monthKey: string): Date {

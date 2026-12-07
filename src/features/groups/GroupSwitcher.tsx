@@ -6,11 +6,13 @@ import { getGroupById } from "../../shared/lib/entityLookup";
 import { parseDateOnly } from "../../shared/lib/dates";
 import styles from "./GroupSwitcher.module.css";
 import { useBackToClose } from "../../shared/hooks/useBackToClose";
+import { useT } from "../../i18n";
 
 /** How long a press must be held before it counts as "long press" (ms). */
 export const GROUP_SWITCHER_LONG_PRESS_MS = 500;
 
 export function GroupSwitcher() {
+  const t = useT();
   const groups = useAppStore((s) => s.groups);
   const periods = useAppStore((s) => s.periods);
   const workspace = useAppStore((s) => s.workspace);
@@ -102,14 +104,14 @@ export function GroupSwitcher() {
 
   async function handleAddGroup() {
     if (isReviewMode) return;
-    const name = await promptDialog("Group name:");
+    const name = await promptDialog(t("group.prompt.name"));
     if (name === null) return;
     await addGroup(name);
   }
 
   async function handleRename() {
     if (isReviewMode || !activeGroup) return;
-    const name = await promptDialog("New name:", activeGroup.name);
+    const name = await promptDialog(t("group.prompt.newName"), activeGroup.name);
     if (name === null) return;
     await renameGroup(activeGroup.id, name);
   }
@@ -118,7 +120,7 @@ export function GroupSwitcher() {
     if (isReviewMode || !activeGroup) return;
     if (
       confirmDestructive &&
-      !(await confirmDialog(`Delete group "${activeGroup.name}" and all its periods?`, { danger: true }))
+      !(await confirmDialog(t("group.confirmDelete", { name: activeGroup.name }), { danger: true }))
     ) {
       return;
     }
@@ -138,12 +140,12 @@ export function GroupSwitcher() {
         onClick={handleSwitcherClick}
         aria-haspopup="true"
         aria-expanded={menuOpen}
-        title="Tap: next group · Long-press: menu"
+        title={t("group.switcher.tooltip")}
       >
         <span className={styles.switcherIcon} aria-hidden="true">
           👤
         </span>
-        {activeGroup ? activeGroup.name : "Select group"}
+        {activeGroup ? activeGroup.name : t("group.select")}
         {activeGroup?.currentCarNumber && (
           <span className={styles.switcherCarTag}>🚗 {activeGroup.currentCarNumber}</span>
         )}
@@ -163,7 +165,7 @@ export function GroupSwitcher() {
               }}
               type="button"
             >
-              Switch group
+              {t("group.menu.switch")}
             </button>
             <button
               className={styles.btn}
@@ -171,7 +173,7 @@ export function GroupSwitcher() {
               type="button"
               disabled={isReviewMode}
             >
-              + Group
+              {t("group.menu.add")}
             </button>
             <button
               className={styles.btn}
@@ -179,7 +181,7 @@ export function GroupSwitcher() {
               type="button"
               disabled={!activeGroup || isReviewMode}
             >
-              Rename
+              {t("group.menu.rename")}
             </button>
             <button
               className={styles.btnDanger}
@@ -187,15 +189,15 @@ export function GroupSwitcher() {
               type="button"
               disabled={!activeGroup || isReviewMode}
             >
-              Delete
+              {t("group.menu.delete")}
             </button>
             <button
               className={styles.btn}
               onClick={() => activeGroup && !isReviewMode && toggleArchiveGroup(activeGroup.id)}
               type="button"
               disabled={!activeGroup || isReviewMode}
-              title="Archive / Restore"
-              aria-label="Archive / Restore"
+              title={t("group.menu.archive")}
+              aria-label={t("group.menu.archive")}
             >
               📦
             </button>
@@ -203,7 +205,7 @@ export function GroupSwitcher() {
 
           <div className={styles.settingsRow}>
             <label className={styles.settingsField}>
-              <span>Salary / month</span>
+              <span>{t("group.salaryMonth")}</span>
               <NumericTextField
                 disabled={!activeGroup || isReviewMode}
                 syncKey={activeGroup?.id ?? "none"}
@@ -212,7 +214,7 @@ export function GroupSwitcher() {
               />
             </label>
             <label className={styles.settingsField}>
-              <span>Current car number</span>
+              <span>{t("group.carNumber")}</span>
               <input
                 type="text"
                 inputMode="numeric"
@@ -235,10 +237,12 @@ export function GroupSwitcher() {
         <div className={styles.pickerOverlay} onClick={() => setGroupPickerOpen(false)}>
           <div className={styles.pickerCard} onClick={(e) => e.stopPropagation()}>
             <div className={styles.pickerTitle}>
-              Switch group ({workspace === "active" ? "Active" : "Archive"})
+              {t("group.picker.title", {
+                workspace: workspace === "active" ? t("app.workspace.active") : t("app.workspace.archive"),
+              })}
             </div>
             {pickerGroups.length === 0 ? (
-              <div className={styles.pickerEmpty}>No groups here yet.</div>
+              <div className={styles.pickerEmpty}>{t("group.picker.empty")}</div>
             ) : (
               <div className={styles.pickerList}>
                 {pickerGroups.map((g) => (
@@ -262,7 +266,7 @@ export function GroupSwitcher() {
               className={styles.pickerClose}
               onClick={() => setGroupPickerOpen(false)}
             >
-              Cancel
+              {t("common.cancel")}
             </button>
           </div>
         </div>

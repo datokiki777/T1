@@ -1,5 +1,6 @@
 import type { ClientRow } from "../../shared/types/domain";
 import styles from "./ClientRowItem.module.css";
+import { useT } from "../../i18n";
 
 /**
  * The two optional rows under a client row in Edit mode: the visit
@@ -24,6 +25,7 @@ export function VisitPanelRows({
   onClosePicker: () => void;
   updateVisit: (patch: { visitDate?: string | null; visitDays?: number | null }) => void | Promise<void>;
 }) {
+  const t = useT();
   return (
     <>
   {panelOpen && (
@@ -31,7 +33,7 @@ export function VisitPanelRows({
       <td colSpan={6}>
         <div className={styles.visitPanel}>
           <label className={styles.visitPanelField}>
-            <span>Date</span>
+            <span>{t("visit.date")}</span>
             <input
               type="date"
               value={row.visitDate ?? ""}
@@ -46,11 +48,11 @@ export function VisitPanelRows({
             />
           </label>
           <div className={styles.visitPanelField}>
-            <span>Days</span>
+            <span>{t("visit.days")}</span>
             <button
               type="button"
               className={styles.daysPickerBtn}
-              aria-label="Set number of days"
+              aria-label={t("visit.setDays")}
               onClick={() => onOpenPicker()}
             >
               {row.visitDays ?? "—"}
@@ -61,7 +63,7 @@ export function VisitPanelRows({
             className={styles.visitPanelClose}
             onClick={() => onClosePanel()}
           >
-            Done
+            {t("visit.done")}
           </button>
         </div>
       </td>
@@ -72,7 +74,7 @@ export function VisitPanelRows({
       <td colSpan={6} style={{ padding: 0, border: "none" }}>
         <div className={styles.daysModalOverlay} onClick={() => onClosePicker()}>
           <div className={styles.daysModalCard} onClick={(e) => e.stopPropagation()}>
-            <div className={styles.daysModalTitle}>How many days?</div>
+            <div className={styles.daysModalTitle}>{t("visit.howMany")}</div>
             <div className={styles.daysGrid}>
               {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
                 <button
@@ -93,7 +95,7 @@ export function VisitPanelRows({
               className={styles.daysModalClose}
               onClick={() => onClosePicker()}
             >
-              Cancel
+              {t("common.cancel")}
             </button>
           </div>
         </div>

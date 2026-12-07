@@ -13,8 +13,10 @@ import { useBackToClose } from "./shared/hooks/useBackToClose";
 import { ModalHost } from "./shared/modal/ModalHost";
 import { startCloudSync } from "./firebase/cloudSyncController";
 import styles from "./App.module.css";
+import { useT } from "./i18n";
 
 function App() {
+  const t = useT();
   const loaded = useAppStore((s) => s.loaded);
   const initError = useAppStore((s) => s.initError);
   // The splash stays mounted (covering the screen) until its fade-out
@@ -25,8 +27,8 @@ function App() {
   const [splashVisible, setSplashVisible] = useState(true);
   useEffect(() => {
     if (loaded && !initError) {
-      const t = setTimeout(() => setSplashVisible(false), 300);
-      return () => clearTimeout(t);
+      const timer = setTimeout(() => setSplashVisible(false), 300);
+      return () => clearTimeout(timer);
     }
   }, [loaded, initError]);
   const init = useAppStore((s) => s.init);
@@ -143,14 +145,13 @@ function App() {
     return (
       <div className={styles.splash}>
         <div className={styles.errorBox} role="alert">
-          <div className={styles.errorTitle}>⚠️ Failed to load local data</div>
+          <div className={styles.errorTitle}>{t("app.loadFailed.title")}</div>
           <div className={styles.errorText}>{initError}</div>
           <div className={styles.errorHint}>
-            Try refreshing the page. If that doesn't help, IndexedDB might be
-            blocked by your browser (e.g. private mode).
+            {t("app.loadFailed.hint")}
           </div>
           <button className={styles.errorRetry} onClick={() => init()} type="button">
-            Retry
+            {t("common.retry")}
           </button>
         </div>
       </div>
@@ -165,7 +166,7 @@ function App() {
       {splashVisible && (
         <div
           className={loaded ? `${styles.splash} ${styles.splashFadeOut}` : styles.splash}
-          aria-label="Loading"
+          aria-label={t("app.loading")}
           data-testid="app-splash"
         >
           <div className={styles.splashLogo} aria-hidden="true">T1</div>
@@ -176,7 +177,7 @@ function App() {
         <div className={`${styles.app}${amountsHidden ? " amounts-hidden" : ""}`}>
       <header className={styles.topbar}>
         <div className={styles.topRow}>
-          <div className={styles.workspaceSwitch} role="tablist" aria-label="Workspace">
+          <div className={styles.workspaceSwitch} role="tablist" aria-label={t("app.workspace.label")}>
             <button
               className={workspace === "active" ? styles.tabActive : styles.tab}
               onClick={() => setWorkspace("active")}
@@ -186,7 +187,7 @@ function App() {
               <span className={styles.tabCount} aria-hidden="true">
                 {activeGroupsCount}
               </span>
-              Active
+              {t("app.workspace.active")}
             </button>
             <button
               className={workspace === "archive" ? styles.tabActive : styles.tab}
@@ -197,7 +198,7 @@ function App() {
               <span className={styles.tabCount} aria-hidden="true">
                 {archivedGroupsCount}
               </span>
-              Archive
+              {t("app.workspace.archive")}
             </button>
           </div>
           <button
@@ -205,21 +206,21 @@ function App() {
             onClick={toggleSettings}
             role="tab"
             aria-selected={mode === "settings"}
-            aria-label="Settings"
+            aria-label={t("app.settings")}
             type="button"
           >
             ⚙️
           </button>
         </div>
         <div className={styles.topRow}>
-          <div className={styles.modeSwitchCompact} role="tablist" aria-label="Mode">
+          <div className={styles.modeSwitchCompact} role="tablist" aria-label={t("app.mode.label")}>
             <button
               className={mode === "edit" ? styles.tabActive : styles.tab}
               onClick={() => setMode("edit")}
               role="tab"
               aria-selected={mode === "edit"}
             >
-              Edit
+              {t("app.mode.edit")}
             </button>
             <button
               className={mode === "review" ? styles.tabActive : styles.tab}
@@ -227,7 +228,7 @@ function App() {
               role="tab"
               aria-selected={mode === "review"}
             >
-              Review
+              {t("app.mode.review")}
             </button>
           </div>
           <div className={styles.groupSwitcherSlot}>
@@ -238,8 +239,8 @@ function App() {
             className={amountsHidden ? styles.amountsToggleActive : styles.amountsToggle}
             onClick={toggleAmountsHidden}
             aria-pressed={amountsHidden}
-            aria-label={amountsHidden ? "Show amounts" : "Hide amounts"}
-            title={amountsHidden ? "Show amounts" : "Hide amounts"}
+            aria-label={amountsHidden ? t("app.amounts.show") : t("app.amounts.hide")}
+            title={amountsHidden ? t("app.amounts.show") : t("app.amounts.hide")}
           >
             {amountsHidden ? "🙈" : "👁️"}
           </button>
@@ -261,7 +262,7 @@ function App() {
       </main>
 
       <footer className={styles.footer}>
-        Data is stored on this device (IndexedDB). Backup/restore is under the Settings tab.
+        {t("app.footer")}
       </footer>
 
       {mode === "review" && workspace === "active" && <TodayButton />}

@@ -15,6 +15,7 @@ import type { StatusCounts } from "../../shared/types/domain";
 import styles from "./ReviewSearch.module.css";
 import { STATUS_LABEL, COUNTED_STATUSES } from "../../shared/lib/statuses";
 import { useBackToClose } from "../../shared/hooks/useBackToClose";
+import { getLocale, useT } from "../../i18n";
 
 function Highlighted({ text, query }: { text: string; query: string }) {
   const parts = highlightParts(text, query);
@@ -35,13 +36,13 @@ const COUNT_PILL_CLASS: Record<(typeof COUNTED_STATUSES)[number], string> = {
   wrong: styles.countWrong,
 };
 
-const COUNT_PILLS = COUNTED_STATUSES.map((key) => ({
-  key,
-  label: STATUS_LABEL[key],
-  className: COUNT_PILL_CLASS[key],
-}));
-
 function CountPills({ counts, large }: { counts: StatusCounts; large?: boolean }) {
+  useT(); // re-render on language change (labels are read lazily)
+  const COUNT_PILLS = COUNTED_STATUSES.map((key) => ({
+    key,
+    label: STATUS_LABEL[key],
+    className: COUNT_PILL_CLASS[key],
+  }));
   return (
     <div className={large ? styles.countPillsLarge : styles.countPills}>
       {COUNT_PILLS.map(({ key, label, className }) => (
@@ -57,6 +58,7 @@ function CountPills({ counts, large }: { counts: StatusCounts; large?: boolean }
 }
 
 export function ReviewSearch() {
+  const t = useT();
   const [query, setQuery] = useState("");
   const [workerModalOpen, setWorkerModalOpen] = useState(false);
   useBackToClose(workerModalOpen, () => setWorkerModalOpen(false));
@@ -67,7 +69,12 @@ export function ReviewSearch() {
   const clientRows = useAppStore((s) => s.clientRows);
   const openClientInEdit = useOpenClientInEdit();
 
-  const index = useMemo(() => buildSearchIndex(groups, periods, clientRows), [groups, periods, clientRows]);
+  // The index holds translated text (visit "3 days"), so it is rebuilt when the language changes.
+  const locale = getLocale();
+  const index = useMemo(() => {
+    void locale;
+    return buildSearchIndex(groups, periods, clientRows);
+  }, [groups, periods, clientRows, locale]);
   const results = useMemo(() => searchIndex(index, query), [index, query]);
   // The typed text is also tried as a worker name against group names
   // (active and archived) — informational only, see workerSearch.ts.
@@ -98,7 +105,7 @@ export function ReviewSearch() {
   }
 
   async function handleOpenInEdit(item: SearchIndexItem) {
-    if (!(await confirmDialog("Open this client in Edit mode?"))) return;
+    if (!(await confirmDialog(t("search.confirmOpen")))) return;
     setQuery("");
     openClientInEdit({
       rowId: item.rowId,
@@ -114,7 +121,7 @@ export function ReviewSearch() {
         <input
           className={query ? styles.searchInput : `${styles.searchInput} ${styles.withIcon}`}
           type="text"
-          placeholder="Search client, address, note, worker or date…"
+          placeholder={t("search.placeholder")}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={handleKeyDown}
@@ -137,14 +144,14 @@ export function ReviewSearch() {
             >
               <span className={styles.workerIcon} aria-hidden="true">👷</span>
               <span className={styles.workerText}>
-                <b>Worker: {query.trim()}</b>
+                <b>{t("search.worker", { name: query.trim() })}</b>
                 <span className={styles.workerHint}>
-                  {workerResult.groups.length} group{workerResult.groups.length === 1 ? "" : "s"} · tap for details
+                  {t("search.worker.groups", { count: workerResult.groups.length })}
                 </span>
               </span>
             </button>
           )}
-          {results.length === 0 && !workerResult && <div className={styles.empty}>No results</div>}
+          {results.length === 0 && !workerResult && <div className={styles.empty}>{t("search.none")}</div>}
           {results.map((item) => (
             <button
               key={item.rowId}
@@ -155,7 +162,7 @@ export function ReviewSearch() {
               <div className={styles.resultHead}>
                 <span className={styles.customer}>
                   {item.groupArchived && "📦 "}
-                  <Highlighted text={item.customer || "Client"} query={query} />
+                  <Highlighted text={item.customer || t("common.client")} query={query} />
                 </span>
                 {item.status !== "none" && (
                   <span className={styles[`status_${item.status}`]}>{STATUS_LABEL[item.status]}</span>
@@ -163,15 +170,15 @@ export function ReviewSearch() {
               </div>
               <div className={styles.resultMeta}>
                 <span>
-                  <b>Group:</b> {item.groupArchived && "📦 "}
+                  <b>{t("search.group")}</b> {item.groupArchived && "📦 "}
                   {item.groupName}
                 </span>
                 <span>
-                  <b>Period:</b> {item.from} → {item.to}
+                  <b>{t("search.period")}</b> {item.from} → {item.to}
                 </span>
                 {item.visit && (
                   <span>
-                    <b>Visit:</b>{" "}
+                    <b>{t("search.visit")}</b>{" "}
                     {visitDisplayParts(item, query).map((part, i) =>
                       part.match ? (
                         <mark key={i} className={styles.mark}>{part.text}</mark>
@@ -182,7 +189,7 @@ export function ReviewSearch() {
                   </span>
                 )}
                 <span>
-                  <b>City:</b>{" "}
+                  <b>{t("search.city")}</b>{" "}
                   {looksLikeUrl(item.city) ? (
                     // A real <a> here would be invalid HTML — resultCard
                     // (the ancestor) is itself a <button>, and interactive
@@ -193,7 +200,7 @@ export function ReviewSearch() {
                       role="link"
                       tabIndex={0}
                       className={styles.cityLink}
-                      aria-label="Open location in Maps"
+                      aria-label={t("review.openMaps")}
                       onClick={(e) => {
                         e.stopPropagation();
                         window.open(item.city.trim(), "_blank", "noopener,noreferrer");
@@ -206,17 +213,17 @@ export function ReviewSearch() {
                         }
                       }}
                     >
-                      📍 Open in Maps
+                      {t("review.openInMaps")}
                     </span>
                   ) : (
                     <Highlighted text={item.city || "—"} query={query} />
                   )}
                 </span>
                 <span>
-                  <b>Amount:</b> <span className="js-money">{item.amount}</span>
+                  <b>{t("money.amount")}:</b> <span className="js-money">{item.amount}</span>
                 </span>
                 <span>
-                  <b>Expense:</b> <span className="js-money">{item.expense}</span>
+                  <b>{t("money.expense")}:</b> <span className="js-money">{item.expense}</span>
                 </span>
               </div>
               {item.comment && (
@@ -234,7 +241,7 @@ export function ReviewSearch() {
           <div
             className={styles.workerModalCard}
             role="dialog"
-            aria-label="Worker summary"
+            aria-label={t("search.worker.title")}
             onClick={(e) => e.stopPropagation()}
           >
             <div className={styles.workerModalTitle}>👷 {query.trim()}</div>
@@ -250,14 +257,14 @@ export function ReviewSearch() {
               ))}
             </div>
             <div className={styles.workerTotal}>
-              <div className={styles.workerTotalLabel}>Total · {workerResult.clients} clients</div>
+              <div className={styles.workerTotalLabel}>{t("search.worker.total", { count: workerResult.clients })}</div>
               <CountPills counts={workerResult.totals} large />
             </div>
             <div className={styles.workerNote}>
-              Numbers are per group — a group with two workers counts both.
+              {t("search.worker.note")}
             </div>
             <button type="button" className={styles.workerClose} onClick={() => setWorkerModalOpen(false)}>
-              Close
+              {t("common.close")}
             </button>
           </div>
         </div>
