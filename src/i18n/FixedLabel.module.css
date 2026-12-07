@@ -18,7 +18,8 @@
 
 .local {
   position: absolute;
-  inset: 0 -6px;
+  top: 0;
+  bottom: 0;
   display: flex;
   align-items: center;
   justify-content: center;

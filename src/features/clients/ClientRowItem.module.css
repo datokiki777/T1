@@ -279,9 +279,15 @@
   font-weight: 700;
 }
 
+/* "No status yet": a dashed outline pill that clearly reads as a tappable
+   empty slot, same height as the filled statuses. */
 .status_none {
-  background: var(--surface-3);
-  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1.5px dashed rgba(170, 190, 230, 0.6);
+  padding: 3.5px 10.5px;
+  min-width: 4.8em;
+  text-align: center;
+  color: var(--text);
 }
 .status_done {
   background: var(--success);

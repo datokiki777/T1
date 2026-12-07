@@ -4,7 +4,6 @@ import { reportLabel } from "./abbreviations";
 import styles from "./FixedLabel.module.css";
 
 type Params = Record<string, string | number>;
-const BLEED = 6;
 
 /**
  * A label that always takes exactly the room the ENGLISH text takes, in
@@ -22,6 +21,7 @@ export function FixedLabel({ k, params }: { k: TranslationKey; params?: Params }
   const ghostRef = useRef<HTMLSpanElement>(null);
   const localRef = useRef<HTMLSpanElement>(null);
   const [shown, setShown] = useState(full);
+  const [bleed, setBleed] = useState(0);
 
   useLayoutEffect(() => {
     if (isEnglish) {
@@ -31,10 +31,17 @@ export function FixedLabel({ k, params }: { k: TranslationKey; params?: Params }
     const fit = () => {
       const ghost = ghostRef.current;
       const local = localRef.current;
-      if (!ghost || !local) return;
-      // The box may bleed into the button padding (BLEED px each side).
+      const box = boxRef.current;
+      if (!ghost || !local || !box) return;
+      // The text may use the padding of the control it sits in (minus a small
+      // margin), so e.g. a pill with 14px side padding gives its word more room.
+      const host = box.parentElement;
+      const hcs = host ? getComputedStyle(host) : null;
+      const pad = hcs ? Math.min(parseFloat(hcs.paddingLeft) || 0, parseFloat(hcs.paddingRight) || 0) : 0;
+      const room = Math.max(0, Math.floor(pad - 4));
+      setBleed(room);
       // offsetWidth = layout width: unaffected by CSS transforms (scale) on parents.
-      const max = ghost.offsetWidth + BLEED * 2;
+      const max = ghost.offsetWidth + room * 2;
       const cs = getComputedStyle(local);
       const ctx = document.createElement("canvas").getContext("2d");
       if (!ctx) return setShown(full);
@@ -61,7 +68,7 @@ export function FixedLabel({ k, params }: { k: TranslationKey; params?: Params }
       <span ref={ghostRef} className={styles.ghost} aria-hidden="true" lang="en">
         {en}
       </span>
-      <span ref={localRef} className={styles.local} lang={getLocale()}>
+      <span ref={localRef} className={styles.local} lang={getLocale()} style={{ left: -bleed, right: -bleed }}>
         {shown}
       </span>
     </span>
