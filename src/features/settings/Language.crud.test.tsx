@@ -36,7 +36,7 @@ describe("Language setting", () => {
     expect(window.localStorage.getItem("app-language")).toBe("ka");
     expect(document.documentElement.lang).toBe("ka");
     // Top bar, group switcher and the settings page itself all changed.
-    expect(screen.getByRole("tab", { name: "რედაქტირება" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "რედ." })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "ნახვა" })).toBeInTheDocument();
     expect(screen.getByText("აირჩიე ჯგუფი")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "ყველა მონაცემის წაშლა" })).toBeInTheDocument();
