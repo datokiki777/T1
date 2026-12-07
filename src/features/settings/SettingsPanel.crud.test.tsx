@@ -187,4 +187,25 @@ describe("Settings — defaults, currency display, destructive-action confirmati
     });
     expect(screen.getByText("All data deleted.")).toBeInTheDocument();
   });
+
+  it("the Theme setting switches the page theme and remembers it; classic is the default", async () => {
+    const user = userEvent.setup();
+    window.localStorage.removeItem("app-theme");
+    render(<App />);
+    await screen.findByText("Select group");
+    await openSettings(user);
+
+    const classic = screen.getByRole("radio", { name: "Classic (blue)" });
+    const teal = screen.getByRole("radio", { name: "Teal" });
+    expect(classic).toHaveAttribute("aria-checked", "true");
+
+    await user.click(teal);
+    expect(document.documentElement.dataset.theme).toBe("teal");
+    expect(window.localStorage.getItem("app-theme")).toBe("teal");
+    expect(teal).toHaveAttribute("aria-checked", "true");
+
+    await user.click(classic);
+    expect(document.documentElement.dataset.theme).toBe("classic");
+    expect(window.localStorage.getItem("app-theme")).toBe("classic");
+  });
 });

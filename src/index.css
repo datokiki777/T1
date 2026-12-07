@@ -47,6 +47,20 @@
   --font-xl: 20px;
 }
 
+/* Teal theme: phase one only swaps the page background and the shared
+   surface tokens; hard-coded blue accents elsewhere migrate gradually.
+   The default (classic) look has no overrides at all. */
+:root[data-theme="teal"] {
+  --surface-1: #0c3b4a;
+  --surface-glass: rgba(13, 45, 72, 0.78);
+  --info: #6ec8e6;
+}
+
+html[data-theme="teal"],
+html[data-theme="teal"] body {
+  background: linear-gradient(180deg, #0d2a4a 0%, #0c3b4a 55%, #0a3a38 100%) fixed;
+}
+
 * {
   box-sizing: border-box;
 }

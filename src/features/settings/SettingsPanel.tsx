@@ -6,6 +6,7 @@ import { NumericTextField } from "../../shared/ui/NumericTextField";
 import packageJson from "../../../package.json";
 import styles from "./SettingsPanel.module.css";
 import { useBackToClose } from "../../shared/hooks/useBackToClose";
+import { THEMES, getStoredTheme, setTheme, type Theme } from "../../shared/lib/theme";
 
 const CURRENCY_OPTIONS = [
   { symbol: "€", label: "€ Euro" },
@@ -25,6 +26,7 @@ export function SettingsPanel() {
   const periodsCount = useAppStore((s) => s.periods.length);
   const rowsCount = useAppStore((s) => s.clientRows.length);
 
+  const [theme, setThemeState] = useState<Theme>(getStoredTheme);
   const [clearConfirmText, setClearConfirmText] = useState("");
   const [clearing, setClearing] = useState(false);
   const [cleared, setCleared] = useState(false);
@@ -119,6 +121,27 @@ export function SettingsPanel() {
         <p className={styles.hint}>
           This only changes how amounts are displayed — the stored numeric values stay unchanged.
         </p>
+      </section>
+
+      <section className={styles.card}>
+        <h2 className={styles.cardTitle}>Theme</h2>
+        <div className={styles.themeRow} role="radiogroup" aria-label="Theme">
+          {THEMES.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="radio"
+              aria-checked={theme === t.id}
+              className={theme === t.id ? styles.themeBtnActive : styles.themeBtn}
+              onClick={() => {
+                setTheme(t.id);
+                setThemeState(t.id);
+              }}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
       </section>
 
       <section className={styles.card}>
