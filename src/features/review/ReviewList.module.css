@@ -315,9 +315,17 @@
 }
 
 /* Visit covers today → subtle green, matching the running period. */
-.clientItemCurrent {
+/* Inside the green "current" period the other clients must still read as
+   separate cards: a lighter blue-tinted fill and a soft outline. */
+.periodCardCurrent .clientItem {
+  background: rgba(122, 162, 255, 0.14);
+  border: 1px solid rgba(122, 162, 255, 0.35);
+}
+
+.clientItemCurrent,
+.periodCardCurrent .clientItemCurrent {
   border: 1px solid var(--success);
-  background: linear-gradient(180deg, #143a3a, #102a30);
+  background: linear-gradient(180deg, #1a5a4a, #12403a);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
 }
 
