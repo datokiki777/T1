@@ -9,6 +9,7 @@ import { ReviewList } from "./features/review/ReviewList";
 import { SettingsPanel } from "./features/settings/SettingsPanel";
 import { UpdatePrompt } from "./pwa/UpdatePrompt";
 import { TodayButton } from "./features/today/TodayButton";
+import { useBackToClose } from "./shared/hooks/useBackToClose";
 import { ModalHost } from "./shared/modal/ModalHost";
 import { startCloudSync } from "./firebase/cloudSyncController";
 import styles from "./App.module.css";
@@ -50,6 +51,9 @@ function App() {
   function toggleSettings() {
     setMode(mode === "settings" ? lastNonSettingsMode.current : "settings");
   }
+
+  // Android Back closes Settings (returning to the mode it was opened from).
+  useBackToClose(mode === "settings", () => setMode(lastNonSettingsMode.current));
 
   useEffect(() => {
     init();
