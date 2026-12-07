@@ -408,8 +408,3 @@
   }
 }
 
-/* Georgian glyphs are wider: shrink the title a little so the button keeps one line. */
-.title:lang(ka) {
-  font-size: 0.82em;
-  white-space: nowrap;
-}

@@ -104,3 +104,18 @@ textarea {
   transition: filter 0.15s ease;
   user-select: none;
 }
+
+/* Georgian glyphs are wider and taller than Latin at the same px size, and
+   Georgian labels are longer. Scale the type ramp down a little so layouts
+   tuned on English (one-line buttons, compact cards) keep their size. */
+:root:lang(ka) {
+  --font-xs: 10px;
+  --font-sm: 11px;
+  --font-md: 12px;
+  --font-base: 13px;
+  --font-lg: 14.5px;
+}
+:lang(ka) body,
+body:lang(ka) {
+  line-height: 1.25;
+}

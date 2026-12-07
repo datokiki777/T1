@@ -12,6 +12,7 @@
 
 .card {
   width: 100%;
+  min-width: 0;
   max-width: 340px;
   background: var(--surface-2);
   border: 1px solid var(--border-soft);

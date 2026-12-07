@@ -313,3 +313,14 @@
     padding: var(--space-5);
   }
 }
+
+/* Georgian "Edit / Review" labels are shorter than English: give the two
+   buttons the widths the English ones have so the switch keeps its size. */
+.modeSwitchCompact .tab:lang(ka):first-child,
+.modeSwitchCompact .tabActive:lang(ka):first-child {
+  min-width: 52px;
+}
+.modeSwitchCompact .tab:lang(ka):last-child,
+.modeSwitchCompact .tabActive:lang(ka):last-child {
+  min-width: 74px;
+}

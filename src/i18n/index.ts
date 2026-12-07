@@ -29,6 +29,8 @@ function readStored(): Locale {
 }
 
 let current: Locale = typeof window === "undefined" ? FALLBACK : readStored();
+// Apply the remembered language to <html lang> at startup too (CSS uses :lang(ka)).
+if (typeof document !== "undefined") document.documentElement.lang = current;
 const listeners = new Set<() => void>();
 
 function subscribe(listener: () => void): () => void {
