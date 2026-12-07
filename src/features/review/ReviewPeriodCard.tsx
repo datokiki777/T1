@@ -11,6 +11,8 @@ import type { ClientRow, Group, Period } from "../../shared/types/domain";
 import styles from "./ReviewList.module.css";
 import { ChevronBadge } from "../../shared/ui/ChevronBadge";
 import { useT } from "../../i18n";
+import { MoneyEntriesModal } from "../clients/MoneyEntriesModal";
+import type { MoneyField } from "../../shared/lib/moneyEntries";
 
 /** How long a press must be held before jumping to that client in Edit
  * mode counts as intentional (ms) — same threshold as the group
@@ -42,6 +44,7 @@ export function ReviewPeriodCard({
   const pressTimer = useRef<number | null>(null);
   const [visitModalRowId, setVisitModalRowId] = useState<string | null>(null);
   const visitModalRow = rows.find((r) => r.id === visitModalRowId) ?? null;
+  const [entriesModal, setEntriesModal] = useState<{ rowId: string; field: MoneyField } | null>(null);
   // Controlled <details>, so Android Back can fold the card (and its visit
   // modal, topmost first) instead of leaving the app.
   const [open, setOpen] = useState(false);
@@ -173,12 +176,36 @@ export function ReviewPeriodCard({
               )}
             </div>
             <div className={styles.clientValues}>
-              <span>{t("money.amount")}: <b className="js-money">{formatMoney(parseMoney(row.amount) || 0)}</b></span>
-              <span>{t("money.expense")}: <b className="js-money">{formatMoney(parseMoney(row.expense) || 0)}</b></span>
+              {(["amount", "expense"] as const).map((field) => (
+                <button
+                  key={field}
+                  type="button"
+                  className={styles.moneyBtn}
+                  aria-label={field === "amount" ? t("entries.view.amount") : t("entries.view.expense")}
+                  title={field === "amount" ? t("entries.view.amount") : t("entries.view.expense")}
+                  onPointerDown={(e) => e.stopPropagation()}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setEntriesModal({ rowId: row.id, field });
+                  }}
+                >
+                  {field === "amount" ? t("money.amount") : t("money.expense")}:{" "}
+                  <b className="js-money">{formatMoney(parseMoney(row[field]) || 0)}</b>
+                </button>
+              ))}
             </div>
           </div>
         ))}
       </div>
+
+      {entriesModal && (
+        <MoneyEntriesModal
+          rowId={entriesModal.rowId}
+          field={entriesModal.field}
+          readOnly
+          onClose={() => setEntriesModal(null)}
+        />
+      )}
 
       {visitModalRow && (
         <div

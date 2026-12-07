@@ -269,9 +269,17 @@
 .status_fixed,
 .status_wrong,
 .status_unpaid {
-  border: none;
+  /* One size for every status (and the empty "—" slot): same box, same
+     border width, centered text — only the colour differs. */
+  box-sizing: border-box;
+  width: 7.4em;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid transparent;
   border-radius: var(--radius-pill);
-  padding: 5px 12px;
+  padding: 0 6px;
   font-size: var(--font-sm);
   cursor: pointer;
   white-space: nowrap;
@@ -284,9 +292,6 @@
 .status_none {
   background: rgba(255, 255, 255, 0.04);
   border: 1.5px dashed rgba(170, 190, 230, 0.6);
-  padding: 3.5px 10.5px;
-  min-width: 4.8em;
-  text-align: center;
   color: var(--text);
 }
 .status_done {

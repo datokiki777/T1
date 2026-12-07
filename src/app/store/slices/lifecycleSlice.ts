@@ -1,3 +1,4 @@
+import { sanitizeRowEntries } from "../../../shared/lib/moneyEntries";
 import { upgradeLegacyRowFields } from "../../../shared/lib/legacyRowFields";
 import type { StateCreator } from "zustand";
 import { t } from "../../../i18n";
@@ -76,11 +77,11 @@ export const createLifecycleSlice: StateCreator<AppState, [], [], LifecycleSlice
           // explicit-null distinction.
           const upgraded = upgradeLegacyRowFields(row);
           const wasLegacy = upgraded !== row;
-          const normalized: ClientRow = {
+          const normalized: ClientRow = sanitizeRowEntries({
             ...upgraded,
             visitDate: row.visitDate ?? null,
             visitDays: row.visitDays ?? null,
-          };
+          });
           const amount = roundMoneyString(normalized.amount);
           const expense = roundMoneyString(normalized.expense);
           if (amount === normalized.amount && expense === normalized.expense && !wasLegacy) return normalized;
@@ -152,7 +153,7 @@ export const createLifecycleSlice: StateCreator<AppState, [], [], LifecycleSlice
       set({
         groups: snapshot.groups,
         periods: snapshot.periods,
-        clientRows: snapshot.clientRows.map(upgradeLegacyRowFields),
+        clientRows: snapshot.clientRows.map((r) => sanitizeRowEntries(upgradeLegacyRowFields(r))),
         settings: snapshot.settings,
         dataUpdatedAt: snapshot.dataUpdatedAt,
         activeGroupId: firstActive,

@@ -1,11 +1,12 @@
 import { isVisitCurrentToday } from "../../shared/lib/visit";
 import { Fragment, useState } from "react";
 import { useAppStore } from "../../app/store";
-import { confirmDialog, promptDialog } from "../../shared/modal/modalStore";
-import { parseMoney } from "../../shared/lib/money";
+import { confirmDialog } from "../../shared/modal/modalStore";
 import { parseDateOnly } from "../../shared/lib/dates";
 import { getVisitProblem } from "../../shared/lib/visit";
 import { VisitPanelRows } from "./VisitPanelRows";
+import { MoneyEntriesModal } from "./MoneyEntriesModal";
+import type { MoneyField } from "../../shared/lib/moneyEntries";
 import styles from "./ClientRowItem.module.css";
 import { STATUS_LABEL_ICON, isExcludedFromTotals } from "../../shared/lib/statuses";
 import { useBackToClose } from "../../shared/hooks/useBackToClose";
@@ -38,8 +39,8 @@ export function ClientRowItem({
   useBackToClose(visitPanelOpen, () => setVisitPanelOpen(false));
   useBackToClose(daysPickerOpen, () => setDaysPickerOpen(false));
   const highlightPeriodDates = useAppStore((s) => s.highlightPeriodDates);
-  // Expense value from before the last "+" add, so it can be undone.
-  const [expenseUndo, setExpenseUndo] = useState<string | null>(null);
+  // Which "+" entries modal (Amount or Expense) is open for this row.
+  const [entriesField, setEntriesField] = useState<MoneyField | null>(null);
 
   if (!row) return null;
 
@@ -52,27 +53,6 @@ export function ClientRowItem({
       return;
     }
     removeRow(row.id);
-  }
-
-  // "+" next to Expense: add another cost on top of what is already there
-  // (100 + 36 + 45 ...) without retyping the total.
-  async function handleAddExpense() {
-    if (!row) return;
-    const answer = await promptDialog(
-      row.expense ? t("client.addExpenseNow", { value: row.expense }) : t("client.addExpense"),
-      "",
-      { confirmLabel: t("client.add"), inputMode: "numeric" }
-    );
-    if (answer === null) return;
-    const added = Math.round(parseMoney(answer));
-    if (!Number.isFinite(added) || added <= 0) return;
-
-    // Read the current value fresh — it may have changed while the dialog was open.
-    const fresh = useAppStore.getState().clientRows.find((r) => r.id === row.id);
-    if (!fresh) return;
-    const current = Math.round(parseMoney(fresh.expense));
-    setExpenseUndo(fresh.expense);
-    updateRow(row.id, { expense: String((Number.isFinite(current) ? current : 0) + added) });
   }
 
   // Checks the visit date/days against the period's own date range BEFORE
@@ -173,18 +153,29 @@ export function ClientRowItem({
         )}
       </td>
       <td>
-        <input
-          className={styles.input}
-          type="text"
-          inputMode="numeric"
-          value={row.amount}
-          placeholder="0"
-          autoComplete="chrome-off"
-          autoCorrect="off"
-          autoCapitalize="off"
-          spellCheck={false}
-          onChange={(e) => updateRow(row.id, { amount: e.target.value.replace(/\D/g, "") })}
-        />
+        <div className={styles.moneyField}>
+          <input
+            className={styles.input}
+            type="text"
+            inputMode="numeric"
+            value={row.amount}
+            placeholder="0"
+            autoComplete="chrome-off"
+            autoCorrect="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            onChange={(e) => updateRow(row.id, { amount: e.target.value.replace(/\D/g, "") })}
+          />
+          <button
+            type="button"
+            className={styles.addExpenseBtn}
+            aria-label={t("client.addAmount")}
+            title={t("client.addAmount")}
+            onClick={() => setEntriesField("amount")}
+          >
+            +
+          </button>
+        </div>
       </td>
       <td>
         <div className={styles.moneyField}>
@@ -198,34 +189,17 @@ export function ClientRowItem({
             autoCorrect="off"
             autoCapitalize="off"
             spellCheck={false}
-            onChange={(e) => {
-              setExpenseUndo(null);
-              updateRow(row.id, { expense: e.target.value.replace(/\D/g, "") });
-            }}
+            onChange={(e) => updateRow(row.id, { expense: e.target.value.replace(/\D/g, "") })}
           />
           <button
             type="button"
             className={styles.addExpenseBtn}
             aria-label={t("client.addExpense")}
             title={t("client.addExpense")}
-            onClick={handleAddExpense}
+            onClick={() => setEntriesField("expense")}
           >
             +
           </button>
-          {expenseUndo !== null && (
-            <button
-              type="button"
-              className={styles.undoExpenseBtn}
-              aria-label={t("client.undoExpense")}
-              title={t("client.undoExpense")}
-              onClick={() => {
-                updateRow(row.id, { expense: expenseUndo });
-                setExpenseUndo(null);
-              }}
-            >
-              ↶
-            </button>
-          )}
         </div>
       </td>
       <td>
@@ -289,6 +263,9 @@ export function ClientRowItem({
         </div>
       </td>
     </tr>
+    {entriesField && (
+      <MoneyEntriesModal rowId={row.id} field={entriesField} onClose={() => setEntriesField(null)} />
+    )}
     <VisitPanelRows
       row={row}
       panelOpen={visitPanelOpen}

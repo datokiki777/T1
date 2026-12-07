@@ -1,0 +1,180 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  padding: var(--space-6);
+}
+
+.card {
+  width: 100%;
+  max-width: 360px;
+  max-height: calc(100dvh - 2 * var(--space-6));
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-pop);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 0;
+}
+
+.head {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.title {
+  font-size: var(--font-base);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.client {
+  font-size: var(--font-sm);
+  color: var(--text-muted);
+}
+
+.total {
+  margin-top: var(--space-2);
+  font-size: var(--font-lg);
+  color: var(--accent);
+}
+
+/* The only part that scrolls: a long history never pushes the form or the
+   buttons off-screen. */
+.list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.empty {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--font-md);
+  padding: var(--space-4) 0;
+}
+
+.entry,
+.entryOther {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: rgba(0, 0, 0, 0.22);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+}
+
+.entryOther {
+  background: transparent;
+  border: 1px dashed var(--border-soft);
+}
+
+.entryMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.entryDate {
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.entryComment {
+  font-size: var(--font-sm);
+  color: var(--text-muted);
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+.entryValue {
+  white-space: nowrap;
+  font-size: var(--font-md);
+}
+
+.removeEntry {
+  background: transparent;
+  border: 1px solid var(--border-soft);
+  color: var(--text-muted);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: var(--font-sm);
+  line-height: 1;
+  padding: 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 0 0 auto;
+}
+
+.formRow {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.formRow .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.input {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border-soft);
+  color: var(--text);
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-base);
+  min-width: 0;
+}
+
+.hint {
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: flex-end;
+  flex: 0 0 auto;
+}
+
+.closeBtn,
+.addBtn {
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: var(--font-md);
+  cursor: pointer;
+}
+
+.closeBtn {
+  background: transparent;
+  border: 1px solid var(--border-soft);
+  color: var(--text-muted);
+}
+
+.addBtn {
+  background: var(--accent);
+  border: none;
+  color: #071633;
+}
