@@ -403,6 +403,8 @@ describe("Review/Search module — matches the old app's search behavior", () =>
     const summaries = ranges.map((el) => el.closest("summary")!);
     expect(summaries[0].className).toMatch(/periodSummaryCurrent/);
     expect(summaries[1].className).not.toMatch(/periodSummaryCurrent/);
+    expect(summaries[0].closest("details")!.className).toMatch(/periodCardCurrent/);
+    expect(summaries[1].closest("details")!.className).not.toMatch(/periodCardCurrent/);
   });
 
   it("a period's car number, if set, shows up in Review mode's period summary too (and also on the group switcher itself)", async () => {

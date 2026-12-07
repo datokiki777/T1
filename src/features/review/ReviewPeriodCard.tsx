@@ -66,7 +66,10 @@ export function ReviewPeriodCard({
   }
 
   return (
-    <details className={styles.periodCard} open={open}>
+    <details
+      className={isPeriodCurrentToday(period) ? `${styles.periodCard} ${styles.periodCardCurrent}` : styles.periodCard}
+      open={open}
+    >
       <summary
         className={isPeriodCurrentToday(period) ? styles.periodSummaryCurrent : styles.periodSummary}
         onClick={(e) => {

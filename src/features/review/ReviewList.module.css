@@ -184,6 +184,14 @@
   border-color: rgba(122, 162, 255, 0.55);
 }
 
+/* Same look as the "current" card on the Today screen. */
+.periodCardCurrent,
+.periodCardCurrent[open] {
+  border-color: var(--success);
+  background: linear-gradient(180deg, #143a3a, #102a30);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
 .periodHead {
   display: flex;
   align-items: center;
@@ -204,8 +212,9 @@
   border-radius: var(--radius-sm);
 }
 
-/* The period that contains today's date — same subtle "this is the one
-   running right now" cue as Edit mode's period header. */
+/* The period that contains today's date: the whole card gets the same
+   green "happening now" look as the Today screen (see .periodCardCurrent);
+   the summary itself needs no extra styling. */
 .periodSummaryCurrent {
   display: flex;
   justify-content: space-between;
@@ -217,8 +226,6 @@
   flex-wrap: wrap;
   transition: background 0.1s ease;
   border-radius: var(--radius-sm);
-  background: rgba(53, 208, 127, 0.1);
-  border-left: 3px solid var(--success);
 }
 
 .periodSummary:active {
@@ -309,8 +316,9 @@
 
 /* Visit covers today → subtle green, matching the running period. */
 .clientItemCurrent {
-  background: rgba(53, 208, 127, 0.12);
-  border-left: 3px solid var(--success);
+  border: 1px solid var(--success);
+  background: linear-gradient(180deg, #143a3a, #102a30);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
 }
 
 .clientMain {
