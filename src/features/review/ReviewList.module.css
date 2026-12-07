@@ -266,6 +266,7 @@
    once it's fully covered. */
 .badgePaid,
 .badgeUnpaid {
+  margin-left: auto;
   border-radius: var(--radius-pill);
   padding: 2px 9px;
   font-size: var(--font-xs);
@@ -482,12 +483,3 @@
   }
 }
 
-/* Georgian labels are longer: tighten the chips so the paid-weeks chip can
-   share the row with the money chips like in English. */
-.periodSums:lang(ka) {
-  gap: 3px;
-}
-.badge:lang(ka) {
-  padding: 2px 4px;
-  font-size: 9px;
-}

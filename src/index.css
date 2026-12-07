@@ -38,12 +38,13 @@
   --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 6px 18px rgba(0, 0, 0, 0.28);
   --shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.4);
 
-  /* Typography */
-  --font-xs: 11px;
-  --font-sm: 12px;
-  --font-md: 13px;
-  --font-base: 14px;
-  --font-lg: 16px;
+  /* Typography — ONE knob per language: --lang-scale (1 = English). */
+  --lang-scale: 1;
+  --font-xs: calc(11px * var(--lang-scale));
+  --font-sm: calc(12px * var(--lang-scale));
+  --font-md: calc(13px * var(--lang-scale));
+  --font-base: calc(14px * var(--lang-scale));
+  --font-lg: calc(16px * var(--lang-scale));
   --font-xl: 20px;
 }
 
@@ -109,13 +110,15 @@ textarea {
    Georgian labels are longer. Scale the type ramp down a little so layouts
    tuned on English (one-line buttons, compact cards) keep their size. */
 :root:lang(ka) {
-  --font-xs: 10px;
-  --font-sm: 11px;
-  --font-md: 12px;
-  --font-base: 13px;
-  --font-lg: 14.5px;
+  --lang-scale: 0.92;
 }
 :lang(ka) body,
 body:lang(ka) {
   line-height: 1.25;
+}
+
+/* Safety net: a stray wide element must never widen the whole page — on
+   phones that also pushes centred modals off-screen. */
+html {
+  overflow-x: clip;
 }

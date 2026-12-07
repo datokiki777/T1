@@ -216,7 +216,10 @@
   border-radius: var(--radius-pill);
   font-weight: 700;
   cursor: pointer;
-  white-space: nowrap;
+  min-width: 0;
+  max-width: 100%;
+  text-align: center;
+  line-height: 1.25;
 }
 
 .pillBlue:disabled,
