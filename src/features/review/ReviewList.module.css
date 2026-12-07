@@ -201,13 +201,13 @@
 
 .periodSummary {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-3);
+    gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   cursor: pointer;
   list-style: none;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: stretch;
+  flex-wrap: nowrap;
   transition: background 0.1s ease;
   border-radius: var(--radius-sm);
 }
@@ -217,13 +217,13 @@
    the summary itself needs no extra styling. */
 .periodSummaryCurrent {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-3);
+    gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   cursor: pointer;
   list-style: none;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: stretch;
+  flex-wrap: nowrap;
   transition: background 0.1s ease;
   border-radius: var(--radius-sm);
 }
@@ -246,13 +246,28 @@
   color: var(--text-muted);
 }
 
-.periodSums {
+/* Top row: date/clients on the left, paid-weeks chip on the right.
+   Bottom row: three equal columns — the layout never depends on how long a
+   word is in the current language. */
+.periodTop {
   display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.periodSums {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2);
-  flex-wrap: wrap;
 }
 
 .badge {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
   background: rgba(0, 0, 0, 0.25);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-pill);
@@ -266,7 +281,7 @@
    once it's fully covered. */
 .badgePaid,
 .badgeUnpaid {
-  margin-left: auto;
+  flex-shrink: 0;
   border-radius: var(--radius-pill);
   padding: 2px 9px;
   font-size: var(--font-xs);
