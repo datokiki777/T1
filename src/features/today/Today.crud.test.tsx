@@ -63,6 +63,21 @@ describe("Today screen", () => {
     expect(screen.queryByRole("button", { name: "Today" })).toBeNull();
   });
 
+  it("button is hidden in the Archive workspace and back in Active", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await screen.findByText("Select group");
+    await seed();
+    await user.click(screen.getByRole("tab", { name: "Review" }));
+    expect(screen.getByRole("button", { name: "Today" })).toBeInTheDocument();
+
+    await user.click(screen.getByRole("tab", { name: /Archive/ }));
+    expect(screen.queryByRole("button", { name: "Today" })).toBeNull();
+
+    await user.click(screen.getByRole("tab", { name: /Active/ }));
+    expect(screen.getByRole("button", { name: "Today" })).toBeInTheDocument();
+  });
+
   it("lists today's clients per group, and the arrows move between days", async () => {
     const user = userEvent.setup();
     render(<App />);

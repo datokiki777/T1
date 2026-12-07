@@ -264,7 +264,7 @@ function App() {
         Data is stored on this device (IndexedDB). Backup/restore is under the Settings tab.
       </footer>
 
-      {mode === "review" && <TodayButton />}
+      {mode === "review" && workspace === "active" && <TodayButton />}
       <UpdatePrompt />
       <ModalHost />
         </div>
