@@ -7,6 +7,7 @@ import { parseDateOnly } from "../../shared/lib/dates";
 import styles from "./GroupSwitcher.module.css";
 import { useBackToClose } from "../../shared/hooks/useBackToClose";
 import { useT } from "../../i18n";
+import { FixedLabel } from "../../i18n/FixedLabel";
 
 /** How long a press must be held before it counts as "long press" (ms). */
 export const GROUP_SWITCHER_LONG_PRESS_MS = 500;
@@ -165,7 +166,7 @@ export function GroupSwitcher() {
               }}
               type="button"
             >
-              {t("group.menu.switch")}
+              <FixedLabel k="group.menu.switch" />
             </button>
             <button
               className={styles.btn}
@@ -173,7 +174,7 @@ export function GroupSwitcher() {
               type="button"
               disabled={isReviewMode}
             >
-              {t("group.menu.add")}
+              <FixedLabel k="group.menu.add" />
             </button>
             <button
               className={styles.btn}
@@ -181,7 +182,7 @@ export function GroupSwitcher() {
               type="button"
               disabled={!activeGroup || isReviewMode}
             >
-              {t("group.menu.rename")}
+              <FixedLabel k="group.menu.rename" />
             </button>
             <button
               className={styles.btnDanger}
@@ -189,7 +190,7 @@ export function GroupSwitcher() {
               type="button"
               disabled={!activeGroup || isReviewMode}
             >
-              {t("group.menu.delete")}
+              <FixedLabel k="group.menu.delete" />
             </button>
             <button
               className={styles.btn}

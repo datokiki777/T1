@@ -114,11 +114,18 @@ textarea {
 }
 :lang(ka) body,
 body:lang(ka) {
-  line-height: 1.25;
+  line-height: 1.17;
 }
 
 /* Safety net: a stray wide element must never widen the whole page — on
    phones that also pushes centred modals off-screen. */
 html {
   overflow-x: clip;
+}
+
+/* A button whose label is a FixedLabel gets its height from the English
+   template only: drop the button's own line strut so another language's
+   font metrics cannot make it taller. */
+button:has(> [data-fixed-label]) {
+  line-height: 0;
 }

@@ -14,6 +14,7 @@ import { ModalHost } from "./shared/modal/ModalHost";
 import { startCloudSync } from "./firebase/cloudSyncController";
 import styles from "./App.module.css";
 import { useT } from "./i18n";
+import { FixedLabel } from "./i18n/FixedLabel";
 
 function App() {
   const t = useT();
@@ -220,7 +221,7 @@ function App() {
               role="tab"
               aria-selected={mode === "edit"}
             >
-              {t("app.mode.edit")}
+              <FixedLabel k="app.mode.edit" />
             </button>
             <button
               className={mode === "review" ? styles.tabActive : styles.tab}
@@ -228,7 +229,7 @@ function App() {
               role="tab"
               aria-selected={mode === "review"}
             >
-              {t("app.mode.review")}
+              <FixedLabel k="app.mode.review" />
             </button>
           </div>
           <div className={styles.groupSwitcherSlot}>

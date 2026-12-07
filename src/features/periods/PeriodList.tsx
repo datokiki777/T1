@@ -4,6 +4,7 @@ import { sortPeriodsByDate } from "../../shared/lib/dates";
 import { PeriodCard } from "./PeriodCard";
 import styles from "./PeriodList.module.css";
 import { useT } from "../../i18n";
+import { FixedLabel } from "../../i18n/FixedLabel";
 
 export function PeriodList() {
   const t = useT();
@@ -54,7 +55,7 @@ export function PeriodList() {
       ))}
 
       <button className={styles.fab} type="button" onClick={handleFabClick}>
-        {newestPeriod ? t("periods.newCustomer") : t("periods.newPeriod")}
+        <FixedLabel k={newestPeriod ? "periods.newCustomer" : "periods.newPeriod"} />
       </button>
     </div>
   );

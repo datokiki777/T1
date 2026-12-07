@@ -127,7 +127,7 @@ export const ka = {
   "client.namePlaceholder": "კლიენტის სახელი",
   "client.comment": "კომენტარი",
   "client.comment.saved": "შენახულია",
-  "client.comment.add": "დაამატე შენიშვნა",
+  "client.comment.add": "დაამატე",
   "client.comment.placeholder": "პირადი შენიშვნა ამ კლიენტზე...",
   "client.cityPlaceholder": "ქალაქი",
   "client.visit.set": "ვიზიტის თარიღისა და დღეების მითითება",

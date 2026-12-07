@@ -68,3 +68,8 @@ export function useT(): typeof t {
   useSyncExternalStore(subscribe, getLocale);
   return t;
 }
+
+/** The English text of a key — used as the size template for fixed-size controls. */
+export function tEn(key: TranslationKey, params?: Params): string {
+  return translate(DICTIONARIES, FALLBACK, "en", key, params);
+}

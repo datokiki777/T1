@@ -9,7 +9,8 @@ import { VisitPanelRows } from "./VisitPanelRows";
 import styles from "./ClientRowItem.module.css";
 import { STATUS_LABEL_ICON, isExcludedFromTotals } from "../../shared/lib/statuses";
 import { useBackToClose } from "../../shared/hooks/useBackToClose";
-import { useT } from "../../i18n";
+import { useT, type TranslationKey } from "../../i18n";
+import { FixedLabel } from "../../i18n/FixedLabel";
 
 export function ClientRowItem({
   rowId,
@@ -245,7 +246,7 @@ export function ClientRowItem({
           type="button"
           onClick={() => cycleStatus(row.id)}
         >
-          {STATUS_LABEL_ICON[row.status]}
+          {row.status === "none" ? STATUS_LABEL_ICON.none : <FixedLabel k={`status.${row.status}.icon` as TranslationKey} />}
         </button>
       </td>
       <td>
@@ -283,7 +284,7 @@ export function ClientRowItem({
             </span>
           )}
           <button className={styles.removeBtn} type="button" onClick={handleRemove}>
-            {t("client.remove")}
+            <FixedLabel k="client.remove" />
           </button>
         </div>
       </td>

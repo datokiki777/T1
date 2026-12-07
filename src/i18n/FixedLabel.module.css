@@ -1,0 +1,28 @@
+/* Size comes from the invisible English text; the translation is centred
+   inside and never changes the box. */
+.box {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  line-height: normal;
+  max-width: 100%;
+}
+
+.ghost {
+  /* English size template: undo the language scale so the box is exactly
+     what English gets. */
+  font-size: calc(1em / var(--lang-scale, 1));
+  visibility: hidden;
+  white-space: nowrap;
+}
+
+.local {
+  position: absolute;
+  inset: 0 -6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  white-space: nowrap;
+  line-height: 1.17;
+}

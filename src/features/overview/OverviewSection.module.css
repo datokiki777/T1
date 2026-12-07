@@ -407,36 +407,3 @@
     font-size: 18px;
   }
 }
-
-
-/* ===== Fixed English-sized boxes =====
-   For every language except English these controls keep exactly the size
-   they have in English. A word that does not fit is clipped with "…" —
-   fix it by shortening that one translation, not by resizing the UI. */
-
-.title {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-:root:not(:lang(en)) .titleBtn {
-  width: 142.2px;
-  height: 42px;
-  min-width: 0;
-  box-sizing: border-box;
-}
-:root:not(:lang(en)) .toggleBtn,
-:root:not(:lang(en)) .toggleBtnActive {
-  display: block;
-  padding: 0 2px;
-  height: 29px;
-  line-height: 29px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  text-align: center;
-  box-sizing: border-box;
-}
-:root:not(:lang(en)) .toggle > :first-child { width: 80.4px; }
-:root:not(:lang(en)) .toggle > :last-child { width: 45.5px; }

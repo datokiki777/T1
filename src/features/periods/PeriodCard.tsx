@@ -8,6 +8,7 @@ import { ClientRowItem } from "../clients/ClientRowItem";
 import styles from "./PeriodCard.module.css";
 import { ChevronBadge } from "../../shared/ui/ChevronBadge";
 import { useT } from "../../i18n";
+import { FixedLabel } from "../../i18n/FixedLabel";
 
 export function PeriodCard({ periodId }: { periodId: string }) {
   const t = useT();
@@ -177,17 +178,17 @@ export function PeriodCard({ periodId }: { periodId: string }) {
 
             <div className={styles.actions}>
               <button className={styles.btnPrimary} type="button" onClick={() => addClientRow(period.id)}>
-                {t("period.addClient")}
+                <FixedLabel k="period.addClient" />
               </button>
               <button className={styles.btnDanger} type="button" onClick={handleRemovePeriod}>
-                {t("period.remove")}
+                <FixedLabel k="period.remove" />
               </button>
               <button
                 className={styles.btnSecondary}
                 type="button"
                 onClick={() => addPeriod(period.groupId)}
               >
-                {t("period.add")}
+                <FixedLabel k="period.add" />
               </button>
             </div>
           </div>

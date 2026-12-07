@@ -11,6 +11,7 @@ import { STATUS_LABEL, COUNTED_STATUSES } from "../../shared/lib/statuses";
 import { useBackToClose } from "../../shared/hooks/useBackToClose";
 import { ChevronBadge } from "../../shared/ui/ChevronBadge";
 import { useT } from "../../i18n";
+import { FixedLabel } from "../../i18n/FixedLabel";
 
 // CSS class pair (idle/active) for each status's badge button.
 const BADGE_CLASS: Record<(typeof COUNTED_STATUSES)[number], { idle: string; active: string }> = {
@@ -118,20 +119,20 @@ export function OverviewSection() {
           aria-expanded={!collapsed}
         >
           <ChevronBadge open={!collapsed} />
-          <span className={styles.title}>{t("overview.title")}</span>
+          <span className={styles.title}><FixedLabel k="overview.title" /></span>
         </button>
         <div className={styles.toggle}>
           <button
             className={scope === "current" ? styles.toggleBtnActive : styles.toggleBtn}
             onClick={() => setScope("current")}
           >
-            {t("overview.current")}
+            <FixedLabel k="overview.current" />
           </button>
           <button
             className={scope === "all" ? styles.toggleBtnActive : styles.toggleBtn}
             onClick={() => setScope("all")}
           >
-            {t("overview.all")}
+            <FixedLabel k="overview.all" />
           </button>
         </div>
       </div>

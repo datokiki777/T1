@@ -194,20 +194,3 @@
 .status_fail { background: var(--danger); }
 .status_fixed { background: var(--accent); }
 .status_wrong { background: #b892ff; }
-
-/* ===== Fixed English-sized boxes =====
-   For every language except English these controls keep exactly the size
-   they have in English. A word that does not fit is clipped with "…" —
-   fix it by shortening that one translation, not by resizing the UI. */
-
-:root:not(:lang(en)) .fab {
-  width: 97.8px;
-  height: 42px;
-  padding: 0 8px;
-  line-height: 40px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  text-align: center;
-  box-sizing: border-box;
-}

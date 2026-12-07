@@ -313,31 +313,3 @@
     padding: var(--space-5);
   }
 }
-
-/* ===== Fixed English-sized boxes =====
-   For every language except English these controls keep exactly the size
-   they have in English. A word that does not fit is clipped with "…" —
-   fix it by shortening that one translation, not by resizing the UI. */
-
-:root:not(:lang(en)) .modeSwitchCompact .tab,
-:root:not(:lang(en)) .modeSwitchCompact .tabActive {
-  display: block;
-  padding: 0 2px;
-  height: 27.6px;
-  line-height: 27.6px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  text-align: center;
-  box-sizing: border-box;
-}
-:root:not(:lang(en)) .modeSwitchCompact .tab:first-child,
-:root:not(:lang(en)) .modeSwitchCompact .tabActive:first-child {
-  flex: none;
-  width: 52.4px;
-}
-:root:not(:lang(en)) .modeSwitchCompact .tab:last-child,
-:root:not(:lang(en)) .modeSwitchCompact .tabActive:last-child {
-  flex: none;
-  width: 73.2px;
-}
