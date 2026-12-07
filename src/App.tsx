@@ -8,6 +8,7 @@ import { ReviewSearch } from "./features/review/ReviewSearch";
 import { ReviewList } from "./features/review/ReviewList";
 import { SettingsPanel } from "./features/settings/SettingsPanel";
 import { UpdatePrompt } from "./pwa/UpdatePrompt";
+import { TodayButton } from "./features/today/TodayButton";
 import { ModalHost } from "./shared/modal/ModalHost";
 import { startCloudSync } from "./firebase/cloudSyncController";
 import styles from "./App.module.css";
@@ -259,6 +260,7 @@ function App() {
         Data is stored on this device (IndexedDB). Backup/restore is under the Settings tab.
       </footer>
 
+      {mode === "review" && <TodayButton />}
       <UpdatePrompt />
       <ModalHost />
         </div>

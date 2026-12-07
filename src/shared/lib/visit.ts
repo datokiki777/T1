@@ -30,14 +30,13 @@ export function getVisitProblem(opts: {
 }
 
 /**
- * Whether today falls inside a client's visit: from the visit date for
- * `visitDays` days (1 when only a date is set). No visit date → never
- * "current". `today` is injectable for tests.
+ * Whether `day` falls inside a client's visit: from the visit date for
+ * `visitDays` days (1 when only a date is set). No visit date → never.
  */
-export function isVisitCurrentToday(
+export function isVisitOnDate(
   visitDate: string | null | undefined,
   visitDays: number | null | undefined,
-  today: Date = new Date()
+  day: Date
 ): boolean {
   const start = parseDateOnly(visitDate);
   if (!start) return false;
@@ -47,6 +46,15 @@ export function isVisitCurrentToday(
     start.getMonth(),
     start.getDate() + Math.max(1, visitDays ?? 1) - 1
   ).getTime();
-  const t = startOfDay(today).getTime();
+  const t = startOfDay(day).getTime();
   return t >= first && t <= last;
+}
+
+/** Whether today falls inside a client's visit. `today` is injectable for tests. */
+export function isVisitCurrentToday(
+  visitDate: string | null | undefined,
+  visitDays: number | null | undefined,
+  today: Date = new Date()
+): boolean {
+  return isVisitOnDate(visitDate, visitDays, today);
 }
