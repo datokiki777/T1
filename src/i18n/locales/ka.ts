@@ -296,6 +296,9 @@ export const ka = {
   "cloud.err.noBackup": "cloud ბექაფი ჯერ არ არის.",
   "cloud.err.backupMissing": "ეს ბექაფი ვერ მოიძებნა.",
   "settings.language.title": "ენა",
+  "settings.language.explain": "განმარტება",
+  "glossary.title": "შემოკლებების განმარტება",
+  "glossary.hint": "სიტყვები, რომლებიც ადგილის გამო შემოკლებულია: შემოკლებული — სრული სიტყვა.",
   "money.amount": "თანხა",
   "money.expense": "ხარჯი",
   "status.unpaid": "გადაუხდელი",
@@ -316,3 +319,20 @@ export const ka = {
   "client.add": "დამატება",
   "client.undoExpense": "ბოლო ხარჯის დამატების გაუქმება",
 } as const satisfies Record<MessageKey, string>;
+
+/** Words written in short form on purpose (short form -> full word). The
+ *  "Abbreviations" window in Settings shows these plus anything cut by the
+ *  layout on the current phone. */
+export const kaGlossary: Record<string, string> = {
+  "რედ.": "რედაქტირება",
+  "მიმოხ.": "მიმოხილვა",
+  "გადარქ.": "გადარქმევა",
+  "კლი.": "კლიენტი",
+  "მის.": "მისამართი",
+  "შენ.": "შენიშვნა",
+  "ღრ.": "ღრუბელი",
+  "ღ.-დან ჩამ.": "ღრუბლიდან ჩამოტვირთვა",
+  "გად. კვირები": "გადახდილი კვირები",
+  "ჯგ": "ჯგუფი",
+  "სინქი": "სინქრონიზაცია",
+};

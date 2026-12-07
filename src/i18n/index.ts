@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { en, type TranslationKey } from "./locales/en";
-import { ka } from "./locales/ka";
+import { ka, kaGlossary } from "./locales/ka";
 import { translate, type Dictionary, type Params } from "./translate";
 
 export type { TranslationKey } from "./locales/en";
@@ -72,4 +72,11 @@ export function useT(): typeof t {
 /** The English text of a key — used as the size template for fixed-size controls. */
 export function tEn(key: TranslationKey, params?: Params): string {
   return translate(DICTIONARIES, FALLBACK, "en", key, params);
+}
+
+/** Abbreviations a translator wrote by hand: short form -> full word. */
+const GLOSSARIES: Partial<Record<Locale, Record<string, string>>> = { ka: kaGlossary };
+
+export function getHandGlossary(locale: Locale = current): { shown: string; full: string }[] {
+  return Object.entries(GLOSSARIES[locale] ?? {}).map(([shown, full]) => ({ shown, full }));
 }

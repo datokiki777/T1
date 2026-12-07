@@ -6,7 +6,8 @@ import { NumericTextField } from "../../shared/ui/NumericTextField";
 import packageJson from "../../../package.json";
 import styles from "./SettingsPanel.module.css";
 import { useBackToClose } from "../../shared/hooks/useBackToClose";
-import { LOCALES, getLocale, setLocale, useT } from "../../i18n";
+import { LOCALES, getHandGlossary, getLocale, setLocale, useT } from "../../i18n";
+import { GlossaryModal } from "../../i18n/GlossaryModal";
 import { rich } from "../../i18n/rich";
 
 const CURRENCY_OPTIONS = [
@@ -28,6 +29,7 @@ export function SettingsPanel() {
   const periodsCount = useAppStore((s) => s.periods.length);
   const rowsCount = useAppStore((s) => s.clientRows.length);
 
+  const [glossaryOpen, setGlossaryOpen] = useState(false);
   const [clearConfirmText, setClearConfirmText] = useState("");
   const [clearing, setClearing] = useState(false);
   const [cleared, setCleared] = useState(false);
@@ -69,6 +71,12 @@ export function SettingsPanel() {
             </button>
           ))}
         </div>
+        {getHandGlossary().length > 0 && (
+          <button type="button" className={styles.langBtn} style={{ marginTop: 10 }} onClick={() => setGlossaryOpen(true)}>
+            {t("settings.language.explain")}
+          </button>
+        )}
+        {glossaryOpen && <GlossaryModal onClose={() => setGlossaryOpen(false)} />}
       </section>
 
       <section className={styles.card}>

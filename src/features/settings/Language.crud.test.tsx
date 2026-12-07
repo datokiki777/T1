@@ -65,4 +65,20 @@ describe("Language setting", () => {
     act(() => setLocale("en"));
     await waitFor(() => expect(t("common.cancel")).toBe("Cancel"));
   });
+
+  it("Georgian shows an explanation window with short form and full word; English has no such button", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await screen.findByText("Select group");
+    await user.click(screen.getByRole("tab", { name: /Settings/ }));
+    expect(screen.queryByRole("button", { name: "განმარტება" })).toBeNull();
+
+    await user.click(screen.getByRole("radio", { name: "ქართული" }));
+    await user.click(screen.getByRole("button", { name: "განმარტება" }));
+    const dialog = screen.getByRole("dialog", { name: "შემოკლებების განმარტება" });
+    expect(dialog).toHaveTextContent("მიმოხ.");
+    expect(dialog).toHaveTextContent("მიმოხილვა");
+    await user.click(screen.getByRole("button", { name: "დახურვა" }));
+    expect(screen.queryByRole("dialog", { name: "შემოკლებების განმარტება" })).toBeNull();
+  });
 });

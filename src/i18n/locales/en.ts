@@ -316,6 +316,9 @@ export const en = {
   "client.undoExpense": "Undo last expense add",
   "review.noClients": "No clients.",
   "settings.language.title": "Language",
+  "settings.language.explain": "Abbreviations",
+  "glossary.title": "Abbreviations explained",
+  "glossary.hint": "Words that are cut short so they fit: short form — full word.",
 } as const;
 
 export type MessageKey = keyof typeof en;
