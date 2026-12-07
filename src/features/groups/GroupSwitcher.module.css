@@ -229,3 +229,32 @@
   font-weight: 600;
   align-self: center;
 }
+
+/* ===== Fixed English-sized boxes =====
+   For every language except English these controls keep exactly the size
+   they have in English. A word that does not fit is clipped with "…" —
+   fix it by shortening that one translation, not by resizing the UI. */
+
+:root:not(:lang(en)) .row > button {
+  height: 32px;
+  padding: 0 4px;
+  line-height: 30px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  box-sizing: border-box;
+}
+:root:not(:lang(en)) .row > button:nth-child(1) { width: 107.1px; }
+:root:not(:lang(en)) .row > button:nth-child(2) { width: 76.1px; }
+:root:not(:lang(en)) .row > button:nth-child(3) { width: 75.7px; }
+:root:not(:lang(en)) .row > button:nth-child(4) { width: 65.4px; }
+:root:not(:lang(en)) .row > button:nth-child(5) { width: 42.2px; }
+
+:root:not(:lang(en)) .switcherBtn {
+  height: 30px;
+  box-sizing: border-box;
+  padding-top: 0;
+  padding-bottom: 0;
+  min-width: 0;
+}

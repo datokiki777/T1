@@ -30,3 +30,20 @@
   box-shadow: 0 8px 20px rgba(255, 196, 64, 0.21);
   white-space: nowrap;
 }
+
+/* ===== Fixed English-sized boxes =====
+   For every language except English these controls keep exactly the size
+   they have in English. A word that does not fit is clipped with "…" —
+   fix it by shortening that one translation, not by resizing the UI. */
+
+:root:not(:lang(en)) .fab {
+  max-width: 148.7px;
+  height: 40px;
+  padding: 0 12px;
+  line-height: 40px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  box-sizing: border-box;
+}

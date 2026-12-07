@@ -284,3 +284,29 @@
     background: transparent;
   }
 }
+
+/* ===== Fixed English-sized boxes =====
+   For every language except English these controls keep exactly the size
+   they have in English. A word that does not fit is clipped with "…" —
+   fix it by shortening that one translation, not by resizing the UI. */
+
+:root:not(:lang(en)) .btnPrimary,
+:root:not(:lang(en)) .btnDanger,
+:root:not(:lang(en)) .btnSecondary {
+  height: 36px;
+  padding: 0 6px;
+  line-height: 34px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  box-sizing: border-box;
+}
+:root:not(:lang(en)) .btnPrimary { width: 110.1px; }
+:root:not(:lang(en)) .btnDanger { width: 129.1px; }
+:root:not(:lang(en)) .btnSecondary { width: 115.8px; }
+
+:root:not(:lang(en)) .collapseBtn,
+:root:not(:lang(en)) .collapseBtnCurrent {
+  min-height: 69px;
+}
