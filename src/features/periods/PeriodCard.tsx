@@ -86,7 +86,7 @@ export function PeriodCard({ periodId }: { periodId: string }) {
   }
 
   return (
-    <section className={styles.card}>
+    <section className={isPeriodCurrentToday(period) ? `${styles.card} ${styles.cardCurrent}` : styles.card}>
       <button
         className={isPeriodCurrentToday(period) ? styles.collapseBtnCurrent : styles.collapseBtn}
         type="button"

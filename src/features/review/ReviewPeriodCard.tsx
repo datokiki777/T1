@@ -99,7 +99,7 @@ export function ReviewPeriodCard({
             if (spanWeeks === null) return null;
             return (
               <span className={fullyPaid ? styles.badgePaid : styles.badgeUnpaid}>
-                💰 {period.paidWeeks ?? 0}w / {spanWeeks}w
+                💰 {t("period.weeksShort", { n: period.paidWeeks ?? 0 })} / {t("period.weeksShort", { n: spanWeeks })}
               </span>
             );
           })()}

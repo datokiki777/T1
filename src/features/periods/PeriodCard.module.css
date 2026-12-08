@@ -37,9 +37,8 @@
   justify-content: space-between;
   align-items: center;
   gap: var(--space-3);
-  background: rgba(53, 208, 127, 0.1);
+  background: var(--surface-3);
   border: none;
-  border-left: 3px solid var(--success);
   color: var(--text);
   padding: var(--space-4) var(--space-5);
   cursor: pointer;
@@ -51,7 +50,12 @@
 
 .collapseBtnCurrent:active {
   transform: scale(0.985);
-  background: rgba(53, 208, 127, 0.16);
+  background: var(--surface-2);
+}
+
+/* Running period: just a thin green outline around the whole card. */
+.cardCurrent {
+  border-color: var(--success);
 }
 
 .collapseBtnLead {

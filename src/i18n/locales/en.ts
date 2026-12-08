@@ -142,6 +142,7 @@ export const en = {
   "period.title": "Period",
   "period.group": "Group: {name}",
   "period.sortClients": "Sort clients",
+  "period.weeksShort": "{n}w",
   "period.paidWeeks": "Paid Weeks",
   "period.carNumber": "Car Number",
   "period.from": "From",

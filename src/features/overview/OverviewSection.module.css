@@ -29,7 +29,7 @@
   gap: 8px;
   background: linear-gradient(180deg, rgba(122, 162, 255, 0.22), rgba(122, 162, 255, 0.1));
   border: 1px solid rgba(122, 162, 255, 0.5);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   color: var(--text);
   cursor: pointer;
   padding: 7px 12px 7px 8px;

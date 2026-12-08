@@ -142,6 +142,7 @@ export const ka = {
   "period.title": "პერიოდი",
   "period.group": "ჯგუფი: {name}",
   "period.sortClients": "კლიენტების დალაგება",
+  "period.weeksShort": "{n}კვ",
   "period.paidWeeks": "გად. კვირები",
   "period.carNumber": "მანქანის ნომერი",
   "period.from": "დან",
