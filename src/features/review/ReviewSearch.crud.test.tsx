@@ -199,6 +199,34 @@ describe("Review/Search module — matches the old app's search behavior", () =>
     expect(resultCards()).toHaveLength(0);
   });
 
+  it("Android Back folds an expanded period card in Edit mode", async () => {
+    const user = userEvent.setup();
+    mockModalPrompt("Edit Back Group");
+
+    render(<App />);
+    await screen.findByText("Select group");
+    await openGroupMenu();
+    await user.click(screen.getByRole("button", { name: "+ Group" }));
+    await screen.findByRole("button", { name: "+ New period" });
+    await user.click(screen.getByRole("button", { name: "+ New period" }));
+    // Close the menu the way a user would and let its history pop settle.
+    await openGroupMenu();
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 30));
+    });
+
+    await expandFirstPeriod(user);
+    const [btn] = screen.getAllByTestId("period-collapse-btn");
+    expect(screen.queryByText("Paid Weeks")).not.toBeNull();
+
+    await act(async () => {
+      window.history.back();
+      await new Promise((r) => setTimeout(r, 30));
+    });
+    expect(screen.queryByText("Paid Weeks")).toBeNull();
+    expect(btn).toBeInTheDocument();
+  });
+
   it("Android Back folds an open period card instead of leaving the app", async () => {
     const user = userEvent.setup();
     mockModalPrompt("Back Group");

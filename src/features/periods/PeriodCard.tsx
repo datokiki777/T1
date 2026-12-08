@@ -1,3 +1,4 @@
+import { useBackToClose } from "../../shared/hooks/useBackToClose";
 import { useEffect, useMemo, useState } from "react";
 import { useAppStore } from "../../app/store";
 import { computePeriodTotalsForGroup, formatMoney } from "../../shared/lib/calc";
@@ -30,6 +31,8 @@ export function PeriodCard({ periodId }: { periodId: string }) {
   // period open instead — otherwise the row it's trying to reveal would
   // stay hidden.
   const [collapsed, setCollapsed] = useState(() => expandPeriodId !== periodId);
+  // Android Back folds an expanded card instead of leaving the app.
+  useBackToClose(!collapsed, () => setCollapsed(true));
   // Manual reorder mode, toggled by the checkbox next to the group pill —
   // shows up/down move buttons on each client row while checked. Local
   // UI state only (not persisted) — turning it off just hides the
