@@ -414,7 +414,7 @@
 .visitModalBody {
   font-size: var(--font-lg);
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .visitModalEmpty {
@@ -446,7 +446,7 @@
 }
 
 .clientCityLink {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 600;
   text-decoration: none;
 }

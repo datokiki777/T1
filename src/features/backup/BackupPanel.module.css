@@ -97,18 +97,18 @@
 
 .pillGreen {
   --tint-bg: rgba(var(--success-rgb), 0.16);
-  --tint-fg: #9be8bd;
+  --tint-fg: var(--ok-text);
   --tint-border: rgba(var(--success-rgb), 0.35);
 }
 
 .pillAmber {
   --tint-bg: rgba(var(--accent-rgb), 0.16);
-  --tint-fg: #f0d18f;
+  --tint-fg: var(--warn-text);
   --tint-border: rgba(var(--accent-rgb), 0.35);
 }
 
 .pillCoral {
   --tint-bg: rgba(255, 138, 138, 0.16);
-  --tint-fg: #ffb8b8;
+  --tint-fg: var(--bad-text);
   --tint-border: rgba(255, 138, 138, 0.35);
 }

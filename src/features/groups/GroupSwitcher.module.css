@@ -203,7 +203,7 @@
 .pickerItemActive {
   background: rgba(var(--accent-rgb), 0.14);
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 700;
 }
 
@@ -215,7 +215,7 @@
 }
 
 .pickerItemActive .pickerItemCar {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .pickerClose {

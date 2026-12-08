@@ -75,7 +75,7 @@
 .confirmBtnDanger {
   background: var(--danger);
   border: none;
-  color: #2a0505;
+  color: var(--on-danger);
   order: 2;
 }
 

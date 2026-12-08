@@ -291,7 +291,7 @@
    empty slot, same height as the filled statuses. */
 .status_none {
   background: rgba(var(--hi-rgb), 0.04);
-  border: 1.5px dashed rgba(170, 190, 230, 0.6);
+  border: 1.5px dashed var(--dash);
   color: var(--text);
 }
 .status_done {

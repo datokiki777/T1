@@ -119,7 +119,7 @@
 .currencyOptionActive {
   background: rgba(var(--accent-rgb), 0.14);
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 700;
 }
 
@@ -237,13 +237,13 @@
 
 .pillTeal {
   --tint-bg: rgba(64, 191, 178, 0.16);
-  --tint-fg: #92e3d7;
+  --tint-fg: var(--teal-text);
   --tint-border: rgba(64, 191, 178, 0.35);
 }
 
 .pillPurple {
   --tint-bg: rgba(184, 146, 255, 0.16);
-  --tint-fg: #d6c2ff;
+  --tint-fg: var(--purple-text);
   --tint-border: rgba(184, 146, 255, 0.35);
 }
 

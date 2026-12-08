@@ -45,7 +45,7 @@
 .total {
   margin-top: var(--space-2);
   font-size: var(--font-lg);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* The only part that scrolls: a long history never pushes the form or the

@@ -4,7 +4,7 @@
     linear-gradient(135deg, var(--ov-a), var(--ov-b));
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(106, 181, 221, 0.16);
+  border: 1px solid var(--ov-border);
   border-radius: var(--radius-lg);
   padding: var(--space-5);
   display: flex;

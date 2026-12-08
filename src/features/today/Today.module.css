@@ -28,7 +28,7 @@
 .head {
   position: relative;
   padding: var(--space-4) var(--space-5);
-  background: rgba(15, 26, 51, 0.95);
+  background: var(--head-bg);
   border-bottom: 1px solid rgba(var(--info-rgb), 0.25);
 }
 
@@ -108,7 +108,7 @@
 
 .groupTitle {
   margin: 0 0 var(--space-2);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: var(--font-md, 15px);
   display: flex;
   align-items: center;
