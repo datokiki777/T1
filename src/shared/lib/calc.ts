@@ -13,7 +13,7 @@ import { COUNTED_STATUSES, emptyStatusCounts, isExcludedFromTotals } from "./sta
 
 
 /**
- * HEADS-UP: these functions define the numbers the "How it's calculated"
+ * HEADS-UP: these functions define the numbers the "How it's calculated" + "Scheme"
  * window explains (calcRules.ts + the calc.* texts in locales/*.ts). Change a
  * formula here (or in salaryMonths.ts) and calcRules.test.ts fails until the
  * rules/texts are reviewed and CALC_FINGERPRINT is updated — that is the

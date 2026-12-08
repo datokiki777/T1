@@ -38,7 +38,7 @@ describe("How it's calculated — stays in step with the formulas", () => {
     const now = fingerprintOf(calcSrc, salarySrc, moneySrc, statusesSrc, datesSrc);
     expect(
       now,
-      `A calculation source changed. Review src/shared/lib/calcRules.ts and the calc.* texts in locales/en.ts and ka.ts so they still describe the maths, then set CALC_FINGERPRINT = "${now}".`
+      `A calculation source changed. Review src/shared/lib/calcRules.ts (rules AND the scheme: buildCalcScheme) and the calc.* + scheme.* texts in locales/en.ts and ka.ts so they still describe the maths, then set CALC_FINGERPRINT = "${now}".`
     ).toBe(CALC_FINGERPRINT);
   });
 
