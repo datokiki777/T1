@@ -12,7 +12,7 @@ export type ResolvedTheme = "dark" | "light";
 /** Light is switched on once its screens are finished (see phase notes). */
 export const THEME_CHOICES: { id: ThemeChoice; ready: boolean }[] = [
   { id: "dark", ready: true },
-  { id: "light", ready: false },
+  { id: "light", ready: true },
   { id: "auto", ready: false },
 ];
 

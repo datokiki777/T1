@@ -8,7 +8,7 @@
   align-items: center;
   justify-content: center;
   gap: 18px;
-  background: #050f24;
+  background: var(--bar-bg);
   color: var(--text-muted);
   padding: 24px;
   opacity: 1;
@@ -28,7 +28,7 @@
   width: 56px;
   height: 56px;
   border-radius: var(--radius-md);
-  background: #050f24;
+  background: var(--bar-bg);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   color: var(--accent);
   display: flex;
@@ -213,7 +213,7 @@
   gap: 6px;
   border: none;
   background: transparent;
-  color: #b8c6e6;
+  color: var(--text-soft);
   font-weight: 600;
   padding: 6px 14px;
   border-radius: var(--radius-pill);

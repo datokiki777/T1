@@ -1,7 +1,7 @@
 .card {
   background:
-    radial-gradient(circle at 8% 0%, rgba(23, 139, 177, 0.16), transparent 32%),
-    linear-gradient(135deg, rgba(11, 42, 70, 0.92), rgba(13, 35, 72, 0.92));
+    radial-gradient(circle at 8% 0%, var(--ov-glow), transparent 32%),
+    linear-gradient(135deg, var(--ov-a), var(--ov-b));
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(106, 181, 221, 0.16);
@@ -63,7 +63,7 @@
 .toggleBtnActive {
   border: none;
   background: transparent;
-  color: #b8c6e6;
+  color: var(--text-soft);
   padding: 6px 14px;
   border-radius: var(--radius-pill);
   cursor: pointer;

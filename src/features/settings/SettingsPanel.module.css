@@ -231,7 +231,7 @@
 
 .pillBlue {
   --tint-bg: rgba(var(--info-rgb), 0.16);
-  --tint-fg: #b7cbff;
+  --tint-fg: var(--info-text);
   --tint-border: rgba(var(--info-rgb), 0.35);
 }
 

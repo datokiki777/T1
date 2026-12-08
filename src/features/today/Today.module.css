@@ -6,8 +6,8 @@
   padding: 12px 18px;
   border-radius: var(--radius-pill);
   border: 1px solid rgba(var(--info-rgb), 0.5);
-  background: linear-gradient(180deg, #1d3160, #14244a);
-  color: #ffffff;
+  background: linear-gradient(180deg, var(--panel-a), var(--panel-b));
+  color: var(--on-panel);
   font-weight: 700;
   box-shadow: 0 8px 20px rgba(var(--shade-rgb), 0.35);
   white-space: nowrap;
@@ -41,7 +41,7 @@
   border-radius: 50%;
   border: 1px solid rgba(var(--info-rgb), 0.4);
   background: rgba(var(--info-rgb), 0.15);
-  color: #fff;
+  color: var(--on-panel);
   font-size: 16px;
   cursor: pointer;
 }
@@ -118,7 +118,7 @@
 .groupCount {
   font-size: var(--font-xs);
   background: rgba(var(--info-rgb), 0.25);
-  color: #fff;
+  color: var(--on-panel);
   border-radius: var(--radius-pill);
   padding: 1px 8px;
 }
@@ -128,13 +128,13 @@
   padding: var(--space-4);
   border-radius: 16px;
   border: 1px solid rgba(var(--info-rgb), 0.5);
-  background: linear-gradient(180deg, #17274a, #122042);
+  background: linear-gradient(180deg, var(--panel2-a), var(--panel2-b));
   box-shadow: 0 4px 10px rgba(var(--shade-rgb), 0.35);
 }
 
 .cardNow {
   border-color: var(--success);
-  background: linear-gradient(180deg, #143a3a, #102a30);
+  background: linear-gradient(180deg, var(--live-a), var(--live-b));
 }
 
 .nameRow {
@@ -152,7 +152,7 @@
 .meta {
   margin-top: 4px;
   font-size: var(--font-sm);
-  color: #b8c6e6;
+  color: var(--text-soft);
 }
 
 .comment {
@@ -173,7 +173,7 @@
   border-radius: var(--radius-pill);
   border: 1px solid rgba(var(--info-rgb), 0.5);
   background: rgba(var(--info-rgb), 0.12);
-  color: #fff;
+  color: var(--on-panel);
   font-size: var(--font-sm);
   text-decoration: none;
   cursor: pointer;

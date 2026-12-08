@@ -7,7 +7,7 @@
   height: 26px;
   border-radius: 50%;
   background: rgba(var(--info-rgb), 0.3);
-  color: #ffffff;
+  color: var(--on-panel);
   transition: transform 0.15s ease, background 0.15s ease;
 }
 

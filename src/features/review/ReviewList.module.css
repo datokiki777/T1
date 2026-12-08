@@ -188,7 +188,7 @@
 .periodCardCurrent,
 .periodCardCurrent[open] {
   border-color: var(--success);
-  background: linear-gradient(180deg, #143a3a, #102a30);
+  background: linear-gradient(180deg, var(--live-a), var(--live-b));
   box-shadow: 0 4px 10px rgba(var(--shade-rgb), 0.35);
 }
 
@@ -341,7 +341,7 @@
 .clientItemCurrent,
 .periodCardCurrent .clientItemCurrent {
   border: 1px solid var(--success);
-  background: linear-gradient(180deg, #1a5a4a, #12403a);
+  background: linear-gradient(180deg, var(--live2-a), var(--live2-b));
   box-shadow: 0 4px 10px rgba(var(--shade-rgb), 0.35);
 }
 

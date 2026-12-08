@@ -126,7 +126,7 @@
   composes: btn;
   background: rgba(var(--info-rgb), 0.16);
   border-color: rgba(var(--info-rgb), 0.35);
-  color: #b7cbff;
+  color: var(--info-text);
 }
 
 /* Group picker — same overlay+card modal language as the currency

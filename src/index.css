@@ -31,6 +31,22 @@
   --text-rgb: 245, 247, 251;
   --on-accent: #071633;
   --purple: #b892ff;
+  --panel-a: #1d3160;
+  --panel-b: #14244a;
+  --panel2-a: #17274a;
+  --panel2-b: #122042;
+  --live-a: #143a3a;
+  --live-b: #102a30;
+  --live2-a: #1a5a4a;
+  --live2-b: #12403a;
+  --ov-glow: rgba(23, 139, 177, 0.16);
+  --ov-a: rgba(11, 42, 70, 0.92);
+  --ov-b: rgba(13, 35, 72, 0.92);
+  --text-soft: #b8c6e6;
+  --info-text: #b7cbff;
+  --info-text-rgb: 183, 203, 255;
+  --bar-bg: #050f24;
+  --on-panel: #ffffff;
 
   /* Spacing scale */
   --space-1: 4px;
@@ -60,6 +76,52 @@
   --font-lg: calc(16px * var(--lang-scale));
   --font-xl: 20px;
 }
+/* Light theme: only overrides the tokens above — no component CSS changes. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --surface-1: #eaf0f9;
+  --surface-2: #ffffff;
+  --surface-3: #dde6f3;
+  --surface-glass: rgba(255, 255, 255, 0.82);
+  --border: rgba(20, 40, 80, 0.16);
+  --border-soft: rgba(20, 40, 80, 0.09);
+  --text: #12203a;
+  --text-muted: rgba(18, 32, 58, 0.68);
+  --text-faint: rgba(18, 32, 58, 0.46);
+  --accent: #ffbf1f;
+  --accent-soft: rgba(255, 191, 31, 0.22);
+  --danger: #d23b3b;
+  --success: #17935a;
+  --info: #2c5fd6;
+  --shade-rgb: 70, 100, 150;
+  --hi-rgb: 20, 40, 80;
+  --info-rgb: 44, 95, 214;
+  --accent-rgb: 230, 160, 0;
+  --success-rgb: 23, 147, 90;
+  --danger-rgb: 210, 59, 59;
+  --text-rgb: 18, 32, 58;
+  --on-accent: #1a1405;
+  --purple: #7a4bd6;
+  --panel-a: #f4f8ff;
+  --panel-b: #e4ecf8;
+  --panel2-a: #f8fbff;
+  --panel2-b: #eaf0fa;
+  --live-a: #e3f6ec;
+  --live-b: #d3efe1;
+  --live2-a: #d9f3e6;
+  --live2-b: #c6ead8;
+  --ov-glow: rgba(44, 130, 190, 0.14);
+  --ov-a: rgba(236, 244, 255, 0.95);
+  --ov-b: rgba(226, 237, 252, 0.95);
+  --text-soft: #4a5f86;
+  --info-text: #274aa3;
+  --info-text-rgb: 39, 74, 163;
+  --bar-bg: #dfe8f6;
+  --on-panel: #12203a;
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 4px 14px rgba(30, 55, 100, 0.12);
+  --shadow-pop: 0 10px 30px rgba(30, 55, 100, 0.22);
+}
+
 
 * {
   box-sizing: border-box;
