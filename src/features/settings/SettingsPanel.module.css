@@ -284,6 +284,11 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+.langBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
 .langBtnActive {
   background: var(--accent);
   border-color: var(--accent);

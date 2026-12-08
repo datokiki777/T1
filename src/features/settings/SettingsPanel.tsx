@@ -6,6 +6,7 @@ import { NumericTextField } from "../../shared/ui/NumericTextField";
 import packageJson from "../../../package.json";
 import styles from "./SettingsPanel.module.css";
 import { useBackToClose } from "../../shared/hooks/useBackToClose";
+import { THEME_CHOICES, setTheme, useTheme } from "../../theme";
 import { LOCALES, getHandGlossary, getLocale, setLocale, useT } from "../../i18n";
 import { GlossaryModal } from "../../i18n/GlossaryModal";
 import { rich } from "../../i18n/rich";
@@ -22,6 +23,7 @@ const CLEAR_CONFIRM_PHRASE = "DELETE";
 
 export function SettingsPanel() {
   const t = useT();
+  const theme = useTheme();
   const settings = useAppStore((s) => s.settings);
   const updateSettings = useAppStore((s) => s.updateSettings);
   const clearAllData = useAppStore((s) => s.clearAllData);
@@ -55,6 +57,25 @@ export function SettingsPanel() {
 
   return (
     <div className={styles.wrap}>
+      <section className={styles.card}>
+        <h2 className={styles.cardTitle}>{t("settings.theme.title")}</h2>
+        <div className={styles.langRow} role="radiogroup" aria-label={t("settings.theme.title")}>
+          {THEME_CHOICES.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              role="radio"
+              aria-checked={theme === c.id}
+              disabled={!c.ready}
+              className={theme === c.id ? styles.langBtnActive : styles.langBtn}
+              onClick={() => setTheme(c.id)}
+            >
+              {t(`settings.theme.${c.id}` as const)}
+            </button>
+          ))}
+        </div>
+      </section>
+
       <section className={styles.card}>
         <h2 className={styles.cardTitle}>{t("settings.language.title")}</h2>
         <div className={styles.langRow} role="radiogroup" aria-label={t("settings.language.title")}>
