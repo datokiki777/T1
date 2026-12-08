@@ -9,11 +9,11 @@ import { useSyncExternalStore } from "react";
 export type ThemeChoice = "dark" | "light" | "auto";
 export type ResolvedTheme = "dark" | "light";
 
-/** Light is switched on once its screens are finished (see phase notes). */
+/** A choice is listed but disabled while its screens are unfinished (ready: false). */
 export const THEME_CHOICES: { id: ThemeChoice; ready: boolean }[] = [
   { id: "dark", ready: true },
   { id: "light", ready: true },
-  { id: "auto", ready: false },
+  { id: "auto", ready: true },
 ];
 
 const STORAGE_KEY = "app-theme";

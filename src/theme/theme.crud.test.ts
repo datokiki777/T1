@@ -10,6 +10,15 @@ describe("theme", () => {
     expect(document.documentElement.dataset.theme).toBe("dark");
   });
 
+  it("auto is selectable, remembered, and falls back to dark without a phone setting", () => {
+    setTheme("auto");
+    expect(getTheme()).toBe("auto");
+    expect(window.localStorage.getItem("app-theme")).toBe("auto");
+    expect(resolveTheme()).toBe("dark");
+    setTheme("dark");
+    expect(getTheme()).toBe("dark");
+  });
+
   it("ignores choices that are not ready yet", () => {
     const notReady = THEME_CHOICES.find((c) => !c.ready);
     if (!notReady) return;
