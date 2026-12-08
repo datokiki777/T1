@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useAppStore } from "../../app/store";
 import { confirmDialog, promptDialog } from "../../shared/modal/modalStore";
 import { NumericTextField } from "../../shared/ui/NumericTextField";
@@ -35,6 +35,11 @@ export function GroupSwitcher() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [groupPickerOpen, setGroupPickerOpen] = useState(false);
+  // Edit's management menu must not stay hanging open (faded) after switching
+  // to Review, where it has nothing to offer.
+  useEffect(() => {
+    if (mode === "review") setMenuOpen(false);
+  }, [mode]);
   useBackToClose(menuOpen, () => setMenuOpen(false));
   useBackToClose(groupPickerOpen, () => setGroupPickerOpen(false));
   const pressTimer = useRef<number | null>(null);

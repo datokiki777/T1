@@ -292,13 +292,13 @@
 .badgePaid {
   background: rgba(var(--success-rgb), 0.14);
   border-color: rgba(var(--success-rgb), 0.4);
-  color: #8de8b3;
+  color: var(--success-text);
 }
 
 .badgeUnpaid {
   background: rgba(var(--danger-rgb), 0.14);
   border-color: rgba(var(--danger-rgb), 0.4);
-  color: #ff9d9d;
+  color: var(--danger-text);
 }
 
 .clientList {

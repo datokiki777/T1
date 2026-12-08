@@ -67,3 +67,10 @@ export function useBackToClose(open: boolean, close: () => void) {
     };
   }, [open]);
 }
+
+/** Tests only: forget panels/history bookkeeping left over from a previous test. */
+export function resetBackToCloseForTests(): void {
+  stack.length = 0;
+  ownPops = 0;
+  orphans = 0;
+}

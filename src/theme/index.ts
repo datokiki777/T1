@@ -17,7 +17,7 @@ export const THEME_CHOICES: { id: ThemeChoice; ready: boolean }[] = [
 ];
 
 const STORAGE_KEY = "app-theme";
-const BAR_COLOR: Record<ResolvedTheme, string> = { dark: "#050f24", light: "#eef2f9" };
+const BAR_COLOR: Record<ResolvedTheme, string> = { dark: "#050f24", light: "#d3deee" };
 
 function isAvailable(id: unknown): id is ThemeChoice {
   return THEME_CHOICES.some((c) => c.id === id && c.ready);

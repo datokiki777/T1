@@ -47,6 +47,9 @@
   --info-text-rgb: 183, 203, 255;
   --bar-bg: #050f24;
   --on-panel: #ffffff;
+  --success-text: #8de8b3;
+  --danger-text: #ff9d9d;
+  --card-border: rgba(255, 255, 255, 0.06);
 
   /* Spacing scale */
   --space-1: 4px;
@@ -79,10 +82,10 @@
 /* Light theme: only overrides the tokens above — no component CSS changes. */
 :root[data-theme="light"] {
   color-scheme: light;
-  --surface-1: #eaf0f9;
-  --surface-2: #ffffff;
-  --surface-3: #dde6f3;
-  --surface-glass: rgba(255, 255, 255, 0.82);
+  --surface-1: #dde5f1;
+  --surface-2: #f0f4fa;
+  --surface-3: #d0dbeb;
+  --surface-glass: rgba(240, 244, 250, 0.82);
   --border: rgba(20, 40, 80, 0.16);
   --border-soft: rgba(20, 40, 80, 0.09);
   --text: #12203a;
@@ -102,23 +105,26 @@
   --text-rgb: 18, 32, 58;
   --on-accent: #1a1405;
   --purple: #7a4bd6;
-  --panel-a: #f4f8ff;
-  --panel-b: #e4ecf8;
-  --panel2-a: #f8fbff;
-  --panel2-b: #eaf0fa;
+  --panel-a: #e8eff9;
+  --panel-b: #d9e4f3;
+  --panel2-a: #ecf2fa;
+  --panel2-b: #dfe8f5;
   --live-a: #e3f6ec;
   --live-b: #d3efe1;
   --live2-a: #d9f3e6;
   --live2-b: #c6ead8;
   --ov-glow: rgba(44, 130, 190, 0.14);
-  --ov-a: rgba(236, 244, 255, 0.95);
-  --ov-b: rgba(226, 237, 252, 0.95);
+  --ov-a: rgba(224, 234, 248, 0.95);
+  --ov-b: rgba(214, 227, 245, 0.95);
   --text-soft: #4a5f86;
   --info-text: #274aa3;
   --info-text-rgb: 39, 74, 163;
-  --bar-bg: #dfe8f6;
+  --bar-bg: #d3deee;
   --on-panel: #12203a;
-  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 4px 14px rgba(30, 55, 100, 0.12);
+  --success-text: #0d6b3f;
+  --danger-text: #a82626;
+  --card-border: rgba(20, 40, 80, 0.24);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 5px 14px rgba(30, 55, 100, 0.2);
   --shadow-pop: 0 10px 30px rgba(30, 55, 100, 0.22);
 }
 

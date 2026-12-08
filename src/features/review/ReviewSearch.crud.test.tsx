@@ -207,6 +207,12 @@ describe("Review/Search module — matches the old app's search behavior", () =>
     await screen.findByText("Select group");
     await setupOneClient(user);
 
+    // Close the Edit menu the way a user would, and let its history pop settle
+    // before going to Review (jsdom merges back-to-back history.back() calls).
+    await openGroupMenu();
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 30));
+    });
     await user.click(screen.getByRole("tab", { name: "Review" }));
     const summary = (await screen.findByText(/\d clients?/)).closest("summary")!;
     const details = summary.closest("details")!;

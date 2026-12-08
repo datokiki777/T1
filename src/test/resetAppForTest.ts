@@ -5,6 +5,7 @@ import { act, fireEvent, screen } from "@testing-library/react";
 import type { UserEvent } from "@testing-library/user-event";
 import { GROUP_SWITCHER_LONG_PRESS_MS } from "../features/groups/GroupSwitcher";
 import { setLocale } from "../i18n";
+import { resetBackToCloseForTests } from "../shared/hooks/useBackToClose";
 
 // --- In-app modal auto-answer (replaces vi.spyOn(window, "confirm"/"prompt")
 // now that confirm()/prompt() are rendered as an in-app <ModalHost/> instead
@@ -68,6 +69,7 @@ function clearModalMocks() {
  * writes finish before we reset, so no state leaks across tests.
  */
 export async function resetAppForTest(): Promise<void> {
+  resetBackToCloseForTests();
   clearModalMocks();
   setLocale("en");
   localStorage.removeItem("t1:last-mode");

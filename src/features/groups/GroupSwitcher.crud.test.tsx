@@ -171,17 +171,13 @@ describe("GroupSwitcher — tap cycles groups, long-press opens the management m
 
     await user.click(screen.getByRole("tab", { name: "Review" }));
 
-    expect(screen.getByRole("button", { name: "+ Group" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Rename" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Delete" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Archive / Restore" })).toBeDisabled();
-    expect(screen.getByLabelText("Salary / month")).toBeDisabled();
+    // Review has nothing to manage: the Edit menu must not hang open (faded)
+    // after the switch.
+    expect(screen.queryByRole("menu")).toBeNull();
 
-    // But tap-to-cycle (browsing groups) must still work in Review mode:
-    // close the (still-open, now-disabled) menu with another long-press,
+    // Tap-to-cycle (browsing groups) must still work in Review mode:
     // add a second group back in Edit mode, then confirm cycling works
     // once we're back in Review.
-    await openGroupMenu();
     await user.click(screen.getByRole("tab", { name: "Edit" }));
     await addGroupViaMenu(user, "Second Group");
     await user.click(screen.getByRole("tab", { name: "Review" }));
