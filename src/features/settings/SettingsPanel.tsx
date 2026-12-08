@@ -8,6 +8,7 @@ import styles from "./SettingsPanel.module.css";
 import { useBackToClose } from "../../shared/hooks/useBackToClose";
 import { THEME_CHOICES, setTheme, useTheme } from "../../theme";
 import { LOCALES, getHandGlossary, getLocale, setLocale, useT } from "../../i18n";
+import { CalcRulesModal } from "./CalcRulesModal";
 import { GlossaryModal } from "../../i18n/GlossaryModal";
 import { rich } from "../../i18n/rich";
 
@@ -32,6 +33,7 @@ export function SettingsPanel() {
   const rowsCount = useAppStore((s) => s.clientRows.length);
 
   const [glossaryOpen, setGlossaryOpen] = useState(false);
+  const [calcOpen, setCalcOpen] = useState(false);
   const [clearConfirmText, setClearConfirmText] = useState("");
   const [clearing, setClearing] = useState(false);
   const [cleared, setCleared] = useState(false);
@@ -98,6 +100,14 @@ export function SettingsPanel() {
           </button>
         )}
         {glossaryOpen && <GlossaryModal onClose={() => setGlossaryOpen(false)} />}
+      </section>
+
+      <section className={styles.card}>
+        <h2 className={styles.cardTitle}>{t("settings.calc.title")}</h2>
+        <button type="button" className={styles.langBtn} style={{ width: "100%" }} onClick={() => setCalcOpen(true)}>
+          {t("settings.calc.open")}
+        </button>
+        {calcOpen && <CalcRulesModal onClose={() => setCalcOpen(false)} />}
       </section>
 
       <section className={styles.card}>

@@ -8,10 +8,17 @@ import type {
 } from "../types/domain";
 import { getPeriodsForGroup } from "./entityLookup";
 import { computeGroupSalaryMonths, rowAmounts } from "./salaryMonths";
+import { DEFAULT_CALC_OPTIONS, type CalcOptions } from "./calcOptions";
 import { COUNTED_STATUSES, emptyStatusCounts, isExcludedFromTotals } from "./statuses";
 
 
 /**
+ * HEADS-UP: these functions define the numbers the "How it's calculated"
+ * window explains (calcRules.ts + the calc.* texts in locales/*.ts). Change a
+ * formula here (or in salaryMonths.ts) and calcRules.test.ts fails until the
+ * rules/texts are reviewed and CALC_FINGERPRINT is updated — that is the
+ * reminder, on purpose.
+ *
  * Period totals.
  *
  * - Rows marked "wrong" are excluded entirely from every total.
@@ -25,7 +32,8 @@ import { COUNTED_STATUSES, emptyStatusCounts, isExcludedFromTotals } from "./sta
 export function computePeriodTotals(
   period: Pick<Period, "id">,
   rows: ClientRow[],
-  salary = 0
+  salary = 0,
+  options: CalcOptions = DEFAULT_CALC_OPTIONS
 ): PeriodTotals {
   const periodRows = rows.filter((r) => r.periodId === period.id);
 
@@ -35,7 +43,7 @@ export function computePeriodTotals(
   let unpaid = 0;
 
   for (const row of periodRows) {
-    if (isExcludedFromTotals(row.status)) continue;
+    if (options.excludeWrongRows && isExcludedFromTotals(row.status)) continue;
     const m = rowAmounts(row);
     if (!m.hasMoney) continue;
 
@@ -53,10 +61,11 @@ export function computePeriodTotalsForGroup(
   period: Pick<Period, "id">,
   group: Group,
   periods: Period[],
-  rows: ClientRow[]
+  rows: ClientRow[],
+  options: CalcOptions = DEFAULT_CALC_OPTIONS
 ): PeriodTotals {
-  const sm = computeGroupSalaryMonths(group, periods, rows);
-  return computePeriodTotals(period, rows, sm.periodSalary[period.id] ?? 0);
+  const sm = computeGroupSalaryMonths(group, periods, rows, options);
+  return computePeriodTotals(period, rows, sm.periodSalary[period.id] ?? 0, options);
 }
 
 /**
@@ -67,13 +76,14 @@ export function computePeriodTotalsForGroup(
 export function computeGroupFinancials(
   group: Group,
   periods: Period[],
-  rows: ClientRow[]
+  rows: ClientRow[],
+  options: CalcOptions = DEFAULT_CALC_OPTIONS
 ): GroupFinancials {
   const groupPeriods = getPeriodsForGroup(periods, group.id);
 
   const base = groupPeriods.reduce(
     (acc, p) => {
-      const t = computePeriodTotals(p, rows);
+      const t = computePeriodTotals(p, rows, 0, options);
       acc.amount += t.amount;
       acc.expense += t.expense;
       acc.unpaid += t.unpaid;
@@ -82,7 +92,7 @@ export function computeGroupFinancials(
     { amount: 0, expense: 0, unpaid: 0 }
   );
 
-  const sm = computeGroupSalaryMonths(group, periods, rows);
+  const sm = computeGroupSalaryMonths(group, periods, rows, options);
   const salary = sm.months.reduce((sum, m) => sum + m.salary, 0);
   const income = sm.months.reduce((sum, m) => sum + m.income, 0);
   // My € = Amount − Expense − salary owed for the recorded days.
@@ -100,11 +110,12 @@ export function computeGroupFinancials(
 export function computeGrandTotals(
   groups: Group[],
   periods: Period[],
-  rows: ClientRow[]
+  rows: ClientRow[],
+  options: CalcOptions = DEFAULT_CALC_OPTIONS
 ): GroupFinancials {
   return groups.reduce(
     (acc, group) => {
-      const t = computeGroupFinancials(group, periods, rows);
+      const t = computeGroupFinancials(group, periods, rows, options);
       acc.amount += t.amount;
       acc.expense += t.expense;
       acc.myEur += t.myEur;
@@ -153,10 +164,10 @@ export interface MonthlyTotals {
 }
 
 /** Sorted union of the salary-month keys of the given groups. */
-export function getSalaryMonthKeys(groups: Group[], periods: Period[], rows: ClientRow[]): string[] {
+export function getSalaryMonthKeys(groups: Group[], periods: Period[], rows: ClientRow[], options: CalcOptions = DEFAULT_CALC_OPTIONS): string[] {
   const keys = new Set<string>();
   for (const g of groups) {
-    for (const m of computeGroupSalaryMonths(g, periods, rows).months) keys.add(m.key);
+    for (const m of computeGroupSalaryMonths(g, periods, rows, options).months) keys.add(m.key);
   }
   return [...keys].sort();
 }
@@ -166,12 +177,13 @@ export function computeMonthlyTotals(
   monthKey: string | null,
   groups: Group[],
   periods: Period[],
-  rows: ClientRow[]
+  rows: ClientRow[],
+  options: CalcOptions = DEFAULT_CALC_OPTIONS
 ): MonthlyTotals {
   const result: MonthlyTotals = { amount: 0, expense: 0, myEur: 0, unpaid: 0, salary: 0, income: 0 };
   if (!monthKey) return result;
   for (const g of groups) {
-    for (const m of computeGroupSalaryMonths(g, periods, rows).months) {
+    for (const m of computeGroupSalaryMonths(g, periods, rows, options).months) {
       if (m.key !== monthKey) continue;
       result.amount += m.amount;
       result.expense += m.expense;

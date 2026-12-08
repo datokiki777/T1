@@ -3,6 +3,7 @@ import { parseMoney } from "./money";
 import { getPeriodsForGroup } from "./entityLookup";
 import { parseDateOnly } from "./dates";
 import { isExcludedFromTotals } from "./statuses";
+import { DEFAULT_CALC_OPTIONS, type CalcOptions } from "./calcOptions";
 
 /**
  * Salary months.
@@ -151,7 +152,8 @@ export function assignSalaryMonthIndex(start: Date, days: number, anchorDay: num
 export function computeGroupSalaryMonths(
   group: Group,
   periods: Period[],
-  rows: ClientRow[]
+  rows: ClientRow[],
+  options: CalcOptions = DEFAULT_CALC_OPTIONS
 ): GroupSalaryMonths {
   const groupPeriods = getPeriodsForGroup(periods, group.id);
   const periodById = new Map(groupPeriods.map((p) => [p.id, p]));
@@ -165,7 +167,7 @@ export function computeGroupSalaryMonths(
   const cands: Cand[] = [];
   for (const row of rows) {
     const period = periodById.get(row.periodId);
-    if (!period || isExcludedFromTotals(row.status)) continue;
+    if (!period || (options.excludeWrongRows && isExcludedFromTotals(row.status))) continue;
     if (!rowAmounts(row).hasMoney) continue;
     cands.push({ row, own: parseDateOnly(row.visitDate), byPeriod: periodDate(period) });
   }

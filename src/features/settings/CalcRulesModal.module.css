@@ -1,0 +1,31 @@
+.list {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  background: rgba(var(--shade-rgb), 0.2);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  min-height: 0;
+  max-height: 420px;
+}
+
+.rule {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ruleTitle {
+  color: var(--accent-text);
+  font-size: var(--font-md);
+}
+
+.ruleText {
+  color: var(--text);
+  font-size: var(--font-md);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}

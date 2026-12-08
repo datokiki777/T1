@@ -21,7 +21,7 @@ describe("ka abbreviations glossary", () => {
     // Short form = a short word (up to 5 letters) ending in "." or a Georgian word of up to 2 letters
     // glued to a number/placeholder (e.g. "{n}კვ"). Real short words are listed.
     // Whole words that merely end a sentence ("აქვს.") are not abbreviations.
-    const REAL_WORDS = new Set(["და", "ან", "არ", "თუ", "კი", "რა", "მე", "შენ", "აქვს.", "არის.", "კვირა.", "რჩება.", "ჰგავს."]);
+    const REAL_WORDS = new Set(["და", "ან", "არ", "თუ", "კი", "რა", "მე", "შენ", "აქვს.", "არის.", "კვირა.", "რჩება.", "ჰგავს.", "ჯამი.", "შედის.", "თვეში."]);
     const known = glossary.map((g) => g.shown);
     const covered = (tok: string) => known.some((k) => k === tok || k.split(/\s+/).includes(tok));
     const unexplained = new Set<string>();
