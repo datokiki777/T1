@@ -29,7 +29,7 @@
   height: 56px;
   border-radius: var(--radius-md);
   background: #050f24;
-  border: 1px solid rgba(255, 196, 64, 0.3);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
   color: var(--accent);
   display: flex;
   align-items: center;
@@ -42,7 +42,7 @@
 .splashSpinner {
   width: 32px;
   height: 32px;
-  border: 3px solid rgba(255, 196, 64, 0.25);
+  border: 3px solid rgba(var(--accent-rgb), 0.25);
   border-top-color: var(--accent);
   border-radius: 50%;
   animation: splashSpin 0.8s linear infinite;
@@ -85,7 +85,7 @@
 
 .errorRetry {
   background: var(--accent);
-  color: #071633;
+  color: var(--on-accent);
   border: none;
   padding: 8px 16px;
   border-radius: var(--radius-pill);
@@ -130,22 +130,22 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(122, 162, 255, 0.5);
+  border: 1px solid rgba(var(--info-rgb), 0.5);
   border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, rgba(122, 162, 255, 0.22), rgba(122, 162, 255, 0.1));
+  background: linear-gradient(180deg, rgba(var(--info-rgb), 0.22), rgba(var(--info-rgb), 0.1));
   color: #dbe6ff;
   cursor: pointer;
   font-size: var(--font-lg);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.12) inset,
-    0 3px 8px rgba(0, 0, 0, 0.28);
+    0 1px 0 rgba(var(--hi-rgb), 0.12) inset,
+    0 3px 8px rgba(var(--shade-rgb), 0.28);
 }
 
 .settingsBtnActive {
   background: var(--accent);
-  color: #071633;
+  color: var(--on-accent);
   border-color: var(--accent);
-  box-shadow: 0 2px 8px rgba(255, 196, 64, 0.3);
+  box-shadow: 0 2px 8px rgba(var(--accent-rgb), 0.3);
 }
 
 /* Segmented-capsule look: a rounded track holding pill tabs, matching the
@@ -155,11 +155,11 @@
 .modeSwitchCompact {
   display: flex;
   gap: 3px;
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(122, 162, 255, 0.5);
+  background: rgba(var(--shade-rgb), 0.3);
+  border: 1px solid rgba(var(--info-rgb), 0.5);
   border-radius: var(--radius-pill);
   padding: 3px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 2px 8px rgba(var(--shade-rgb), 0.3);
 }
 
 .workspaceSwitch {
@@ -226,13 +226,13 @@
 
 .tabActive {
   background: var(--accent);
-  color: #071633;
+  color: var(--on-accent);
   font-weight: 700;
-  box-shadow: 0 2px 8px rgba(255, 196, 64, 0.3);
+  box-shadow: 0 2px 8px rgba(var(--accent-rgb), 0.3);
 }
 
 .tabCount {
-  background: rgba(0, 0, 0, 0.22);
+  background: rgba(var(--shade-rgb), 0.22);
   color: var(--text);
   border-radius: var(--radius-pill);
   min-width: 20px;
@@ -247,7 +247,7 @@
 
 .tabActive .tabCount {
   background: rgba(7, 22, 51, 0.25);
-  color: #071633;
+  color: var(--on-accent);
 }
 
 .main {

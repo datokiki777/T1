@@ -5,7 +5,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(var(--shade-rgb), 0.55);
   padding: var(--space-6);
   animation: fadeIn 0.12s ease-out;
 }
@@ -34,7 +34,7 @@
 }
 
 .promptInput {
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(var(--shade-rgb), 0.25);
   border: 1px solid var(--border-soft);
   color: var(--text);
   padding: 9px 12px;
@@ -68,7 +68,7 @@
 .confirmBtn {
   background: var(--accent);
   border: none;
-  color: #071633;
+  color: var(--on-accent);
   order: 2;
 }
 

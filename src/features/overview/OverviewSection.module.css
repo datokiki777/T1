@@ -11,8 +11,8 @@
   flex-direction: column;
   gap: var(--space-4);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.05) inset,
-    0 14px 30px rgba(0, 0, 0, 0.26);
+    0 1px 0 rgba(var(--hi-rgb), 0.05) inset,
+    0 14px 30px rgba(var(--shade-rgb), 0.26);
 }
 
 .head {
@@ -27,21 +27,21 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  background: linear-gradient(180deg, rgba(122, 162, 255, 0.22), rgba(122, 162, 255, 0.1));
-  border: 1px solid rgba(122, 162, 255, 0.5);
+  background: linear-gradient(180deg, rgba(var(--info-rgb), 0.22), rgba(var(--info-rgb), 0.1));
+  border: 1px solid rgba(var(--info-rgb), 0.5);
   border-radius: var(--radius-pill);
   color: var(--text);
   cursor: pointer;
   padding: 7px 12px 7px 8px;
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.12) inset,
-    0 3px 8px rgba(0, 0, 0, 0.28);
+    0 1px 0 rgba(var(--hi-rgb), 0.12) inset,
+    0 3px 8px rgba(var(--shade-rgb), 0.28);
   transition: transform 0.1s ease, background 0.1s ease, box-shadow 0.1s ease;
 }
 
 .titleBtn:active {
   transform: scale(0.97);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) inset;
+  box-shadow: 0 1px 2px rgba(var(--shade-rgb), 0.3) inset;
 }
 
 .title {
@@ -52,11 +52,11 @@
 .toggle {
   display: flex;
   gap: 3px;
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(122, 162, 255, 0.5);
+  background: rgba(var(--shade-rgb), 0.3);
+  border: 1px solid rgba(var(--info-rgb), 0.5);
   border-radius: var(--radius-pill);
   padding: 3px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 2px 8px rgba(var(--shade-rgb), 0.3);
 }
 
 .toggleBtn,
@@ -75,9 +75,9 @@
    a pill toggle has a selected state, rather than a separate blue tint. */
 .toggleBtnActive {
   background: var(--accent);
-  color: #071633;
+  color: var(--on-accent);
   font-weight: 700;
-  box-shadow: 0 2px 8px rgba(255, 196, 64, 0.3);
+  box-shadow: 0 2px 8px rgba(var(--accent-rgb), 0.3);
 }
 
 /* Gross / Net / My € always sit on one compact horizontal row — never
@@ -89,7 +89,7 @@
 }
 
 .kpi {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+  background: linear-gradient(180deg, rgba(var(--hi-rgb), 0.05), rgba(var(--hi-rgb), 0.02));
   border-radius: var(--radius-sm);
   padding: 7px 4px 6px;
   text-align: center;
@@ -187,7 +187,7 @@
   padding: 2px 9px;
   font-weight: 700;
   font-size: var(--font-sm);
-  color: #071633;
+  color: var(--on-accent);
   border: 2px solid transparent;
   cursor: pointer;
 }
@@ -206,7 +206,7 @@
 }
 .badgeWrong,
 .badgeWrongActive {
-  background: #b892ff;
+  background: var(--purple);
 }
 .badgeUnpaid,
 .badgeUnpaidActive {
@@ -219,7 +219,7 @@
 .badgeWrongActive,
 .badgeUnpaidActive {
   border-color: var(--text);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 0 2px rgba(var(--hi-rgb), 0.15);
 }
 
 .filteredList {
@@ -228,7 +228,7 @@
   gap: 6px;
   max-height: 260px;
   overflow-y: auto;
-  background: rgba(0, 0, 0, 0.2);
+  background: rgba(var(--shade-rgb), 0.2);
   border-radius: var(--radius-md);
   padding: var(--space-3);
 }
@@ -308,7 +308,7 @@
 }
 
 .durationBadge {
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(var(--shade-rgb), 0.25);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-pill);
   padding: 2px 8px;
@@ -344,7 +344,7 @@
 }
 
 .monthNav button {
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(var(--shade-rgb), 0.25);
   border: 1px solid var(--border-soft);
   color: var(--text);
   border-radius: var(--radius-pill);

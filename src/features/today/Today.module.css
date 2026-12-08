@@ -5,11 +5,11 @@
   z-index: 500;
   padding: 12px 18px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(122, 162, 255, 0.5);
+  border: 1px solid rgba(var(--info-rgb), 0.5);
   background: linear-gradient(180deg, #1d3160, #14244a);
   color: #ffffff;
   font-weight: 700;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 20px rgba(var(--shade-rgb), 0.35);
   white-space: nowrap;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -29,7 +29,7 @@
   position: relative;
   padding: var(--space-4) var(--space-5);
   background: rgba(15, 26, 51, 0.95);
-  border-bottom: 1px solid rgba(122, 162, 255, 0.25);
+  border-bottom: 1px solid rgba(var(--info-rgb), 0.25);
 }
 
 .close {
@@ -39,8 +39,8 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1px solid rgba(122, 162, 255, 0.4);
-  background: rgba(122, 162, 255, 0.15);
+  border: 1px solid rgba(var(--info-rgb), 0.4);
+  background: rgba(var(--info-rgb), 0.15);
   color: #fff;
   font-size: 16px;
   cursor: pointer;
@@ -117,7 +117,7 @@
 
 .groupCount {
   font-size: var(--font-xs);
-  background: rgba(122, 162, 255, 0.25);
+  background: rgba(var(--info-rgb), 0.25);
   color: #fff;
   border-radius: var(--radius-pill);
   padding: 1px 8px;
@@ -127,9 +127,9 @@
   margin-bottom: var(--space-3);
   padding: var(--space-4);
   border-radius: 16px;
-  border: 1px solid rgba(122, 162, 255, 0.5);
+  border: 1px solid rgba(var(--info-rgb), 0.5);
   background: linear-gradient(180deg, #17274a, #122042);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 4px 10px rgba(var(--shade-rgb), 0.35);
 }
 
 .cardNow {
@@ -171,8 +171,8 @@
 .action {
   padding: 6px 14px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(122, 162, 255, 0.5);
-  background: rgba(122, 162, 255, 0.12);
+  border: 1px solid rgba(var(--info-rgb), 0.5);
+  background: rgba(var(--info-rgb), 0.12);
   color: #fff;
   font-size: var(--font-sm);
   text-decoration: none;
@@ -188,9 +188,9 @@
   font-weight: 700;
   border-radius: var(--radius-pill);
   padding: 1px 7px;
-  color: #071633;
+  color: var(--on-accent);
 }
 .status_done { background: var(--success); }
 .status_fail { background: var(--danger); }
 .status_fixed { background: var(--accent); }
-.status_wrong { background: #b892ff; }
+.status_wrong { background: var(--purple); }

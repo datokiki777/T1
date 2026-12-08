@@ -19,6 +19,19 @@
   --success: #35d07f;
   --info: #7aa2ff;
 
+  /* Theme colour channels — every translucent tint in the app is built from
+     these (rgba(var(--info-rgb), .3)), so a theme only has to override this
+     block. Dark values below are exactly the original look. */
+  --shade-rgb: 0, 0, 0;
+  --hi-rgb: 255, 255, 255;
+  --info-rgb: 122, 162, 255;
+  --accent-rgb: 255, 196, 64;
+  --success-rgb: 53, 208, 127;
+  --danger-rgb: 255, 107, 107;
+  --text-rgb: 245, 247, 251;
+  --on-accent: #071633;
+  --purple: #b892ff;
+
   /* Spacing scale */
   --space-1: 4px;
   --space-2: 6px;

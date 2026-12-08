@@ -73,7 +73,7 @@ export function RestoreSourcePicker({ onClose }: { onClose: () => void }) {
                 padding: "10px 14px",
                 borderRadius: 999,
                 border: selected === entry.id ? "1px solid var(--accent)" : "1px solid var(--border-soft)",
-                background: selected === entry.id ? "rgba(255,196,64,0.12)" : "rgba(0,0,0,0.2)",
+                background: selected === entry.id ? "rgba(var(--accent-rgb), 0.12)" : "rgba(var(--shade-rgb), 0.2)",
                 color: "var(--text)",
                 cursor: "pointer",
               }}

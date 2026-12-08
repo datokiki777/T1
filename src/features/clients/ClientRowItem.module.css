@@ -4,7 +4,7 @@
 
 .input {
   width: 100%;
-  background: rgba(0, 0, 0, 0.22);
+  background: rgba(var(--shade-rgb), 0.22);
   border: 1px solid var(--border-soft);
   color: var(--text);
   padding: 7px 10px;
@@ -57,7 +57,7 @@
 .commentInput {
   width: 100%;
   margin-top: 4px;
-  background: rgba(0, 0, 0, 0.22);
+  background: rgba(var(--shade-rgb), 0.22);
   border: 1px solid var(--border-soft);
   color: var(--text);
   border-radius: var(--radius-sm);
@@ -94,7 +94,7 @@
 /* Filled in (date and/or days already set) — a small visual cue so you
    can tell at a glance which clients already have this recorded. */
 .visitBtnSet {
-  background: rgba(255, 196, 64, 0.14);
+  background: rgba(var(--accent-rgb), 0.14);
   border-color: var(--accent);
 }
 
@@ -108,7 +108,7 @@
   align-items: flex-end;
   gap: var(--space-4);
   flex-wrap: wrap;
-  background: rgba(0, 0, 0, 0.18);
+  background: rgba(var(--shade-rgb), 0.18);
   border-radius: var(--radius-sm);
   padding: var(--space-3) var(--space-4);
 }
@@ -136,7 +136,7 @@
 }
 
 .visitPanelField input {
-  background: rgba(0, 0, 0, 0.22);
+  background: rgba(var(--shade-rgb), 0.22);
   border: 1px solid var(--border-soft);
   color: var(--text);
   padding: 7px 10px;
@@ -145,7 +145,7 @@
 }
 
 .daysPickerBtn {
-  background: rgba(0, 0, 0, 0.22);
+  background: rgba(var(--shade-rgb), 0.22);
   border: 1px solid var(--border-soft);
   color: var(--text);
   padding: 7px 14px;
@@ -163,7 +163,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(var(--shade-rgb), 0.55);
   padding: var(--space-6);
 }
 
@@ -213,7 +213,7 @@
   cursor: pointer;
   font-size: var(--font-base);
   font-weight: 600;
-  background: rgba(0, 0, 0, 0.22);
+  background: rgba(var(--shade-rgb), 0.22);
   border: 1px solid var(--border-soft);
   color: var(--text);
 }
@@ -283,14 +283,14 @@
   font-size: var(--font-sm);
   cursor: pointer;
   white-space: nowrap;
-  color: #071633;
+  color: var(--on-accent);
   font-weight: 700;
 }
 
 /* "No status yet": a dashed outline pill that clearly reads as a tappable
    empty slot, same height as the filled statuses. */
 .status_none {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--hi-rgb), 0.04);
   border: 1.5px dashed rgba(170, 190, 230, 0.6);
   color: var(--text);
 }
@@ -304,7 +304,7 @@
   background: var(--accent);
 }
 .status_wrong {
-  background: #b892ff;
+  background: var(--purple);
 }
 .status_unpaid {
   background: #b9f3c8;
@@ -323,7 +323,7 @@ tr[data-row-id] td:first-child {
 /* The client whose visit (date + days) covers today — same subtle green
    as the running period, so "who is today" reads at a glance. */
 .currentRow td {
-  background: rgba(53, 208, 127, 0.1);
+  background: rgba(var(--success-rgb), 0.1);
 }
 
 tr[data-row-id].currentRow td:first-child {
@@ -336,10 +336,10 @@ tr[data-row-id].currentRow td:first-child {
 
 @keyframes rowHighlight {
   0% {
-    background: rgba(255, 196, 64, 0.65);
+    background: rgba(var(--accent-rgb), 0.65);
   }
   55% {
-    background: rgba(255, 196, 64, 0.65);
+    background: rgba(var(--accent-rgb), 0.65);
   }
   100% {
     background: transparent;
@@ -369,7 +369,7 @@ tr[data-row-id].currentRow td:first-child {
   height: 30px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-soft);
-  background: rgba(255, 196, 64, 0.16);
+  background: rgba(var(--accent-rgb), 0.16);
   color: var(--text);
   font-size: var(--font-md);
   line-height: 1;
@@ -378,5 +378,5 @@ tr[data-row-id].currentRow td:first-child {
 }
 
 .undoExpenseBtn {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(var(--hi-rgb), 0.08);
 }
