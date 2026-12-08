@@ -5,7 +5,7 @@ import moneySrc from "./money.ts?raw";
 import statusesSrc from "./statuses.ts?raw";
 import datesSrc from "./dates.ts?raw";
 import { computeGroupFinancials, computePeriodTotals } from "./calc";
-import { CALC_FINGERPRINT, CALC_RULES } from "./calcRules";
+import { buildCalcScheme, CALC_FINGERPRINT, CALC_RULES } from "./calcRules";
 import { en } from "../../i18n/locales/en";
 import { ka } from "../../i18n/locales/ka";
 import { translate } from "../../i18n/translate";
@@ -26,6 +26,14 @@ function fingerprintOf(...sources: string[]): string {
 }
 
 describe("How it's calculated — stays in step with the formulas", () => {
+  it("the scheme table shows the real per-client and total figures", () => {
+    const sc = buildCalcScheme();
+    expect(sc.rows[0].cells.slice(0, 3)).toEqual(["1000", "200", "800"]);
+    expect(sc.rows[1].cells).toEqual(["500", "—", "500", "500"]);
+    expect(sc.total.slice(0, 2)).toEqual(["1500", "200"]);
+    expect(sc.total[3]).toBe("500");
+  });
+
   it("the formulas did not change since the rules/texts were last reviewed", () => {
     const now = fingerprintOf(calcSrc, salarySrc, moneySrc, statusesSrc, datesSrc);
     expect(

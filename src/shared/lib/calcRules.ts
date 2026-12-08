@@ -1,6 +1,6 @@
 import type { ClientRow, Group, Period } from "../types/domain";
 import type { TranslationKey } from "../../i18n";
-import { computeGroupFinancials, computeMonthlyTotals, formatMoney } from "./calc";
+import { computeGroupFinancials, computeMonthlyTotals, computePeriodTotals, formatMoney } from "./calc";
 import { computeGroupSalaryMonths, salaryMonthLength, salaryMonthIndex } from "./salaryMonths";
 import { parseDateOnly } from "./dates";
 import type { CalcOptions } from "./calcOptions";
@@ -134,3 +134,64 @@ export const CALC_RULES: CalcRule[] = [
     },
   },
 ];
+
+/* ---------- Scheme window: flow diagram + worked table ---------- */
+
+export type SchemeTone = "info" | "success" | "accent" | "neutral";
+
+export interface SchemeNode {
+  id: string;
+  title: TranslationKey;
+  sub: TranslationKey;
+  tone: SchemeTone;
+  skipped?: boolean;
+}
+
+export interface SchemeRow {
+  title: TranslationKey;
+  sub: TranslationKey;
+  cells: string[];
+  skipped?: boolean;
+}
+
+export interface CalcScheme {
+  flow: SchemeNode[][];
+  columns: TranslationKey[];
+  rows: SchemeRow[];
+  total: string[];
+}
+
+const dash = (n: number) => (n === 0 ? "—" : m(n));
+
+/** Numbers come from the real calc functions, like the rule examples. */
+export function buildCalcScheme(): CalcScheme {
+  const { f } = sample();
+  const cellsOf = (r: ClientRow, skipped: boolean): string[] => {
+    if (skipped) return [r.amount, r.expense || "—", "—", "—"];
+    const t = computePeriodTotals({ id: "p1" }, [r], 0);
+    return [r.amount, r.expense || "—", m(t.myEur), dash(t.unpaid)];
+  };
+  return {
+    flow: [
+      [
+        { id: "rows", title: "scheme.rows.title", sub: "scheme.rows.sub", tone: "info" },
+        { id: "wrong", title: "scheme.wrong.title", sub: "scheme.wrong.sub", tone: "neutral", skipped: true },
+      ],
+      [{ id: "period", title: "scheme.period.title", sub: "scheme.period.sub", tone: "success" }],
+      [{ id: "salary", title: "scheme.salary.title", sub: "scheme.salary.sub", tone: "accent" }],
+      [{ id: "group", title: "scheme.group.title", sub: "scheme.group.sub", tone: "success" }],
+      [
+        { id: "unpaid", title: "scheme.unpaid.title", sub: "scheme.unpaid.sub", tone: "accent" },
+        { id: "income", title: "scheme.income.title", sub: "scheme.income.sub", tone: "success" },
+      ],
+    ],
+    columns: ["calc.amount.title", "calc.expense.title", "calc.myEur.title", "calc.unpaid.title"],
+    rows: [
+      { title: "scheme.clientA", sub: "scheme.note.done", cells: cellsOf(SAMPLE_ROWS[0], false) },
+      { title: "scheme.clientB", sub: "scheme.note.unpaid", cells: cellsOf(SAMPLE_ROWS[1], false) },
+      { title: "scheme.clientC", sub: "scheme.note.wrong", cells: cellsOf(SAMPLE_ROWS[2], true), skipped: true },
+      { title: "scheme.salaryRow", sub: "scheme.note.salary", cells: ["—", "—", `−${m(f.salary)}`, "—"] },
+    ],
+    total: [m(f.amount), m(f.expense), m(f.myEur), m(f.unpaid)],
+  };
+}

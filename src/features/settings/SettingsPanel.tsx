@@ -9,6 +9,7 @@ import { useBackToClose } from "../../shared/hooks/useBackToClose";
 import { THEME_CHOICES, setTheme, useTheme } from "../../theme";
 import { LOCALES, getHandGlossary, getLocale, setLocale, useT } from "../../i18n";
 import { CalcRulesModal } from "./CalcRulesModal";
+import { CalcSchemeModal } from "./CalcSchemeModal";
 import { GlossaryModal } from "../../i18n/GlossaryModal";
 import { rich } from "../../i18n/rich";
 import { FixedLabel } from "../../i18n/FixedLabel";
@@ -35,6 +36,7 @@ export function SettingsPanel() {
 
   const [glossaryOpen, setGlossaryOpen] = useState(false);
   const [calcOpen, setCalcOpen] = useState(false);
+  const [schemeOpen, setSchemeOpen] = useState(false);
   const [clearConfirmText, setClearConfirmText] = useState("");
   const [clearing, setClearing] = useState(false);
   const [cleared, setCleared] = useState(false);
@@ -112,10 +114,16 @@ export function SettingsPanel() {
 
       <section className={styles.card}>
         <h2 className={styles.cardTitle}>{t("settings.calc.title")}</h2>
-        <button type="button" className={styles.langBtn} style={{ width: "100%" }} onClick={() => setCalcOpen(true)}>
-          <FixedLabel k="settings.calc.open" />
-        </button>
+        <div className={styles.langRow}>
+          <button type="button" className={styles.langBtn} style={{ flex: 1 }} onClick={() => setCalcOpen(true)}>
+            <FixedLabel k="settings.calc.open" />
+          </button>
+          <button type="button" className={styles.langBtn} style={{ flex: 1 }} onClick={() => setSchemeOpen(true)}>
+            <FixedLabel k="settings.calc.scheme" />
+          </button>
+        </div>
         {calcOpen && <CalcRulesModal onClose={() => setCalcOpen(false)} />}
+        {schemeOpen && <CalcSchemeModal onClose={() => setSchemeOpen(false)} />}
       </section>
 
       <section className={styles.card}>
