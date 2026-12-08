@@ -31,7 +31,7 @@ describe("ka abbreviations glossary", () => {
         if (!tok || tok.startsWith("{")) continue;
         const georgian = /^[Ⴀ-ჿ.\-]+$/.test(tok);
         if (!georgian) continue;
-        const isDotted = tok.endsWith(".") && tok.replace(/[.\-]/g, "").length <= 5;
+        const isDotted = tok.endsWith(".") && tok.replace(/[.-]/g, "").length <= 5;
         if (isDotted && !REAL_WORDS.has(tok) && !covered(tok)) unexplained.add(tok);
       }
       // "{n}კვ"-style: placeholder directly followed by a short Georgian suffix
