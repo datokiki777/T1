@@ -4,6 +4,7 @@ import { useBackToClose } from "../../shared/hooks/useBackToClose";
 import { useT } from "../../i18n";
 import { CALC_INTRO_PARAMS, CALC_RULES } from "../../shared/lib/calcRules";
 import styles from "./CalcRulesModal.module.css";
+import { FixedLabel } from "../../i18n/FixedLabel";
 
 /** "How it's calculated": every rule with an example computed by the real maths. */
 export function CalcRulesModal({ onClose }: { onClose: () => void }) {
@@ -31,7 +32,7 @@ export function CalcRulesModal({ onClose }: { onClose: () => void }) {
           ))}
         </ul>
         <button type="button" className={glossaryStyles.close} onClick={onClose}>
-          {t("common.close")}
+          <FixedLabel k="common.close" />
         </button>
       </div>
     </div>

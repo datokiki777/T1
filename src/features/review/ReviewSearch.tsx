@@ -16,6 +16,7 @@ import styles from "./ReviewSearch.module.css";
 import { STATUS_LABEL, COUNTED_STATUSES } from "../../shared/lib/statuses";
 import { useBackToClose } from "../../shared/hooks/useBackToClose";
 import { getLocale, useT } from "../../i18n";
+import { FixedLabel } from "../../i18n/FixedLabel";
 
 function Highlighted({ text, query }: { text: string; query: string }) {
   const parts = highlightParts(text, query);
@@ -264,7 +265,7 @@ export function ReviewSearch() {
               {t("search.worker.note")}
             </div>
             <button type="button" className={styles.workerClose} onClick={() => setWorkerModalOpen(false)}>
-              {t("common.close")}
+              <FixedLabel k="common.close" />
             </button>
           </div>
         </div>

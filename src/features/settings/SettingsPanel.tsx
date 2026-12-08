@@ -11,6 +11,7 @@ import { LOCALES, getHandGlossary, getLocale, setLocale, useT } from "../../i18n
 import { CalcRulesModal } from "./CalcRulesModal";
 import { GlossaryModal } from "../../i18n/GlossaryModal";
 import { rich } from "../../i18n/rich";
+import { FixedLabel } from "../../i18n/FixedLabel";
 
 const CURRENCY_OPTIONS = [
   { symbol: "€", labelKey: "currency.eur" },
@@ -72,7 +73,7 @@ export function SettingsPanel() {
               className={theme === c.id ? styles.langBtnActive : styles.langBtn}
               onClick={() => setTheme(c.id)}
             >
-              {t(`settings.theme.${c.id}` as const)}
+              <FixedLabel k={`settings.theme.${c.id}` as const} />
             </button>
           ))}
         </div>
@@ -94,18 +95,25 @@ export function SettingsPanel() {
             </button>
           ))}
         </div>
-        {getHandGlossary().length > 0 && (
-          <button type="button" className={styles.langBtn} style={{ marginTop: 10 }} onClick={() => setGlossaryOpen(true)}>
-            {t("settings.language.explain")}
-          </button>
-        )}
+        {/* Always takes its place (hidden when the language has no abbreviations)
+            so the card is the same height in every language. */}
+        <button
+          type="button"
+          className={styles.langBtn}
+          style={{ marginTop: 10, width: "100%", visibility: getHandGlossary().length > 0 ? "visible" : "hidden" }}
+          aria-hidden={getHandGlossary().length === 0}
+          tabIndex={getHandGlossary().length > 0 ? 0 : -1}
+          onClick={() => setGlossaryOpen(true)}
+        >
+          <FixedLabel k="settings.language.explain" />
+        </button>
         {glossaryOpen && <GlossaryModal onClose={() => setGlossaryOpen(false)} />}
       </section>
 
       <section className={styles.card}>
         <h2 className={styles.cardTitle}>{t("settings.calc.title")}</h2>
         <button type="button" className={styles.langBtn} style={{ width: "100%" }} onClick={() => setCalcOpen(true)}>
-          {t("settings.calc.open")}
+          <FixedLabel k="settings.calc.open" />
         </button>
         {calcOpen && <CalcRulesModal onClose={() => setCalcOpen(false)} />}
       </section>
@@ -170,7 +178,7 @@ export function SettingsPanel() {
                 className={styles.currencyModalClose}
                 onClick={() => setCurrencyPickerOpen(false)}
               >
-                {t("common.cancel")}
+                <FixedLabel k="common.cancel" />
               </button>
             </div>
           </div>

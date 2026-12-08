@@ -15,6 +15,7 @@ import {
 import { useBackToClose } from "../../shared/hooks/useBackToClose";
 import { useT } from "../../i18n";
 import styles from "./MoneyEntriesModal.module.css";
+import { FixedLabel } from "../../i18n/FixedLabel";
 
 /**
  * Informational log behind a client's Amount or Expense. In Edit mode it also
@@ -167,11 +168,11 @@ export function MoneyEntriesModal({
 
         <div className={styles.actions}>
           <button type="button" className={styles.closeBtn} onClick={onClose}>
-            {t("common.close")}
+            <FixedLabel k="common.close" />
           </button>
           {!readOnly && (
             <button type="button" className={styles.addBtn} onClick={handleAdd}>
-              {t("client.add")}
+              <FixedLabel k="client.add" />
             </button>
           )}
         </div>

@@ -13,6 +13,7 @@ import { ChevronBadge } from "../../shared/ui/ChevronBadge";
 import { useT } from "../../i18n";
 import { MoneyEntriesModal } from "../clients/MoneyEntriesModal";
 import type { MoneyField } from "../../shared/lib/moneyEntries";
+import { FixedLabel } from "../../i18n/FixedLabel";
 
 /** How long a press must be held before jumping to that client in Edit
  * mode counts as intentional (ms) — same threshold as the group
@@ -231,7 +232,7 @@ export function ReviewPeriodCard({
               className={styles.visitModalClose}
               onClick={() => setVisitModalRowId(null)}
             >
-              {t("common.close")}
+              <FixedLabel k="common.close" />
             </button>
           </div>
         </div>

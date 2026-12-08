@@ -272,7 +272,7 @@ export function GroupSwitcher() {
               className={styles.pickerClose}
               onClick={() => setGroupPickerOpen(false)}
             >
-              {t("common.cancel")}
+              <FixedLabel k="common.cancel" />
             </button>
           </div>
         </div>

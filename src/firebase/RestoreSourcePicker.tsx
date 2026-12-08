@@ -4,6 +4,7 @@ import type { HistoryEntry } from "./cloudBackend";
 import { confirmDialog } from "../shared/modal/modalStore";
 import modalStyles from "../shared/modal/ModalHost.module.css";
 import { t, useT } from "../i18n";
+import { FixedLabel } from "../i18n/FixedLabel";
 
 function formatEntryLabel(entry: HistoryEntry, index: number): string {
   if (entry.id === "latest") {
@@ -91,7 +92,7 @@ export function RestoreSourcePicker({ onClose }: { onClose: () => void }) {
 
         <div className={modalStyles.actions}>
           <button type="button" className={modalStyles.cancelBtn} onClick={onClose}>
-            {t("common.cancel")}
+            <FixedLabel k="common.cancel" />
           </button>
           <button
             type="button"

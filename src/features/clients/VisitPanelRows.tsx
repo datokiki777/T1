@@ -1,6 +1,7 @@
 import type { ClientRow } from "../../shared/types/domain";
 import styles from "./ClientRowItem.module.css";
 import { useT } from "../../i18n";
+import { FixedLabel } from "../../i18n/FixedLabel";
 
 /**
  * The two optional rows under a client row in Edit mode: the visit
@@ -63,7 +64,7 @@ export function VisitPanelRows({
             className={styles.visitPanelClose}
             onClick={() => onClosePanel()}
           >
-            {t("visit.done")}
+            <FixedLabel k="visit.done" />
           </button>
         </div>
       </td>
@@ -95,7 +96,7 @@ export function VisitPanelRows({
               className={styles.daysModalClose}
               onClick={() => onClosePicker()}
             >
-              {t("common.cancel")}
+              <FixedLabel k="common.cancel" />
             </button>
           </div>
         </div>

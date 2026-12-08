@@ -9,6 +9,7 @@ import styles from "../features/settings/SettingsPanel.module.css";
 import { useBackToClose } from "../shared/hooks/useBackToClose";
 import { t, useT } from "../i18n";
 import { rich } from "../i18n/rich";
+import { FixedLabel } from "../i18n/FixedLabel";
 
 const STATUS_KEYS = {
   idle: "cloud.status.idle",
@@ -191,7 +192,7 @@ export function CloudSyncSettings() {
             style={{ flex: 1 }}
             onClick={() => resolveCloudConflict("keep-local")}
           >
-            {t("cloud.saveCloud")}
+            <FixedLabel k="cloud.saveCloud" />
           </button>
           <button
             type="button"
@@ -199,7 +200,7 @@ export function CloudSyncSettings() {
             style={{ flex: 1 }}
             onClick={() => resolveCloudConflict("use-cloud")}
           >
-            {t("cloud.restoreCloud")}
+            <FixedLabel k="cloud.restoreCloud" />
           </button>
         </div>
         <button
@@ -208,7 +209,7 @@ export function CloudSyncSettings() {
           style={{ marginTop: 10, alignSelf: "center" }}
           onClick={() => setDataPanelOpen(true)}
         >
-          {t("cloud.dataDetails")}
+          <FixedLabel k="cloud.dataDetails" />
         </button>
         {dataPanelOpen && <DataBackupPanel onClose={() => setDataPanelOpen(false)} />}
       </div>
@@ -239,7 +240,7 @@ export function CloudSyncSettings() {
               padding: 0,
             }}
           >
-            {t("cloud.signOut")}
+            <FixedLabel k="cloud.signOut" />
           </button>
         </span>
         <span>{t("cloud.status")}</span>
@@ -262,7 +263,7 @@ export function CloudSyncSettings() {
           onClick={handleSave}
           disabled={busy}
         >
-          {t("cloud.saveNow")}
+          <FixedLabel k="cloud.saveNow" />
         </button>
         <button
           type="button"
@@ -271,7 +272,7 @@ export function CloudSyncSettings() {
           onClick={() => setPickerOpen(true)}
           disabled={busy}
         >
-          {t("cloud.loadFrom")}
+          <FixedLabel k="cloud.loadFrom" />
         </button>
       </div>
       {message && <div style={{ fontSize: 13, color: "var(--text-muted)" }}>{message}</div>}
@@ -283,7 +284,7 @@ export function CloudSyncSettings() {
         style={{ marginTop: 6, alignSelf: "center" }}
         onClick={() => setDataPanelOpen(true)}
       >
-        {t("cloud.dataDetails")}
+        <FixedLabel k="cloud.dataDetails" />
       </button>
       {dataPanelOpen && <DataBackupPanel onClose={() => setDataPanelOpen(false)} />}
     </div>

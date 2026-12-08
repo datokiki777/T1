@@ -152,7 +152,7 @@ function App() {
             {t("app.loadFailed.hint")}
           </div>
           <button className={styles.errorRetry} onClick={() => init()} type="button">
-            {t("common.retry")}
+            <FixedLabel k="common.retry" />
           </button>
         </div>
       </div>

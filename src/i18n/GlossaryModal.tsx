@@ -4,6 +4,7 @@ import { useBackToClose } from "../shared/hooks/useBackToClose";
 import { getHandGlossary, getLocale, t, useT } from "./index";
 import { getRecordedCuts } from "./abbreviations";
 import styles from "./GlossaryModal.module.css";
+import { FixedLabel } from "./FixedLabel";
 
 /** Lists every short form used in the current language with its full word. */
 export function GlossaryModal({ onClose }: { onClose: () => void }) {
@@ -39,7 +40,7 @@ export function GlossaryModal({ onClose }: { onClose: () => void }) {
           ))}
         </ul>
         <button type="button" className={styles.close} onClick={onClose}>
-          {tr("common.close")}
+          <FixedLabel k="common.close" />
         </button>
       </div>
     </div>

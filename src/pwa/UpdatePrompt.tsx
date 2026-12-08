@@ -1,6 +1,7 @@
 import { useRegisterSW } from "virtual:pwa-register/react";
 import styles from "./UpdatePrompt.module.css";
 import { useT } from "../i18n";
+import { FixedLabel } from "../i18n/FixedLabel";
 
 const PERIODIC_CHECK_MS = 60 * 60 * 1000; // 1 hour
 
@@ -45,10 +46,10 @@ export function UpdatePrompt() {
             className={styles.primary}
             onClick={() => updateServiceWorker(true)}
           >
-            {t("update.update")}
+            <FixedLabel k="update.update" />
           </button>
           <button type="button" className={styles.dismiss} onClick={() => setNeedRefresh(false)}>
-            {t("update.later")}
+            <FixedLabel k="update.later" />
           </button>
         </div>
       </div>
@@ -60,7 +61,7 @@ export function UpdatePrompt() {
       <div className={styles.banner} role="status">
         <span>{t("update.offlineReady")}</span>
         <button type="button" className={styles.dismiss} onClick={() => setOfflineReady(false)}>
-          {t("update.gotIt")}
+          <FixedLabel k="update.gotIt" />
         </button>
       </div>
     );

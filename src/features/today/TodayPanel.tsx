@@ -9,6 +9,7 @@ import { useOpenClientInEdit } from "../navigation/useOpenClientInEdit";
 import { ChevronBadge } from "../../shared/ui/ChevronBadge";
 import styles from "./Today.module.css";
 import { intlTag, useT } from "../../i18n";
+import { FixedLabel } from "../../i18n/FixedLabel";
 
 const DAY_MS = 86_400_000;
 
@@ -96,7 +97,7 @@ export function TodayPanel({ onClose }: { onClose: () => void }) {
                       openClientInEdit({ rowId: row.id, periodId: period.id, groupId: group.id, groupArchived: group.archived });
                     }}
                   >
-                    {t("today.edit")}
+                    <FixedLabel k="today.edit" />
                   </button>
                 </div>
               </div>

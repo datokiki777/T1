@@ -5,6 +5,7 @@ import { listRestoreSources } from "../../firebase/cloudSyncController";
 import modalStyles from "../../shared/modal/ModalHost.module.css";
 import styles from "./DataBackupPanel.module.css";
 import { t, useT } from "../../i18n";
+import { FixedLabel } from "../../i18n/FixedLabel";
 
 function formatBytes(bytes: number): string {
   const mb = bytes / (1024 * 1024);
@@ -134,7 +135,7 @@ export function DataBackupPanel({ onClose }: { onClose: () => void }) {
 
         <div className={modalStyles.actions} style={{ justifyContent: "center" }}>
           <button type="button" className={modalStyles.confirmBtn} onClick={onClose}>
-            {t("common.close")}
+            <FixedLabel k="common.close" />
           </button>
         </div>
       </div>

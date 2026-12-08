@@ -6,6 +6,7 @@ import { parseAnyBackupFormat } from "../../shared/lib/legacyMigration";
 import { confirmDialog } from "../../shared/modal/modalStore";
 import styles from "./BackupPanel.module.css";
 import { useT } from "../../i18n";
+import { FixedLabel } from "../../i18n/FixedLabel";
 
 type Message = { type: "success" | "error"; text: string } | null;
 
@@ -166,16 +167,16 @@ export function BackupPanel() {
 
       <div className={styles.actions}>
         <button className={styles.pillGreen} type="button" onClick={handleExportJson} disabled={busy}>
-          {t("backup.exportJson")}
+          <FixedLabel k="backup.exportJson" />
         </button>
         <button className={styles.pillGreen} type="button" onClick={handleImportClick} disabled={busy}>
-          {t("backup.importJson")}
+          <FixedLabel k="backup.importJson" />
         </button>
         <button className={styles.pillAmber} type="button" onClick={handleExportExcel} disabled={busy}>
-          {t("backup.exportExcel")}
+          <FixedLabel k="backup.exportExcel" />
         </button>
         <button className={styles.pillAmber} type="button" onClick={handleExportPdf} disabled={busy}>
-          {t("backup.exportPdf")}
+          <FixedLabel k="backup.exportPdf" />
         </button>
         <input
           ref={fileInputRef}
