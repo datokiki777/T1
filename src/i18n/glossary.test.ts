@@ -29,7 +29,7 @@ describe("ka abbreviations glossary", () => {
       for (const raw of v.replace(/\{[^}]*\}/g, (m) => ` ${m} `).split(/\s+/)) {
         const tok = raw.replace(/^[^\p{L}{]+|[,;:!?)]+$/gu, "");
         if (!tok || tok.startsWith("{")) continue;
-        const georgian = /^[Ⴀ-ჿ.\-]+$/.test(tok);
+        const georgian = /^[Ⴀ-ჿ.-]+$/.test(tok);
         if (!georgian) continue;
         const isDotted = tok.endsWith(".") && tok.replace(/[.-]/g, "").length <= 5;
         if (isDotted && !REAL_WORDS.has(tok) && !covered(tok)) unexplained.add(tok);
