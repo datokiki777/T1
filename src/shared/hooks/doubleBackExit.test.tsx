@@ -24,7 +24,11 @@ describe("double Back to exit", () => {
     const push = vi.spyOn(window.history, "pushState");
     const backSpy = vi.spyOn(window.history, "back").mockImplementation(() => {});
     render(<Harness onHint={hint} />);
-    expect(push).toHaveBeenCalledTimes(1); // the guard
+    expect(push).not.toHaveBeenCalled(); // no guard before the person touches the page
+    window.dispatchEvent(new Event("pointerup"));
+    expect(push).toHaveBeenCalledTimes(1); // the guard, added on the first tap
+    window.dispatchEvent(new Event("pointerup"));
+    expect(push).toHaveBeenCalledTimes(1); // only once
     await back();
     expect(hint).toHaveBeenCalledTimes(1);
     expect(push).toHaveBeenCalledTimes(2); // guard put back

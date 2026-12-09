@@ -102,10 +102,19 @@ export function useDoubleBackToExit(enabled: boolean, onHint: () => void) {
   useEffect(() => {
     if (!enabled) return;
     ensureListener();
-    if (!guardPushed) {
+    // Chrome skips history entries added before the person has touched the page
+    // ("back trap" protection), so the guard is added on the first real tap, not at load.
+    const addGuard = () => {
+      if (guardPushed) return;
       guardPushed = true;
       window.history.pushState({ rootGuard: true }, "");
-    }
+    };
+    const gestures = ["pointerup", "keydown"] as const;
+    const onGesture = () => {
+      addGuard();
+      gestures.forEach((g) => window.removeEventListener(g, onGesture, true));
+    };
+    if (!guardPushed) gestures.forEach((g) => window.addEventListener(g, onGesture, true));
     let armed = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     rootBack = () => {
@@ -124,6 +133,7 @@ export function useDoubleBackToExit(enabled: boolean, onHint: () => void) {
       }, EXIT_WINDOW_MS);
     };
     return () => {
+      gestures.forEach((g) => window.removeEventListener(g, onGesture, true));
       rootBack = null;
       clearTimeout(timer);
     };
