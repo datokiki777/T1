@@ -11,6 +11,7 @@ export const en = {
   "common.cancel": "Cancel",
   "common.retry": "Retry",
   "app.loading": "Loading",
+  "app.exitHint": "Press Back again to exit",
   "app.loadFailed.title": "⚠️ Failed to load local data",
   "app.loadFailed.hint": "Try refreshing the page. If that doesn't help, IndexedDB might be blocked by your browser (e.g. private mode).",
   "app.workspace.label": "Workspace",

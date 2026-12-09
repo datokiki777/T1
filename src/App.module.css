@@ -313,3 +313,20 @@
     padding: var(--space-5);
   }
 }
+
+.exitHint {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  max-width: 88vw;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2, rgba(var(--shade-rgb), 0.9));
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-size: var(--font-md);
+  text-align: center;
+  z-index: 3000;
+  pointer-events: none;
+}

@@ -9,12 +9,20 @@ import { ReviewList } from "./features/review/ReviewList";
 import { SettingsPanel } from "./features/settings/SettingsPanel";
 import { UpdatePrompt } from "./pwa/UpdatePrompt";
 import { TodayButton } from "./features/today/TodayButton";
-import { useBackToClose } from "./shared/hooks/useBackToClose";
+import { useBackToClose, useDoubleBackToExit } from "./shared/hooks/useBackToClose";
 import { ModalHost } from "./shared/modal/ModalHost";
 import { startCloudSync } from "./firebase/cloudSyncController";
 import styles from "./App.module.css";
 import { useT } from "./i18n";
 import { FixedLabel } from "./i18n/FixedLabel";
+
+function isStandalone(): boolean {
+  try {
+    return window.matchMedia?.("(display-mode: standalone)").matches === true;
+  } catch {
+    return false;
+  }
+}
 
 function App() {
   const t = useT();
@@ -57,6 +65,16 @@ function App() {
 
   // Android Back closes Settings (returning to the mode it was opened from).
   useBackToClose(mode === "settings", () => setMode(lastNonSettingsMode.current));
+
+  // Installed app only: Back with nothing open shows a hint; a second Back
+  // within two seconds leaves the app. (In a plain browser tab Back is left alone.)
+  const [exitHint, setExitHint] = useState(false);
+  const exitHintTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useDoubleBackToExit(isStandalone(), () => {
+    setExitHint(true);
+    clearTimeout(exitHintTimer.current);
+    exitHintTimer.current = setTimeout(() => setExitHint(false), 2000);
+  });
 
   useEffect(() => {
     init();
@@ -268,6 +286,11 @@ function App() {
 
       {mode === "review" && workspace === "active" && <TodayButton />}
       <UpdatePrompt />
+      {exitHint && (
+        <div className={styles.exitHint} role="status">
+          {t("app.exitHint")}
+        </div>
+      )}
       <ModalHost />
         </div>
       )}

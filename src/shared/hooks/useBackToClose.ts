@@ -21,6 +21,10 @@ let ownPops = 0;
 /** Entries left in history because a non-topmost panel closed from the UI. */
 let orphans = 0;
 let listening = false;
+/** Called when Back is pressed with no panel open (see useDoubleBackToExit). */
+let rootBack: (() => void) | null = null;
+/** The bottom guard entry is pushed once per page load. */
+let guardPushed = false;
 
 function onPopState() {
   if (ownPops > 0) {
@@ -32,7 +36,12 @@ function onPopState() {
     top.close();
     return;
   }
-  if (orphans > 0) orphans -= 1;
+  if (orphans > 0) {
+    orphans -= 1;
+    return;
+  }
+  // Nothing of ours is open: this Back hit the bottom guard entry.
+  rootBack?.();
 }
 
 function ensureListener() {
@@ -73,4 +82,50 @@ export function resetBackToCloseForTests(): void {
   stack.length = 0;
   ownPops = 0;
   orphans = 0;
+  rootBack = null;
+  guardPushed = false;
+}
+
+const EXIT_WINDOW_MS = 2000;
+
+/**
+ * "Press Back again to exit": the app keeps one guard entry at the bottom of
+ * the history. The first Back with nothing open only shows a hint (and puts
+ * the guard back); a second Back within two seconds really leaves the app.
+ * Panels opened with useBackToClose stack above the guard, so they still
+ * close first.
+ */
+export function useDoubleBackToExit(enabled: boolean, onHint: () => void) {
+  const hintRef = useRef(onHint);
+  hintRef.current = onHint;
+
+  useEffect(() => {
+    if (!enabled) return;
+    ensureListener();
+    if (!guardPushed) {
+      guardPushed = true;
+      window.history.pushState({ rootGuard: true }, "");
+    }
+    let armed = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    rootBack = () => {
+      if (armed) {
+        armed = false;
+        clearTimeout(timer);
+        ownPops += 1;
+        window.history.back(); // the guard is already gone: this leaves the app
+        return;
+      }
+      armed = true;
+      window.history.pushState({ rootGuard: true }, "");
+      hintRef.current();
+      timer = setTimeout(() => {
+        armed = false;
+      }, EXIT_WINDOW_MS);
+    };
+    return () => {
+      rootBack = null;
+      clearTimeout(timer);
+    };
+  }, [enabled]);
 }

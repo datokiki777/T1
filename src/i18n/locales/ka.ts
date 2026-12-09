@@ -10,6 +10,7 @@ export const ka = {
   "common.cancel": "გაუქმება",
   "common.retry": "ხელახლა",
   "app.loading": "იტვირთება",
+  "app.exitHint": "გასასვლელად კიდევ ერთხელ დააჭირე „უკან“",
   "app.loadFailed.title": "⚠️ ლოკალური მონაცემების ჩატვირთვა ვერ მოხერხდა",
   "app.loadFailed.hint": "სცადე გვერდის განახლება. თუ არ დაგეხმარა, შესაძლოა ბრაუზერმა IndexedDB დაბლოკა (მაგ. პირადი რეჟიმი).",
   "app.workspace.label": "სამუშაო სივრცე",
