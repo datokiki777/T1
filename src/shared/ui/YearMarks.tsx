@@ -15,7 +15,11 @@ export function YearDivider({ year }: { year: number }) {
 
 /** A faint capsule with the year, for periods that are not from the current year. */
 export function YearChip({ period }: { period: Pick<Period, "fromDate"> }) {
-  const year = getOldYearLabel(period);
+  return <YearBadge year={getOldYearLabel(period)} />;
+}
+
+/** The same capsule from a year number; renders nothing for null. */
+export function YearBadge({ year }: { year: number | null }) {
   if (year === null) return null;
   return (
     <span className={styles.chip} data-testid="year-chip">

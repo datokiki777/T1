@@ -227,3 +227,40 @@ describe("visitDisplayParts", () => {
     expect(visitDisplayParts({ visit: "", visitDates: [] }, "10/03")).toEqual([]);
   });
 });
+
+describe("searchIndex — grouped by year", () => {
+  const now = new Date(2026, 11, 9);
+  const groups = [makeGroup()];
+  const periods = [
+    makePeriod({ id: "p24", fromDate: "2024-03-04", toDate: "2024-03-31" }),
+    makePeriod({ id: "p25", fromDate: "2025-12-09", toDate: "2025-12-16" }),
+    makePeriod({ id: "p26", fromDate: "2026-11-11", toDate: "2026-11-25" }),
+    makePeriod({ id: "pnone", fromDate: null, toDate: null }),
+  ];
+  const rows = [
+    makeRow({ id: "old", periodId: "p24", customer: "Kakala 2024" }),
+    makeRow({ id: "mid", periodId: "p25", customer: "Kakala 2025" }),
+    makeRow({ id: "cur", periodId: "p26", customer: "Karin" }),
+    makeRow({ id: "und", periodId: "pnone", customer: "Kay undated" }),
+  ];
+
+  it("lists this year first, then older years newest-first, undated last", () => {
+    const index = buildSearchIndex(groups, periods, rows);
+    const ids = searchIndex(index, "ka", now).map((r) => r.rowId);
+    expect(ids).toEqual(["cur", "mid", "old", "und"]);
+  });
+
+  it("carries the year of each result", () => {
+    const index = buildSearchIndex(groups, periods, rows);
+    const years = searchIndex(index, "ka", now).map((r) => r.year);
+    expect(years).toEqual([2026, 2025, 2024, null]);
+  });
+
+  it("older years can never push this year out of the 40 shown", () => {
+    const many = Array.from({ length: 60 }, (_, i) => makeRow({ id: `o${i}`, periodId: "p25", customer: `Kay ${i}` }));
+    const index = buildSearchIndex(groups, periods, [...many, makeRow({ id: "cur", periodId: "p26", customer: "Kay now" })]);
+    const results = searchIndex(index, "kay", now);
+    expect(results).toHaveLength(40);
+    expect(results[0].rowId).toBe("cur");
+  });
+});

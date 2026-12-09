@@ -32,6 +32,10 @@ export function getYearBreaks(periods: Array<Pick<Period, "id" | "fromDate">>): 
 
 /** The year to show on a period's faint chip: only for years other than the current one. */
 export function getOldYearLabel(period: Pick<Period, "fromDate">, now: Date = new Date()): number | null {
-  const year = getPeriodYear(period);
+  return olderYearOrNull(getPeriodYear(period), now);
+}
+
+/** The year itself when it is not the current one, otherwise null. */
+export function olderYearOrNull(year: number | null, now: Date = new Date()): number | null {
   return year !== null && year !== now.getFullYear() ? year : null;
 }

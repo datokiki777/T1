@@ -3,6 +3,7 @@ import { parseMoney } from "./money";
 import { formatMoney } from "./calc";
 import { formatPeriodDate, parseDateOnly } from "./dates";
 import { getPeriodById } from "./entityLookup";
+import { getPeriodYear } from "./yearMarks";
 import { t } from "../../i18n";
 
 export interface SearchIndexItem {
@@ -13,6 +14,8 @@ export interface SearchIndexItem {
   groupArchived: boolean;
   from: string; // formatted for display, "—" if unset
   to: string;
+  /** The year the period starts in (null when undated) — results are grouped by it. */
+  year: number | null;
   customer: string;
   city: string;
   comment: string;
@@ -108,6 +111,7 @@ export function buildSearchIndex(
       groupArchived: group.archived,
       from: formatPeriodDate(period.fromDate),
       to: formatPeriodDate(period.toDate),
+      year: getPeriodYear(period),
       customer,
       city,
       comment,
@@ -127,7 +131,11 @@ export function buildSearchIndex(
  * comment/notes (and visit days, when the query looks like a date) — partial, case-insensitive substring match. Results are
  * capped at 40, matching the old app's renderSearchResults limit.
  */
-export function searchIndex(index: SearchIndexItem[], query: string): SearchIndexItem[] {
+export function searchIndex(
+  index: SearchIndexItem[],
+  query: string,
+  now: Date = new Date()
+): SearchIndexItem[] {
   const q = query.trim().toLowerCase();
   if (!q) return [];
 
@@ -142,6 +150,16 @@ export function searchIndex(index: SearchIndexItem[], query: string): SearchInde
       (datePrefixes !== null &&
         item.visitDates.some((d) => datePrefixes.some((pre) => d.startsWith(pre))))
   );
+
+  // This year's clients first, then older years newest-first (undated last), so a long
+  // list of matches can never push the current work out of the 40 shown.
+  const thisYear = now.getFullYear();
+  const rank = (y: number | null) => (y === null ? 2 : y === thisYear ? 0 : 1);
+  matches.sort((a, b) => {
+    const byRank = rank(a.year) - rank(b.year);
+    if (byRank !== 0) return byRank;
+    return rank(a.year) === 1 ? (b.year ?? 0) - (a.year ?? 0) : 0;
+  });
 
   return matches.slice(0, 40);
 }

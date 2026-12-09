@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useAppStore } from "../../app/store";
 import {
   buildSearchIndex,
@@ -10,6 +10,8 @@ import {
 import { useOpenClientInEdit } from "../navigation/useOpenClientInEdit";
 import { confirmDialog } from "../../shared/modal/modalStore";
 import { looksLikeUrl } from "../../shared/lib/url";
+import { YearBadge, YearDivider } from "../../shared/ui/YearMarks";
+import { olderYearOrNull } from "../../shared/lib/yearMarks";
 import { findWorkerGroups } from "../../shared/lib/workerSearch";
 import type { StatusCounts } from "../../shared/types/domain";
 import styles from "./ReviewSearch.module.css";
@@ -153,9 +155,10 @@ export function ReviewSearch() {
             </button>
           )}
           {results.length === 0 && !workerResult && <div className={styles.empty}>{t("search.none")}</div>}
-          {results.map((item) => (
+          {results.map((item, i) => (
+            <Fragment key={item.rowId}>
+            {i > 0 && item.year !== null && item.year !== results[i - 1].year && <YearDivider year={item.year} />}
             <button
-              key={item.rowId}
               type="button"
               className={styles.resultCard}
               onClick={() => handleOpenInEdit(item)}
@@ -175,7 +178,8 @@ export function ReviewSearch() {
                   {item.groupName}
                 </span>
                 <span>
-                  <b>{t("search.period")}</b> {item.from} → {item.to}
+                  <b>{t("search.period")}</b> {item.from} → {item.to}{" "}
+                  <YearBadge year={olderYearOrNull(item.year)} />
                 </span>
                 {item.visit && (
                   <span>
@@ -233,6 +237,7 @@ export function ReviewSearch() {
                 </div>
               )}
             </button>
+            </Fragment>
           ))}
         </div>
       )}
