@@ -1,6 +1,8 @@
-import { useMemo } from "react";
+import { Fragment, useMemo } from "react";
 import { useAppStore } from "../../app/store";
 import { sortPeriodsByDate } from "../../shared/lib/dates";
+import { getYearBreaks } from "../../shared/lib/yearMarks";
+import { YearDivider } from "../../shared/ui/YearMarks";
 import { PeriodCard } from "./PeriodCard";
 import styles from "./PeriodList.module.css";
 import { useT } from "../../i18n";
@@ -18,6 +20,8 @@ export function PeriodList() {
     () => sortPeriodsByDate(allPeriods.filter((p) => p.groupId === activeGroupId)),
     [allPeriods, activeGroupId]
   );
+
+  const yearBreaks = useMemo(() => getYearBreaks(periods), [periods]);
 
   // The FAB always targets the newest period (by From date; an undated
   // period never wins "newest" just by virtue of sorting last for
@@ -51,7 +55,10 @@ export function PeriodList() {
         <div className={styles.placeholder}>{t("periods.empty")}</div>
       )}
       {periods.map((p) => (
-        <PeriodCard key={p.id} periodId={p.id} />
+        <Fragment key={p.id}>
+          {yearBreaks.has(p.id) && <YearDivider year={yearBreaks.get(p.id)!} />}
+          <PeriodCard periodId={p.id} />
+        </Fragment>
       ))}
 
       <button className={styles.fab} type="button" onClick={handleFabClick}>

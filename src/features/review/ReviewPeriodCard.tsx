@@ -8,6 +8,7 @@ import { isVisitCurrentToday } from "../../shared/lib/visit";
 import { useOpenClientInEdit } from "../navigation/useOpenClientInEdit";
 import { useBackToClose } from "../../shared/hooks/useBackToClose";
 import type { ClientRow, Group, Period } from "../../shared/types/domain";
+import { YearChip } from "../../shared/ui/YearMarks";
 import styles from "./ReviewList.module.css";
 import { ChevronBadge } from "../../shared/ui/ChevronBadge";
 import { useT } from "../../i18n";
@@ -88,7 +89,8 @@ export function ReviewPeriodCard({
           <ChevronBadge open={open} />
           <div className={styles.periodMeta}>
             <div className={styles.periodRange}>
-              {formatPeriodDate(period.fromDate)} → {formatPeriodDate(period.toDate)}
+              {formatPeriodDate(period.fromDate)} → {formatPeriodDate(period.toDate)}{" "}
+              <YearChip period={period} />
             </div>
             <div className={styles.periodMini}>
               {t("review.clients", { count: rows.length })}{period.carNumber ? ` · 🚗 ${period.carNumber}` : ""}

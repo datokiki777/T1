@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { Fragment, useMemo } from "react";
 import { useAppStore } from "../../app/store";
 import {
   computeGroupFinancials,
@@ -11,6 +11,8 @@ import {
 } from "../../shared/lib/dates";
 import { getRowsForPeriod } from "../../shared/lib/entityLookup";
 import type { ClientRow, Group, Period } from "../../shared/types/domain";
+import { getYearBreaks } from "../../shared/lib/yearMarks";
+import { YearDivider } from "../../shared/ui/YearMarks";
 import styles from "./ReviewList.module.css";
 import { COUNTED_STATUSES } from "../../shared/lib/statuses";
 import { useScopedGroups } from "../navigation/useScopedGroups";
@@ -91,6 +93,7 @@ function ReviewGroupCard({
     [group, periods, clientRows]
   );
   const statusCounts = useMemo(() => computeStatusCounts(groupRows), [groupRows]);
+  const yearBreaks = useMemo(() => getYearBreaks(periods), [periods]);
 
   return (
     <section className={styles.groupCard}>
@@ -132,14 +135,16 @@ function ReviewGroupCard({
           {periods.length === 0 && <div className={styles.hint}>{t("review.noPeriods")}</div>}
 
           {periods.map((period) => (
-            <ReviewPeriodCard
-              key={period.id}
-              period={period}
-              rows={getRowsForPeriod(clientRows, period.id)}
-              group={group}
-              groupPeriods={periods}
-              allRows={clientRows}
-            />
+            <Fragment key={period.id}>
+              {yearBreaks.has(period.id) && <YearDivider year={yearBreaks.get(period.id)!} />}
+              <ReviewPeriodCard
+                period={period}
+                rows={getRowsForPeriod(clientRows, period.id)}
+                group={group}
+                groupPeriods={periods}
+                allRows={clientRows}
+              />
+            </Fragment>
           ))}
         </div>
     </section>
