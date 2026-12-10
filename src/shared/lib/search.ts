@@ -26,6 +26,8 @@ export interface SearchIndexItem {
   amount: string; // formatted for display
   expense: string;
   status: DoneStatus;
+  /** Last edit time (ms) — what the "Last 5" list is sorted by. 0 when unknown. */
+  updatedAt: number;
 }
 
 /** Longest visit window we expand into individual days (sanity cap). */
@@ -120,6 +122,7 @@ export function buildSearchIndex(
       amount: formatMoney(parseMoney(row.amount) || 0),
       expense: formatMoney(parseMoney(row.expense) || 0),
       status: row.status,
+      updatedAt: row.updatedAt ?? 0,
     });
   }
 

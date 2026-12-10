@@ -5,9 +5,44 @@
   gap: var(--space-3);
 }
 
+.searchRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
 .inputWrap {
   position: relative;
+  flex: 1;
+  min-width: 0;
 }
+
+.recentBtn {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  background: rgba(var(--info-rgb), 0.12);
+  border: 1px solid rgba(var(--info-rgb), 0.4);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.recentBtnOn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.changedAt {
+  margin-top: var(--space-2);
+  font-size: var(--font-xs);
+  color: var(--danger);
+}
+
 
 /* Magnifier inside the field; only rendered while the field is empty. */
 .searchIcon {
