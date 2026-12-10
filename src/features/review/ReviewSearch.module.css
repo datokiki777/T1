@@ -7,7 +7,7 @@
 
 .searchRow {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   gap: var(--space-3);
 }
 
@@ -23,7 +23,10 @@
   background: rgba(var(--info-rgb), 0.12);
   border: 1px solid rgba(var(--info-rgb), 0.4);
   color: var(--text);
-  padding: 10px 14px;
+  /* Stretches to the search field's height (row is align-items: stretch). */
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
   border-radius: var(--radius-pill);
   font-size: var(--font-sm);
   font-weight: 600;
