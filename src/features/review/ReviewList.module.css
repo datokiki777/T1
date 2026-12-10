@@ -499,6 +499,19 @@
   border-radius: var(--radius-pill);
   padding: 1px 7px;
   color: var(--on-accent);
+  /* Status sits on the right, just left of the 📅 button. */
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.status_done + .visitIcon,
+.status_done + .visitIconSet,
+.status_fail + .visitIcon,
+.status_fail + .visitIconSet,
+.status_fixed + .visitIcon,
+.status_fixed + .visitIconSet,
+.status_wrong + .visitIcon,
+.status_wrong + .visitIconSet {
+  margin-left: 0;
 }
 .status_done { background: var(--success); }
 .status_fail { background: var(--danger); }
