@@ -32,12 +32,28 @@
   line-height: 1;
 }
 
+/* The name may shrink (one line, ellipsis) so the car tag and the buttons
+   beside the pill are never pushed out or overlapped, at any font size. */
+.switcherName {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
 .switcherCarTag {
   color: var(--text-muted);
   font-size: var(--font-sm);
   font-weight: 500;
   white-space: nowrap;
-  flex-shrink: 0;
+  /* When the pill is too narrow the car tag gives way first (the group name
+     matters more), instead of overflowing onto the eye button. */
+  flex-shrink: 100;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .menuPanel {

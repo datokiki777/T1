@@ -151,7 +151,7 @@ export function GroupSwitcher() {
         <span className={styles.switcherIcon} aria-hidden="true">
           👤
         </span>
-        {activeGroup ? activeGroup.name : t("group.select")}
+        <span className={styles.switcherName}>{activeGroup ? activeGroup.name : t("group.select")}</span>
         {activeGroup?.currentCarNumber && (
           <span className={styles.switcherCarTag}>🚗 {activeGroup.currentCarNumber}</span>
         )}

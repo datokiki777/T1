@@ -15,10 +15,14 @@
     0 14px 30px rgba(var(--shade-rgb), 0.26);
 }
 
+/* Wraps instead of overflowing when a big font or narrow screen leaves no
+   room for the title button and the Current/All switch on one line. */
 .head {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: var(--space-3);
 }
 
 /* Looks like a real button (raised, accent-tinted, chevron in a round
