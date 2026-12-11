@@ -5,6 +5,7 @@ import { formatCurrency } from "../../shared/lib/money";
 import { formatDateForRange, formatMonthKey, formatPeriodDate } from "../../shared/lib/dates";
 import { useOpenClientInEdit } from "../navigation/useOpenClientInEdit";
 import { useOverviewData } from "./useOverviewData";
+import { CarStatsView } from "./CarStatsView";
 import type { DoneStatus } from "../../shared/types/domain";
 import styles from "./OverviewSection.module.css";
 import { STATUS_LABEL, COUNTED_STATUSES } from "../../shared/lib/statuses";
@@ -14,6 +15,14 @@ import { useT } from "../../i18n";
 import { FixedLabel } from "../../i18n/FixedLabel";
 
 // CSS class pair (idle/active) for each status's badge button.
+// Views of the period card under the stats. Add a view = one entry here plus
+// its render branch below.
+const PERIOD_MODES = [
+  { id: "group", labelKey: "overview.modeGroup" },
+  { id: "car", labelKey: "overview.modeCar" },
+] as const;
+type PeriodMode = (typeof PERIOD_MODES)[number]["id"];
+
 const BADGE_CLASS: Record<(typeof COUNTED_STATUSES)[number], { idle: string; active: string }> = {
   unpaid: { idle: styles.badgeUnpaid, active: styles.badgeUnpaidActive },
   done: { idle: styles.badgeDone, active: styles.badgeDoneActive },
@@ -53,6 +62,9 @@ export function OverviewSection() {
   );
 
   const [collapsed, setCollapsed] = useState(true);
+  // Not persisted on purpose: the card always opens on the group view.
+  const [periodMode, setPeriodMode] = useState<PeriodMode>("group");
+  const [carKeySel, setCarKeySel] = useState<string | null>(null);
   useBackToClose(!collapsed, () => setCollapsed(true));
 
   // --- Clicking a Done/Fail/Fixed/Wrong badge drills down into the
@@ -261,68 +273,90 @@ export function OverviewSection() {
         </div>
       )}
 
-      <div className={styles.dateBox}>
-        <div className={styles.dateRow}>
-          <span className={styles.dateLabel}>{t("overview.workingPeriod")}</span>
-          <span className={styles.dateBadges}>
-            <span className={styles.durationBadge}>
-              {duration ? t("overview.duration", { months: duration.months, days: duration.days }) : "—"}
-            </span>
-            <span className={styles.durationBadge}>{t("overview.clientsCount", { count: clientsCount })}</span>
-          </span>
+      <div className={styles.periodCard}>
+        <div className={`${styles.toggle} ${styles.modeToggle}`}>
+          {PERIOD_MODES.map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              className={periodMode === m.id ? styles.toggleBtnActive : styles.toggleBtn}
+              aria-pressed={periodMode === m.id}
+              onClick={() => setPeriodMode(m.id)}
+            >
+              <FixedLabel k={m.labelKey} />
+            </button>
+          ))}
         </div>
-        <div className={styles.dateValue}>
-          {min && max ? `${formatDateForRange(min)} → ${formatDateForRange(max)}` : "—"}
-        </div>
-      </div>
 
-      <div className={styles.monthly}>
-        <div className={styles.monthlyHead}>
-          <span>{t("overview.monthly")}</span>
-          <div className={styles.monthNav}>
-            <button
-              disabled={!canGoPrev}
-              onClick={() => setMonthIndex((i) => (i !== null ? i - 1 : i))}
-              aria-label={t("overview.prevMonth")}
-            >
-              ‹
-            </button>
-            <span>{formatMonthKey(currentMonthKey)}</span>
-            <button
-              disabled={!canGoNext}
-              onClick={() => setMonthIndex((i) => (i !== null ? i + 1 : i))}
-              aria-label={t("overview.nextMonth")}
-            >
-              ›
-            </button>
-          </div>
-        </div>
-        <div className={styles.monthlyGrid}>
-          <div className={styles.monthRow}>
-            <span>{t("overview.monthAmount")}</span>
-            <b>{money(monthTotals.amount)}</b>
-          </div>
-          <div className={styles.monthRow}>
-            <span>{t("overview.monthExpense")}</span>
-            <b>{money(monthTotals.expense)}</b>
-          </div>
-          <div className={styles.monthRow}>
-            <span>{t("overview.monthMyEur")}</span>
-            <b>{money(monthTotals.myEur)}</b>
-          </div>
-          <div className={styles.monthRow}>
-            <span>{t("overview.monthUnpaid")}</span>
-            <b>{money(monthTotals.unpaid)}</b>
-          </div>
-          <div className={styles.monthRow}>
-            <span>{t("overview.monthSalary")}</span>
-            <b>{money(monthTotals.salary)}</b>
-          </div>
-          <div className={styles.monthRow}>
-            <span>{t("overview.monthIncome")}</span>
-            <b>{money(monthTotals.income)}</b>
-          </div>
-        </div>
+        {periodMode === "group" ? (
+          <>
+            <div className={styles.dateBox}>
+              <div className={styles.dateRow}>
+                <span className={styles.dateLabel}>{t("overview.workingPeriod")}</span>
+                <span className={styles.dateBadges}>
+                  <span className={styles.durationBadge}>
+                    {duration ? t("overview.duration", { months: duration.months, days: duration.days }) : "—"}
+                  </span>
+                  <span className={styles.durationBadge}>{t("overview.clientsCount", { count: clientsCount })}</span>
+                </span>
+              </div>
+              <div className={styles.dateValue}>
+                {min && max ? `${formatDateForRange(min)} → ${formatDateForRange(max)}` : "—"}
+              </div>
+            </div>
+
+            <div className={styles.monthly}>
+              <div className={styles.monthlyHead}>
+                <span>{t("overview.monthly")}</span>
+                <div className={styles.monthNav}>
+                  <button
+                    disabled={!canGoPrev}
+                    onClick={() => setMonthIndex((i) => (i !== null ? i - 1 : i))}
+                    aria-label={t("overview.prevMonth")}
+                  >
+                    ‹
+                  </button>
+                  <span>{formatMonthKey(currentMonthKey)}</span>
+                  <button
+                    disabled={!canGoNext}
+                    onClick={() => setMonthIndex((i) => (i !== null ? i + 1 : i))}
+                    aria-label={t("overview.nextMonth")}
+                  >
+                    ›
+                  </button>
+                </div>
+              </div>
+              <div className={styles.monthlyGrid}>
+                <div className={styles.monthRow}>
+                  <span>{t("overview.monthAmount")}</span>
+                  <b>{money(monthTotals.amount)}</b>
+                </div>
+                <div className={styles.monthRow}>
+                  <span>{t("overview.monthExpense")}</span>
+                  <b>{money(monthTotals.expense)}</b>
+                </div>
+                <div className={styles.monthRow}>
+                  <span>{t("overview.monthMyEur")}</span>
+                  <b>{money(monthTotals.myEur)}</b>
+                </div>
+                <div className={styles.monthRow}>
+                  <span>{t("overview.monthUnpaid")}</span>
+                  <b>{money(monthTotals.unpaid)}</b>
+                </div>
+                <div className={styles.monthRow}>
+                  <span>{t("overview.monthSalary")}</span>
+                  <b>{money(monthTotals.salary)}</b>
+                </div>
+                <div className={styles.monthRow}>
+                  <span>{t("overview.monthIncome")}</span>
+                  <b>{money(monthTotals.income)}</b>
+                </div>
+              </div>
+            </div>
+          </>
+        ) : (
+          <CarStatsView selectedKey={carKeySel} onSelect={setCarKeySel} money={money} />
+        )}
       </div>
         </>
       )}
