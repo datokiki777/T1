@@ -309,6 +309,11 @@
   font-size: var(--font-lg);
   font-weight: 700;
   white-space: nowrap;
+  /* Side padding = room FixedLabel lets a longer translation use, so the
+     Georgian word is not cut; the negative margin keeps the English text
+     flush with the card edge. */
+  padding: 0 14px;
+  margin-right: -14px;
 }
 
 .modeToggle .toggleBtn,
