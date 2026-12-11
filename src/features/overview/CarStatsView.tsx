@@ -67,9 +67,6 @@ export function CarStatsView({
       </div>
 
       <div className={styles.monthly}>
-        <div className={styles.monthlyHead}>
-          <span>{t("overview.carTotal")}</span>
-        </div>
         <div className={styles.monthlyGrid}>
           <div className={styles.monthRow}>
             <span>{t("overview.totalAmount")}</span>

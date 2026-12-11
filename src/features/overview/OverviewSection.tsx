@@ -274,6 +274,7 @@ export function OverviewSection() {
       )}
 
       <div className={styles.periodCard}>
+        <div className={styles.modeRow}>
         <div className={`${styles.toggle} ${styles.modeToggle}`}>
           {PERIOD_MODES.map((m) => (
             <button
@@ -286,6 +287,12 @@ export function OverviewSection() {
               <FixedLabel k={m.labelKey} />
             </button>
           ))}
+        </div>
+        {periodMode === "car" && (
+          <span className={styles.modeTitle}>
+            <FixedLabel k="overview.carTotal" />
+          </span>
+        )}
         </div>
 
         {periodMode === "group" ? (

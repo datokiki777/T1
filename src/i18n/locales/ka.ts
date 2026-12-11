@@ -177,7 +177,7 @@ export const ka = {
   "overview.clientsCount": "{count} კლიენტი",
   "overview.modeGroup": "ჯგუფი",
   "overview.modeCar": "მანქანა",
-  "overview.carTotal": "მანქანა · სულ სტატისტიკა",
+  "overview.carTotal": "სულ",
   "overview.noCars": "მანქანის ნომერი ჯერ არ არის",
   "overview.totalMyEur": "სულ ჩემი €",
   "overview.totalAmount": "სულ თანხა",
